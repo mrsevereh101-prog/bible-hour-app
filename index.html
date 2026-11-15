@@ -671,6 +671,72 @@ dialog.sheet .sheet-body,.chatl,.pflist{overscroll-behavior:contain}
 .stats .tile{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:10px 10px}
 .stats .tile b{font-size:19px;white-space:nowrap}
 .stats .tile span{white-space:normal;line-height:1.2}
+
+/* v14 verse map (cross-reference starburst) */
+:root{--xrbg:linear-gradient(160deg,#e48a63 0%,#d4734d 55%,#c8643f 100%);--xr0:#f8ead3;--xr1:#ffffff;--xrg:#ffd35c;--xrchip:#3b1a0d}
+:root[data-theme="bwb"],:root[data-theme="bww"]{--xrbg:linear-gradient(160deg,#3a3a3a,#161616);--xr0:#d2d2d2;--xr1:#ffffff;--xrg:#ffffff;--xrchip:#000}
+#xrSheet{height:75vh;max-height:75vh}
+#xrSheet .sheet-in{height:100%;max-height:75vh}
+@supports (height:1dvh){#xrSheet{height:75dvh;max-height:75dvh}#xrSheet .sheet-in{max-height:75dvh}}
+.xr-body{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:8px 14px calc(12px + env(safe-area-inset-bottom,0px))}
+.xr-src{flex:none;font-size:13.5px;line-height:1.35;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em;zoom:var(--uiz,1)}
+.xr-src b{color:var(--lamp-ink);font-weight:600;margin-right:6px}
+.xr-stage{flex:1 1 0;min-height:140px;position:relative}
+.xr-star{position:absolute;inset:0;border-radius:18px;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;outline:0;border:1.500px solid transparent;background:var(--xrbg) padding-box,linear-gradient(135deg,#8a6314 0%,#f8dd8a 18%,#c9962a 38%,#fff3c4 50%,#d4a232 64%,#8a6314 82%,#f2c14e 100%) border-box}
+.xr-star:focus-visible{box-shadow:0 0 0 2px var(--lamp)}
+.xr-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.xr-ray{fill:none;stroke:var(--xr0);stroke-linecap:round;stroke-width:6.8;opacity:.66;transition:opacity .15s,stroke .15s,stroke-width .15s}
+.xr-ray.on{stroke:var(--xr1);opacity:1;stroke-width:9}
+.xr-ring{fill:none;stroke:var(--xr0);stroke-width:.6;stroke-dasharray:1.5 3.5;opacity:.4}
+.xr-core{fill:var(--xr1)}
+.xr-halo{fill:none;stroke:var(--xrg);stroke-linecap:round;stroke-width:17;opacity:1}
+.xr-spark{fill:#fff}
+.xr-glow{animation:xrpulse 1.7s ease-in-out infinite}
+@keyframes xrpulse{0%,100%{opacity:.72}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.xr-glow{animation:none}}
+.xr-chip rect{fill:var(--xrchip);stroke:var(--xrg);stroke-width:.8}
+.xr-chip text{fill:var(--xr1);font:600 9.400px var(--ui);text-anchor:middle}
+.xr-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;text-align:center;color:var(--xr0);font-size:15px;line-height:1.4}
+.xr-card{flex:0 0 auto;height:clamp(96px,17.5vh,170px);overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:2px 2px 0}
+.xr-ref{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px;zoom:var(--uiz,1)}
+.xr-ref b{font-size:15.500px;font-weight:600;color:var(--lamp-ink)}
+.xr-ref span{font-size:12px;color:var(--muted);white-space:nowrap}
+.xr-txt{font-family:var(--serif);font-size:calc(var(--fs,20px) * .86);line-height:1.5}
+.xr-txt sup{font-family:var(--ui);font-size:.55em;font-weight:600;color:var(--lamp-ink);margin-right:.25em;vertical-align:.7em;line-height:0}
+@supports (height:1dvh){.xr-card{height:clamp(96px,17.5dvh,170px)}}
+.xr-pill{position:absolute;bottom:8px;z-index:2;min-height:30px;padding:0 12px;border-radius:15px;border:1px solid var(--xrg);background:var(--xrchip);color:var(--xr1);font-size:12.500px;font-weight:600}
+.xr-pill.l{left:8px}
+.xr-pill.r{right:8px}
+.xr-hint{font-size:12.500px;color:var(--muted);margin-top:4px}
+.xr-btns{flex:none;display:flex;gap:8px;flex-wrap:wrap;zoom:var(--uiz,1)}
+.xr-btns button{flex:1 1 auto;min-height:42px;border-radius:12px;border:1.500px solid var(--line);background:var(--chip);color:var(--ink);font-weight:600;font-size:14.500px;padding:0 12px}
+.xr-btns .go{background:var(--lamp);color:var(--lamp-on);border-color:transparent}
+.text .v.vflash{animation:vflash 2.800s ease-out}
+@keyframes vflash{0%,45%{background:color-mix(in srgb,var(--lamp) 30%,transparent);box-shadow:0 0 0 6px color-mix(in srgb,var(--lamp) 30%,transparent);border-radius:6px}100%{background:transparent;box-shadow:0 0 0 6px transparent}}
+
+/* v15 verse gestures, clock that flies to the corner, small labels on the star */
+.text{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.text .v.vh{background:color-mix(in srgb,var(--lamp) 24%,transparent);border-radius:8px;box-shadow:-7px 0 0 color-mix(in srgb,var(--lamp) 24%,transparent),7px 0 0 color-mix(in srgb,var(--lamp) 24%,transparent)}
+.text .v.hn sup::after{content:"\270E";margin-left:.3em;font-size:1.1em;color:var(--lamp-ink)}
+.ntfor{border:1px solid var(--lamp);border-radius:12px;padding:8px 12px;margin-bottom:10px}
+.ntfor .nfh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ntfor b{color:var(--lamp-ink);font-size:14.500px}
+.ntfor button{border:0;background:var(--chip);border-radius:999px;padding:5px 11px;font-weight:600;font-size:12.500px}
+.ntfor p{margin:4px 0 0;font-size:13.500px;color:var(--muted);line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nti .vsw{font-weight:600;font-size:15.500px;line-height:1.4}
+.clockbtn{background:none;border:0;padding:6px 10px;margin:-6px -10px;text-align:left;color:inherit;display:flex;flex-direction:column;align-items:flex-start;border-radius:14px;-webkit-tap-highlight-color:transparent}
+.clockbtn:active{background:var(--chip)}
+.crow{display:flex;align-items:center;gap:10px}
+.pp{width:26px;height:26px;border-radius:50%;border:1.500px solid var(--lamp);display:grid;place-items:center;flex:none}
+.pp::before{content:"";width:8px;height:10px;box-sizing:border-box;border-left:3px solid var(--lamp-ink);border-right:3px solid var(--lamp-ink)}
+.pp.paused::before{width:0;height:0;border:5px solid transparent;border-left:8px solid var(--lamp-ink);border-right:0;margin-left:3px}
+#fly{display:none;position:fixed;z-index:30;pointer-events:none;transform-origin:center;font-variant-numeric:tabular-nums;font-weight:600;line-height:1;letter-spacing:-.01em;text-shadow:0 2px 16px rgba(0,0,0,.55),0 0 42px rgba(0,0,0,.7);white-space:nowrap;text-align:center}
+:root[data-theme="day"] #fly,:root[data-theme="bww"] #fly{text-shadow:0 2px 16px rgba(255,255,255,.95),0 0 42px rgba(255,255,255,.9)}
+#fly small{position:absolute;left:0;right:0;top:100%;margin-top:3px;font:600 4.400px var(--ui);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);transition:opacity .3s}
+.xr-lab{fill:var(--xr1);font:600 6.600px var(--ui);text-anchor:middle;paint-order:stroke;stroke:var(--xrchip);stroke-width:1.600px;stroke-linejoin:round}
+.xr-chip{transform-box:fill-box;transform-origin:center}
+.xr-chip.pop{animation:xrpop .22s ease-out}
+@keyframes xrpop{from{transform:scale(.6);opacity:.3}to{transform:scale(1);opacity:1}}
 </style>
 </head>
 <body>
@@ -745,10 +811,7 @@ dialog.sheet .sheet-body,.chatl,.pflist{overscroll-behavior:contain}
   <footer class="dock">
     <div class="wick" id="wick"></div>
     <div class="dock-in">
-      <div>
-        <div class="clock" id="clock">0:00</div>
-        <div class="sub" id="sub"></div>
-      </div>
+      <button class="clockbtn" id="clockBtn" type="button" aria-label="Pause or play the timer"><span class="crow"><span class="clock" id="clock">0:00</span><span class="pp" id="pp" aria-hidden="true"></span></span><span class="sub" id="sub"></span></button>
       <div class="state" id="state"><i class="dot"></i><span id="stateTxt">Counting</span></div>
     </div>
   </footer>
@@ -856,6 +919,7 @@ dialog.sheet .sheet-body,.chatl,.pflist{overscroll-behavior:contain}
 
 <div class="toast" id="toast" role="status"></div>
 <div class="still" id="still" role="alert" hidden></div>
+<div id="fly" aria-hidden="true"><span id="flyT"></span><small id="flyC">Reading today</small></div>
 
 <dialog class="sheet" id="bjSheet" aria-labelledby="bjTitle">
   <div class="sheet-in">
@@ -979,9 +1043,10 @@ dialog.sheet .sheet-body,.chatl,.pflist{overscroll-behavior:contain}
   <div class="sheet-in">
     <div class="sheet-head"><h2 id="ntTitle">Notes and highlights</h2><button class="x" data-close>Close</button></div>
     <div class="sheet-body">
+      <div class="ntfor" id="ntFor" style="display:none"><div class="nfh"><b id="ntForRef"></b><button id="ntForX" type="button">Clear</button></div><p id="ntForQ"></p></div>
       <textarea class="ntin" id="ntText" placeholder="Write a note about what you read" aria-label="New note"></textarea>
       <div class="mkrow"><button class="go" id="ntSave">Save note</button></div>
-      <p class="foot" style="margin:14px 0 0">Double tap a word in the Bible to highlight it. Touch and hold a word to copy it.</p>
+      <p class="foot" style="margin:14px 0 0">In the Bible: touch and hold a verse to highlight it, double tap a verse to write a note, tap a verse number for related verses.</p>
       <div id="ntList" style="margin-top:14px"></div>
     </div>
   </div>
@@ -1010,6 +1075,29 @@ dialog.sheet .sheet-body,.chatl,.pflist{overscroll-behavior:contain}
   </div>
 </dialog>
 
+<dialog class="sheet" id="xrSheet" aria-labelledby="xrTitle">
+  <div class="sheet-in">
+    <div class="sheet-head"><h2 id="xrTitle">Cross references</h2><button class="x" data-close>Close</button></div>
+    <div class="xr-body">
+      <div class="xr-src" id="xrSrc"><b id="xrSrcRef"></b><span id="xrSrcTxt"></span></div>
+      <div class="xr-stage">
+        <div class="xr-star" id="xrStar" tabindex="0" aria-label="Map of related verses. Touch and drag around it. Double tap a branch to open that verse."></div>
+        <button class="xr-pill l" id="xrBack" style="display:none">‹ Back</button>
+        <button class="xr-pill r" id="xrMore" style="display:none">More</button>
+      </div>
+      <div class="xr-card" id="xrCard" aria-live="polite">
+        <div class="xr-ref"><b id="xrRef"></b><span id="xrMeta"></span></div>
+        <div class="xr-txt" id="xrTxt"></div>
+        <div class="xr-hint" id="xrHint">Touch and drag around the star. Double tap a branch to open it.</div>
+      </div>
+      <div class="xr-btns">
+        <button class="go" id="xrOpen">Open verse</button>
+        <button id="xrMap">Map from here</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
 <dialog class="sheet" id="licSheet" aria-labelledby="licTitle">
   <div class="sheet-in">
     <div class="sheet-head"><h2 id="licTitle">Licenses and sources</h2><button class="x" data-close>Close</button></div>
@@ -1024,6 +1112,7 @@ dialog.sheet .sheet-body,.chatl,.pflist{overscroll-behavior:contain}
       <p class="foot" id="syncNote" style="margin:0 0 6px"></p>
       <button class="mkbtn" id="acctBtn" hidden style="margin:8px 0 6px"></button>
       <div class="srow2"><div><div class="sub-h">Bible text size</div><div class="stepper" id="hSize"></div></div><div><div class="sub-h">Interface size</div><div class="seg" id="hUi"></div></div></div>
+      <div class="srow2"><div><div class="sub-h">Verse map</div><div class="seg" id="hXr"></div></div><div class="foot" style="align-self:end;margin:0">Tap a verse number to see related verses. Works in the KJV and Louis Segond for now.</div></div>
       <div class="srow2"><div><div class="sub-h">Glass press</div><div class="seg" id="hPress"></div></div><div><div class="sub-h">Click sound</div><div class="seg" id="hSnd"></div></div></div>
       <div class="sub-h">Font</div>
       <div class="seg" id="hFont"></div>
@@ -1205,7 +1294,7 @@ function loadVersion(id){
 }
 
 /* ---------- reader ---------- */
-var openToken = 0;
+var openToken = 0, pendingV = 0;
 function renderChapter(mode){
   var tok = ++openToken;
   $("bookName").textContent = bookName(pos.b);
@@ -1237,13 +1326,23 @@ function renderChapter(mode){
         if (marks[ws.getAttribute("data-k")] && !marks[ws.getAttribute("data-k")].d) ws.className = "w mk";
         span.appendChild(ws); wi++;
       }
-      span.setAttribute("data-t", vtxt);
+      span.setAttribute("data-t", vtxt); span.setAttribute("data-n", String(i + 1));
+      if (marks[markKey(settings.ver, pos.b, pos.c, i + 1, "V")] && !marks[markKey(settings.ver, pos.b, pos.c, i + 1, "V")].d) span.classList.add("vh");
       frag.appendChild(span);
     }
     box.innerHTML = "";
     box.appendChild(frag);
+    markNotedVerses();
     if (mode === "restore") window.scrollTo(0, pos.y || 0); else window.scrollTo(0, 0);
-    if (!sget("bh:hlhint", false)){ sset("bh:hlhint", true); setTimeout(function(){ if (screen === "read") toast("Double tap a word to highlight it. Touch and hold a word to copy it."); }, 1400); }
+    if (pendingV){
+      var pvEl = box.querySelector('.v[data-n="' + pendingV + '"]'); pendingV = 0;
+      if (pvEl){
+        try { pvEl.scrollIntoView({block: "center"}); } catch(e){ pvEl.scrollIntoView(); }
+        pvEl.classList.add("vflash"); setTimeout(function(){ pvEl.classList.remove("vflash"); }, 3000);
+      }
+    }
+    if (!sget("bh:vhint", false)){ sset("bh:vhint", true); setTimeout(function(){ if (screen === "read") toast("Touch and hold a verse to highlight it. Double tap it to write a note. Tap its number for related verses."); }, 2500); }
+    flyClock();
     if (settings.ver === "gnvm") setTimeout(gnvCodes, 400);
   }).catch(function(e){
     if (tok !== openToken) return;
@@ -1306,7 +1405,7 @@ function liveMarks(){
   return Object.keys(marks).filter(function(k){ return !marks[k].d; }).sort(function(a, b){
     var x = a.split("|"), y = b.split("|");
     if (x[0] !== y[0]) return x[0] < y[0] ? -1 : 1;
-    for (var i = 1; i < 5; i++) if (+x[i] !== +y[i]) return +x[i] - +y[i];
+    for (var i = 1; i < 5; i++){ var p = x[i] === "V" ? -1 : +x[i], q = y[i] === "V" ? -1 : +y[i]; if (p !== q) return p - q; }
     return 0;
   });
 }
@@ -1368,26 +1467,60 @@ function toggleMark(t){
   saveMarks();
   renderMarksCount();
 }
-/* one tap does nothing, touch and hold copies (the phone does that), two quick taps on a word highlight it */
+/* verses: touch and hold highlights the whole verse, two quick taps write a note, a tap on the verse number opens the map of related verses */
 (function(){
-  var box = $("text"), dt = {t: 0, el: null}, down = null, hit = false;
+  var box = $("text"), st = null, last = {t: 0, v: null}, holdT = 0, fired = false;
   function clearSel(){ try { var s = window.getSelection && window.getSelection(); if (s && s.removeAllRanges) s.removeAllRanges(); } catch(e){} }
-  box.addEventListener("pointerdown", function(e){ down = {t: Date.now(), x: e.clientX, y: e.clientY}; });
-  box.addEventListener("pointercancel", function(){ down = null; dt.el = null; });
-  box.addEventListener("pointerup", function(e){
-    var t = e.target;
-    if (!down || !t.classList || !t.classList.contains("w")){ down = null; dt.el = null; return; }
-    var held = Date.now() - down.t, moved = Math.abs(e.clientX - down.x) + Math.abs(e.clientY - down.y);
-    down = null;
-    if (held > 450 || moved > 12){ dt.el = null; return; }
-    var now = Date.now();
-    if (dt.el === t && now - dt.t < 380){
-      dt.el = null; hit = true; toggleMark(t);
-      clearSel(); setTimeout(clearSel, 0); setTimeout(clearSel, 80);
-    } else { dt.el = t; dt.t = now; }
+  function onNumber(v, x, y){
+    var s = v.querySelector("sup"); if (!s) return false;
+    var r = s.getBoundingClientRect();
+    return x >= r.left - 12 && x <= r.right + 12 && y >= r.top - 12 && y <= r.bottom + 12;
+  }
+  box.addEventListener("pointerdown", function(e){
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    var v = e.target && e.target.closest ? e.target.closest(".v") : null;
+    clearTimeout(holdT); fired = false;
+    if (!v){ st = null; return; }
+    st = {v: v, x: e.clientX, y: e.clientY, t: Date.now(), moved: false, num: onNumber(v, e.clientX, e.clientY)};
+    if (!st.num) holdT = setTimeout(function(){ if (st && !st.moved){ fired = true; clearSel(); toggleVerseMark(st.v); } }, 480);
   });
-  box.addEventListener("touchend", function(e){ if (hit){ hit = false; e.preventDefault(); } }, {passive: false});
+  box.addEventListener("pointermove", function(e){
+    if (st && Math.abs(e.clientX - st.x) + Math.abs(e.clientY - st.y) > 10){ st.moved = true; clearTimeout(holdT); }
+  });
+  box.addEventListener("pointercancel", function(){ clearTimeout(holdT); st = null; });
+  window.addEventListener("scroll", function(){ clearTimeout(holdT); if (st) st.moved = true; }, {passive: true});
+  box.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+  box.addEventListener("pointerup", function(e){
+    clearTimeout(holdT);
+    var s = st; st = null;
+    if (!s || fired || s.moved || Date.now() - s.t > 450){ last.t = 0; return; }
+    var n = +s.v.getAttribute("data-n");
+    if (!n){ return; }
+    if (s.num){ last.t = 0; if (xrOn()) openStar(pos.b, pos.c, n); return; }
+    var now = Date.now();
+    if (last.v === s.v && now - last.t < 380){ last.t = 0; clearSel(); noteVerse(n, s.v.getAttribute("data-t") || ""); }
+    else last = {t: now, v: s.v};
+  });
 })();
+function toggleVerseMark(vEl){
+  var n = +vEl.getAttribute("data-n"), k = markKey(settings.ver, pos.b, pos.c, n, "V"), m = marks[k], vt = vEl.getAttribute("data-t") || "";
+  if (m && !m.d){ marks[k] = {w: m.w, x: "", t: Date.now(), d: 1, vs: 1}; vEl.classList.remove("vh"); toast("Highlight removed from verse " + n + "."); }
+  else { marks[k] = {w: vt.slice(0, 700), x: "", t: Date.now(), vs: 1}; vEl.classList.add("vh"); toast("Verse " + n + " highlighted. Double tap a verse to write a note."); }
+  saveMarks(); renderMarksCount();
+  try { if (navigator.vibrate) navigator.vibrate(14); } catch(e){}
+}
+function markNotedVerses(){
+  var at = {}, vs = $("text").querySelectorAll(".v"), i;
+  liveNotes().forEach(function(k){ var p = notes[k].p; if (p && p[0] === pos.b && p[1] === pos.c) at[p[2]] = 1; });
+  for (i = 0; i < vs.length; i++) vs[i].classList.toggle("hn", !!at[+vs[i].getAttribute("data-n")]);
+}
+function copyText(txt){
+  var done = function(){ toast("Copied."); };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function(){ toast("Could not copy."); });
+    else toast("Could not copy.");
+  } catch(e){ toast("Could not copy."); }
+}
 function renderMarksCount(){ var n = $("hMarksN"); if (n) n.textContent = String(liveMarks().length); }
 function refOfKey(k){
   var p = k.split("|"), v = VERSIONS.filter(function(x){ return x.id === p[0]; })[0];
@@ -1396,6 +1529,7 @@ function refOfKey(k){
 function marksText(){
   return liveMarks().map(function(k){
     var r = refOfKey(k), m = marks[k];
+    if (m.vs) return r.ver + " | " + r.ref + " | whole verse | " + m.w;
     return r.ver + " | " + (m.c ? m.c + " | " + (m.n || "?") + " places | " : "") + r.ref + " | word " + r.pos + " | " + m.w + " | " + (m.x || "");
   }).join("\n");
 }
@@ -1450,7 +1584,7 @@ function route(){
   if (Date.now() - navAt > 700) closeAllSheets();
   var h = (location.hash || "").replace("#", "");
   var next = (h === "read" || h === "history" || h === "plans") ? h : "home";
-  if (screen === "read" && next !== "read"){ pos.y = window.scrollY || 0; savePos(); saveDays(); cloudFlushNow(); }
+  if (screen === "read" && next !== "read"){ pos.y = window.scrollY || 0; savePos(); saveDays(); cloudFlushNow(); userPaused = false; flyKey = ""; }
   var changed = next !== screen;
   screen = next;
   $("vHome").hidden = next !== "home";
@@ -1530,27 +1664,29 @@ function renderNotes(){
   liveNotes().forEach(function(k){ items.push({n: k, t: notes[k].t || 0}); });
   liveMarks().forEach(function(k){ items.push({m: k, t: marks[k].t || 0}); });
   items.sort(function(a, b){ return b.t - a.t; });
-  if (!items.length){ box.appendChild(el("p", "empty", "Nothing here yet. Write a note above, or double tap a word in the Bible to highlight it. Only you can see them.")); return; }
+  if (!items.length){ box.appendChild(el("p", "empty", "Nothing here yet. Write a note above, or touch and hold a verse in the Bible to highlight it. Only you can see them.")); return; }
   function dateOf(t){ return new Date(t).toLocaleDateString("en-US", {month: "short", day: "numeric", year: "numeric"}); }
   items.forEach(function(x){
     if (x.n){
       var k = x.n, n = notes[k], it = el("div", "nti"), h = el("div", "nh");
       h.appendChild(el("span", null, dateOf(n.t)));
       h.appendChild(el("span", null, n.r || ""));
-      it.appendChild(h); it.appendChild(el("p", "nx", n.x));
+      it.appendChild(h);
+      if (n.q) it.appendChild(el("p", "nx hlc", "\u201c" + n.q + "\u201d"));
+      it.appendChild(el("p", "nx", n.x));
       var rm = el("button", null, "Remove"), armed = false;
       rm.addEventListener("click", function(){
         if (!armed){ armed = true; rm.textContent = "Tap again to remove"; return; }
-        notes[k] = {t: Date.now(), d: 1}; saveNotes(); renderNotes(); renderNoteTile();
+        notes[k] = {t: Date.now(), d: 1}; saveNotes(); renderNotes(); renderNoteTile(); markNotedVerses();
       });
       it.appendChild(rm); box.appendChild(it);
       return;
     }
     var mk = x.m, m = marks[mk], r = refOfKey(mk), hi = el("div", "nti hli"), hh = el("div", "nh");
-    hh.appendChild(el("span", null, dateOf(m.t) + " \u00b7 Highlight"));
+    hh.appendChild(el("span", null, dateOf(m.t) + (m.vs ? " \u00b7 Verse highlight" : " \u00b7 Highlight")));
     hh.appendChild(el("span", null, r.ver + " " + r.ref));
     hi.appendChild(hh);
-    hi.appendChild(el("p", "nx hlw", "\u201c" + m.w + "\u201d"));
+    hi.appendChild(el("p", m.vs ? "nx vsw" : "nx hlw", "\u201c" + m.w + "\u201d"));
     if (m.x) hi.appendChild(el("p", "nx hlc", m.x));
     if (m.nt) hi.appendChild(el("p", "nx hln", m.nt));
     var row = el("div", "hlrow"), ed = el("button", null, m.nt ? "Edit note" : "Add a note"), rm2 = el("button", null, "Remove"), armed2 = false;
@@ -1571,7 +1707,9 @@ function renderNotes(){
       if (!armed2){ armed2 = true; rm2.textContent = "Tap again to remove"; return; }
       marks[mk] = {w: m.w, x: m.x, t: Date.now(), d: 1}; saveMarks(); renderMarksCount(); renderNotes(); renderNoteTile();
     });
-    row.appendChild(ed); row.appendChild(rm2); hi.appendChild(row); box.appendChild(hi);
+    row.appendChild(ed);
+    if (m.vs){ var cpv = el("button", null, "Copy"); cpv.addEventListener("click", function(){ copyText(r.ref + " (" + r.ver + ")\n" + m.w); }); row.appendChild(cpv); }
+    row.appendChild(rm2); hi.appendChild(row); box.appendChild(hi);
   });
   var cp = el("button", "pbtn", "Copy all highlights"); cp.style.marginTop = "6px";
   cp.addEventListener("click", function(){
@@ -1583,11 +1721,26 @@ function renderNotes(){
   });
   if (liveMarks().length) box.appendChild(cp);
 }
-$("tNote").addEventListener("click", function(){ renderNotes(); openSheet($("ntSheet")); });
+var ntTarget = null;
+function setNtFor(t){
+  ntTarget = t;
+  $("ntFor").style.display = t ? "" : "none";
+  if (t){ $("ntForRef").textContent = "Note on " + t.r; $("ntForQ").textContent = t.q; }
+}
+$("ntForX").addEventListener("click", function(){ setNtFor(null); });
+function noteVerse(n, vt){
+  setNtFor({r: bookName(pos.b) + " " + (pos.c + 1) + ":" + n, q: vt, p: [pos.b, pos.c, n]});
+  renderNotes(); openSheet($("ntSheet"));
+  setTimeout(function(){ try { $("ntText").focus(); } catch(e){} }, 150);
+}
+$("tNote").addEventListener("click", function(){ setNtFor(null); renderNotes(); openSheet($("ntSheet")); });
 $("ntSave").addEventListener("click", function(){
   var x = $("ntText").value.trim();
   if (!x){ toast("Write something first."); return; }
-  notes["n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)] = {x: x.slice(0, 4000), t: Date.now(), r: bookName(pos.b) + " " + (pos.c + 1)};
+  var nn = {x: x.slice(0, 4000), t: Date.now(), r: ntTarget ? ntTarget.r : bookName(pos.b) + " " + (pos.c + 1)};
+  if (ntTarget){ nn.q = String(ntTarget.q || "").slice(0, 400); nn.p = ntTarget.p; }
+  notes["n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)] = nn;
+  setNtFor(null); markNotedVerses();
   $("ntText").value = ""; saveNotes(); renderNotes(); renderNoteTile(); toast("Note saved.");
 });
 /* the picture is a menu: Bible, lamp, hourglass, ink and paper */
@@ -1643,11 +1796,11 @@ function artHint(){
 
 /* ---------- timer: runs only while the reader is open ---------- */
 var last = Date.now(), lastAct = Date.now(), idle = false, tickN = 0;
-var idleMs = IDLE_MIN, idleFor = 0;
+var idleMs = IDLE_MIN, idleFor = 0, userPaused = false, flyKey = "";
 function act(){
   lastAct = Date.now();
   if (!$("still").hidden) $("still").hidden = true;
-  if (idle){ idle = false; if (screen === "read") toast("Counting again."); }
+  if (idle && !userPaused){ idle = false; if (screen === "read") toast("Counting again."); }
   if (paper.on && paper.run && !paper.ask && lastAct - paper.last < 5000) paper.conf = lastAct;
 }
 /* time allowed without a touch: 2 seconds for each word on the screen, 1 to 5 minutes */
@@ -1754,10 +1907,11 @@ function renderDock(counting){
   var t = todaySec(), g = goalSec();
   $("clock").textContent = fmt(t);
   $("wick").style.setProperty("--p", Math.min(100, (t / g) * 100) + "%");
-  $("sub").textContent = t >= g ? "Daily goal reached" : Math.ceil((g - t) / 60) + " min to your daily goal";
+  $("sub").textContent = userPaused ? "Touch the time to play" : t >= g ? "Daily goal reached" : Math.ceil((g - t) / 60) + " min to your daily goal";
   var st = $("state");
   st.className = "state" + (counting ? " on" : "");
-  $("stateTxt").textContent = counting ? "Counting" : (idle ? "Paused, no activity" : "Paused");
+  $("stateTxt").textContent = counting ? "Counting" : (userPaused ? "Paused by you" : (idle ? "Paused, no activity" : "Paused"));
+  $("pp").className = "pp" + (userPaused ? " paused" : "");
 }
 function tick(){
   var now = Date.now(), dt = Math.min(now - last, 3000);
@@ -1766,12 +1920,12 @@ function tick(){
   if (reading){
     if (idleFor !== lastAct || since < 5000){ idleFor = lastAct; idleMs = calcIdle(); }
     if (since > idleMs + IDLE_GRACE) idle = true;
-    var ask = since > idleMs && !document.hidden;
+    var ask = since > idleMs && !document.hidden && !userPaused;
     if (ask && st.hidden){ try { if (navigator.vibrate) navigator.vibrate(150); } catch(e){} }
     if (ask) st.textContent = idle ? "Paused. Touch the screen to count again." : "Still reading? Touch the screen to keep counting.";
     st.hidden = !ask;
   } else if (!st.hidden) st.hidden = true;
-  var counting = reading && !document.hidden && !idle;
+  var counting = reading && !document.hidden && !idle && !userPaused;
   if (counting) addTime(dt / 1000);
   paperTick(now);
   if (counting || (paper.on && paper.run)){
@@ -1800,7 +1954,7 @@ document.addEventListener("touchmove", function(e){
   if (!t || !t.closest || t.closest("input,textarea,select,.cpbox")) return;
   var n = t, ok = false;
   while (n && n.nodeType === 1 && n.tagName !== "DIALOG"){
-    if (n.matches(".sheet-body, .chatl, .pflist") && n.scrollHeight > n.clientHeight + 1){ ok = true; break; }
+    if (n.matches(".sheet-body, .chatl, .pflist, .xr-card") && n.scrollHeight > n.clientHeight + 1){ ok = true; break; }
     n = n.parentNode;
   }
   if (!ok) e.preventDefault();
@@ -1958,6 +2112,7 @@ function renderHome(){
 }
 function setText(){ saveSettings(); applyLook(); renderTextControls(); }
 function renderTextControls(){
+  seg($("hXr"), [["On", true], ["Off", false]], function(v){ return xrOn() === v; }, function(v){ settings.xr = v; saveSettings(); renderTextControls(); });
   seg($("hPress"), [["On", true], ["Off", false]], function(v){ return pressOn() === v; }, function(v){ settings.press = v; saveSettings(); renderTextControls(); });
   seg($("hSnd"), [["On", true], ["Off", false]], function(v){ return soundOn() === v; }, function(v){ settings.snd = v; saveSettings(); renderTextControls(); if (v) clickSound(true); });
   seg($("hUi"), [["A", 1], ["A", 1.1], ["A", 1.2]], function(v){ return uiZ() === v; }, function(v){
@@ -3654,6 +3809,321 @@ window.addEventListener("scroll", function(){ pressEnd(false); }, {passive: true
 window.addEventListener("blur", function(){ pressEnd(false); });
 document.addEventListener("visibilitychange", function(){ if (document.hidden) pressEnd(false); });
 
+/* ---------- the time: shows in the middle of the screen when a chapter opens, then flies to the corner ---------- */
+$("clockBtn").addEventListener("click", function(){
+  if (paper.on) return;
+  userPaused = !userPaused;
+  if (!userPaused){ lastAct = Date.now(); idle = false; last = Date.now(); $("still").hidden = true; }
+  renderDock(!userPaused && !idle);
+  toast(userPaused ? "Timer paused. Touch the time to play." : "Timer playing.");
+  clickSound(true);
+});
+function flyClock(){
+  var key = pos.b + ":" + pos.c;
+  if (flyKey === key) return;
+  flyKey = key;
+  if (calm() || screen !== "read" || paper.on) return;
+  var src = $("clock"), box = $("fly"), r = src.getBoundingClientRect();
+  if (!r.width) return;
+  $("flyT").textContent = fmt(todaySec());
+  var cs = getComputedStyle(src), sc = Math.min(3.2, window.innerWidth * .8 / r.width);
+  box.style.cssText = "display:block;left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px;font-size:" + cs.fontSize + ";line-height:" + r.height + "px;opacity:0;transition:none;transform:translate(" + (window.innerWidth / 2 - (r.left + r.width / 2)) + "px," + (window.innerHeight * .42 - (r.top + r.height / 2)) + "px) scale(" + sc + ")";
+  $("flyC").style.opacity = "1";
+  src.style.visibility = "hidden";
+  void box.offsetWidth;
+  box.style.transition = "opacity .4s ease"; box.style.opacity = "1";
+  setTimeout(function(){
+    $("flyC").style.opacity = "0";
+    box.style.transition = "transform .85s cubic-bezier(.5,0,.2,1)";
+    box.style.transform = "translate(0,0) scale(1)";
+  }, 1300);
+  setTimeout(function(){ box.style.display = "none"; src.style.visibility = ""; }, 2250);
+}
+
+/* ---------- verse map: cross-reference starburst ---------- */
+var XRN = 12, SVGNS = "http://www.w3.org/2000/svg";
+var xr = {data: null, load: null, cs: null, src: null, all: [], page: 0, rays: [], sel: -1, stack: [], tok: 0, txTok: 0, tap: {t: 0, i: -1}, parts: null};
+function xrOn(){ return settings.xr !== false; }
+/* only the KJV and Louis Segond for now (the link list is built on KJV verse numbers, and these two match it verse for verse) */
+function xrVerOk(){ var id = verInfo().id; return id === "kjv" || id === "lsg"; }
+function xrReady(){ return xrOn() && xrVerOk(); }
+function xrLoad(){
+  if (xr.data) return Promise.resolve(xr.data);
+  if (xr.load) return xr.load;
+  if (typeof DecompressionStream === "undefined") return Promise.reject(new Error("nodecomp"));
+  xr.load = fetchPack("bibles/segond-refs.txt").then(function(bytes){
+    return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+  }).then(function(t){
+    var d = JSON.parse(t), cs = [], a = 0, i;
+    for (i = 0; i < d.vc.length; i++){ cs.push(a); a += d.vc[i]; }
+    cs.push(a); xr.cs = cs; xr.data = d; return d;
+  }).catch(function(e){ xr.load = null; throw e; });
+  return xr.load;
+}
+function xrG(b, c, v){ return xr.cs[giOf(b, c)] + v - 1; }
+function xrAt(g){
+  var lo = 0, hi = xr.cs.length - 2, m;
+  while (lo < hi){ m = (lo + hi + 1) >> 1; if (xr.cs[m] <= g) lo = m; else hi = m - 1; }
+  var x = bcOf(lo); return {b: x.b, c: x.c, v: g - xr.cs[lo] + 1};
+}
+function xrLabel(g, n, full){
+  var a = xrAt(g), nm = function(b){ return full ? bookName(b) : bookAbbr(b); }, s = nm(a.b) + " " + (a.c + 1) + ":" + a.v, e;
+  if (n > 0){
+    e = xrAt(g + n);
+    s += "–" + (e.b !== a.b ? nm(e.b) + " " + (e.c + 1) + ":" : e.c !== a.c ? (e.c + 1) + ":" : "") + e.v;
+  }
+  return s;
+}
+function xrPieces(data, g, n){
+  var out = [], i, a, row, t;
+  for (i = 0; i <= n; i++){
+    a = xrAt(g + i); row = data[a.b] && data[a.b][a.c];
+    t = row ? row[a.v - 1] : "";
+    if (!t) return null;
+    out.push({a: a, t: String(t).replace(/'/g, "’")});
+  }
+  return out;
+}
+function xrText(g, n){
+  var ver = verInfo().id;
+  return loadVersion(ver).then(function(d){
+    var p = xrPieces(d, g, n);
+    if (p || ver === "kjv") return {p: p, ver: ver};
+    return loadVersion("kjv").then(function(k){ return {p: xrPieces(k, g, n), ver: "kjv"}; });
+  });
+}
+function xrWrite(box, p){
+  box.textContent = "";
+  if (!p) return;
+  var last = null;
+  p.forEach(function(x, i){
+    if (p.length > 1) box.appendChild(el("sup", null, (last && x.a.c !== last.c ? (x.a.c + 1) + ":" : "") + x.a.v));
+    box.appendChild(document.createTextNode(x.t + (i < p.length - 1 ? " " : "")));
+    last = x.a;
+  });
+}
+function xrVer(id){ var v = VERSIONS.filter(function(x){ return x.id === id; })[0]; return v ? v.short || v.name : id; }
+function xrHash(n){ n = (n ^ 61) ^ (n >>> 16); n = n + (n << 3); n = n ^ (n >>> 4); n = Math.imul(n, 0x27d4eb2d); n = n ^ (n >>> 15); return (n >>> 0) / 4294967296; }
+function xrGeom(g, n, off){
+  var out = [], step = Math.PI * 2 / n, i, rank, a, len;
+  for (i = 0; i < n; i++){
+    rank = off + i;
+    a = -Math.PI / 2 + i * step + (xrHash(g * 31 + rank) - .5) * Math.min(step * .34, .45);
+    len = (76 - Math.min(rank, 20) * 1.1) * (.74 + .26 * xrHash(g * 17 + rank * 7 + 3));
+    out.push({a: a, len: len});
+  }
+  return out;
+}
+function xrNode(tag, attrs, parent){
+  var e = document.createElementNS(SVGNS, tag), k;
+  for (k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function xrDraw(){
+  var box = $("xrStar"), svg, defs, f, mg, i, r, g1;
+  box.textContent = "";
+  svg = xrNode("svg", {viewBox: "-112 -112 224 224", "class": "xr-svg", "aria-hidden": "true"}, box);
+  defs = xrNode("defs", {}, svg);
+  f = xrNode("filter", {id: "xrg", x: "-60%", y: "-60%", width: "220%", height: "220%"}, defs);
+  xrNode("feGaussianBlur", {stdDeviation: "3.4", result: "b"}, f);
+  mg = xrNode("feMerge", {}, f); xrNode("feMergeNode", {"in": "b"}, mg); xrNode("feMergeNode", {"in": "SourceGraphic"}, mg);
+  xrNode("circle", {r: "86", "class": "xr-ring"}, svg);
+  g1 = xrNode("g", {}, svg);
+  for (i = 0; i < xr.rays.length; i++){
+    r = xr.rays[i]; r.g0 = r.v & 32767; r.n0 = r.v >> 15;
+    r.p = xrNode("path", {"class": "xr-ray"}, g1);
+  }
+  xr.glow = xrNode("g", {"class": "xr-glow", filter: "url(#xrg)", opacity: "0"}, svg);
+  xr.halo = xrNode("path", {"class": "xr-halo"}, xr.glow);
+  xr.spark = xrNode("circle", {r: "4.2", "class": "xr-spark"}, xr.glow);
+  xrNode("circle", {r: "6.5", "class": "xr-core"}, svg);
+  xr.labs = xrNode("g", {}, svg);
+  for (i = 0; i < xr.rays.length; i++){
+    r = xr.rays[i];
+    r.t = xrNode("text", {"class": "xr-lab"}, xr.labs);
+    r.sm = xrLabel(r.g0, 0, false); r.full = xrLabel(r.g0, r.n0, false);
+    r.t.textContent = r.sm;
+  }
+  xr.chip = xrNode("g", {"class": "xr-chip", opacity: "0"}, svg);
+  xr.chipR = xrNode("rect", {}, xr.chip);
+  xr.chipT = xrNode("text", {}, xr.chip);
+  xr.sel = -1;
+  for (i = 0; i < xr.rays.length; i++){ xrPlace(i, false); xrLabPlace(i, false); }
+}
+function xrPlace(i, on){
+  var r = xr.rays[i], L = r.len + (on ? 7 : 0), cs = Math.cos(r.a), sn = Math.sin(r.a);
+  r.p.setAttribute("d", "M" + (cs * 6).toFixed(1) + " " + (sn * 6).toFixed(1) + "L" + (cs * L).toFixed(1) + " " + (sn * L).toFixed(1));
+  r.p.setAttribute("class", "xr-ray" + (on ? " on" : ""));
+  return {x: cs * L, y: sn * L, cs: cs, sn: sn};
+}
+/* the name of the verse sits by the tip of its branch: small, and larger on the branch you touch */
+function xrLabPlace(i, on){
+  var r = xr.rays[i], L = r.len + (on ? 7 : 0), cs = Math.cos(r.a), sn = Math.sin(r.a), tx = cs * L, ty = sn * L;
+  var txt = on ? r.full : r.sm, fs = on ? 9.4 : 6.6, w = txt.length * fs * .56 + (on ? 14 : 2), h = on ? 15 : 8.5;
+  var d = 4 + Math.abs(cs) * w / 2 + Math.abs(sn) * h / 2, x = tx + cs * d, y = ty + sn * d, mx = 109 - w / 2, my = 107 - h / 2;
+  if (Math.abs(x) > mx || Math.abs(y) > my){
+    var px = -sn, py = cs, off = 6 + Math.abs(sn) * w / 2 + Math.abs(cs) * h / 2;
+    if (Math.abs(tx + px * off) > Math.abs(tx - px * off)){ px = -px; py = -py; }
+    x = Math.max(-mx, Math.min(mx, tx + px * off)); y = Math.max(-my, Math.min(my, ty + py * off));
+  }
+  if (on){
+    r.t.style.display = "none";
+    xr.chipR.setAttribute("x", (x - w / 2).toFixed(1)); xr.chipR.setAttribute("y", (y - h / 2).toFixed(1)); xr.chipR.setAttribute("width", w.toFixed(1)); xr.chipR.setAttribute("height", h); xr.chipR.setAttribute("rx", h / 2);
+    xr.chipT.setAttribute("x", x.toFixed(1)); xr.chipT.setAttribute("y", (y + 3.3).toFixed(1)); xr.chipT.textContent = txt;
+  } else {
+    r.t.setAttribute("x", x.toFixed(1)); r.t.setAttribute("y", (y + fs * .35).toFixed(1)); r.t.style.display = "";
+  }
+}
+function xrSelect(i){
+  if (i === xr.sel || i < 0 || i >= xr.rays.length) return;
+  var prev = xr.sel;
+  if (prev >= 0){ xrPlace(prev, false); xrLabPlace(prev, false); }
+  xr.sel = i;
+  var tip = xrPlace(i, true), r = xr.rays[i];
+  xr.halo.setAttribute("d", r.p.getAttribute("d")); xr.spark.setAttribute("cx", tip.x.toFixed(1)); xr.spark.setAttribute("cy", tip.y.toFixed(1)); xr.glow.setAttribute("opacity", "1");
+  xrLabPlace(i, true);
+  xr.chip.setAttribute("opacity", "1"); xr.chip.classList.remove("pop"); void xr.chip.getBoundingClientRect(); xr.chip.classList.add("pop");
+  xrCard();
+  if (prev >= 0){ try { if (navigator.vibrate) navigator.vibrate(6); } catch(e){} }
+}
+function xrCard(){
+  var r = xr.rays[xr.sel], tok = ++xr.txTok;
+  if (!r) return;
+  var g = r.v & 32767, n = r.v >> 15, mine = xr.all.length;
+  $("xrRef").textContent = xrLabel(g, n, true);
+  $("xrMeta").textContent = (xr.page * XRN + xr.sel + 1) + " of " + mine;
+  $("xrHint").style.display = xr.touched ? "none" : "";
+  xrText(g, n).then(function(res){
+    if (tok !== xr.txTok) return;
+    xrWrite($("xrTxt"), res.p);
+    if (!res.p) $("xrTxt").textContent = "This verse is not in this Bible.";
+    if (res.ver !== verInfo().id) $("xrMeta").textContent += " · " + xrVer(res.ver);
+  }, function(){ if (tok === xr.txTok) $("xrTxt").textContent = "Could not open this Bible."; });
+  var has = xr.data.r[g] && xr.data.r[g].length;
+  $("xrMap").style.display = has ? "" : "none";
+}
+function xrClear(msg){
+  xr.rays = []; xr.sel = -1; xr.txTok++;
+  var box = $("xrStar"); box.textContent = "";
+  if (msg) box.appendChild(el("div", "xr-empty", msg));
+  $("xrRef").textContent = ""; $("xrMeta").textContent = ""; $("xrTxt").textContent = ""; $("xrHint").style.display = "none";
+  $("xrMap").style.display = "none"; $("xrMore").style.display = "none"; $("xrOpen").style.display = "none";
+}
+function xrShow(){
+  var chunk = xr.all.slice(xr.page * XRN, xr.page * XRN + XRN), geo = xrGeom(xr.src, chunk.length, xr.page * XRN), i;
+  xr.rays = geo.map(function(r, k){ r.v = chunk[k]; return r; });
+  xrDraw();
+  var more = $("xrMore");
+  $("xrOpen").style.display = "";
+  more.style.display = xr.all.length > XRN ? "" : "none";
+  more.textContent = xr.page === 0 ? "More (" + (xr.all.length - XRN) + ")" : "First " + XRN;
+  $("xrBack").style.display = xr.stack.length ? "" : "none";
+  xrSelect(0);
+}
+function xrStart(b, c, v, first){
+  var tok = ++xr.tok, ref = bookName(b) + " " + (c + 1) + ":" + v;
+  $("xrSrcRef").textContent = ref; $("xrSrcTxt").textContent = "";
+  xrClear("Opening the map…");
+  $("xrBack").style.display = xr.stack.length ? "" : "none";
+  xrLoad().then(function(d){
+    if (tok !== xr.tok) return;
+    var g = xrG(b, c, v); xr.src = g; xr.cur = {b: b, c: c, v: v};
+    xrText(g, 0).then(function(res){ if (tok === xr.tok && res.p) $("xrSrcTxt").textContent = res.p[0].t; });
+    xr.all = d.r[g] || []; xr.page = 0;
+    if (!xr.all.length){
+      if (first){ closeSheet($("xrSheet")); toast("No related verses for " + ref + "."); return; }
+      xrClear("This verse has no cross references yet."); return;
+    }
+    xrShow();
+  }, function(e){
+    if (tok !== xr.tok) return;
+    var dl = e && e.message !== "nodecomp";
+    xrClear(dl ? "Could not download the verse map. Check your connection and try again. The first time you open it, it needs the internet." : "This browser can’t open the verse map. Please update your browser and try again.");
+    if (dl){ var rt = el("button", "go", "Try again"); rt.style.cssText = "position:absolute;left:50%;bottom:16px;transform:translateX(-50%);min-height:42px;border-radius:12px;border:0;padding:0 18px;font-weight:600;background:var(--lamp);color:var(--lamp-on)"; rt.addEventListener("click", function(){ xrStart(b, c, v); }); $("xrStar").appendChild(rt); }
+  });
+}
+function openStar(b, c, v){
+  if (!xrOn()) return;
+  if (!xrVerOk()){ toast("Related verses work in the KJV and Louis Segond for now."); return; }
+  sset("bh:xrhint", true);
+  xr.stack = []; xr.touched = false;
+  if (xr.data){
+    var g = xrG(b, c, v);
+    if (!(xr.data.r[g] && xr.data.r[g].length)){ toast("No related verses for " + bookName(b) + " " + (c + 1) + ":" + v + "."); return; }
+    openSheet($("xrSheet")); xrStart(b, c, v, false);
+    return;
+  }
+  openSheet($("xrSheet")); xrStart(b, c, v, true);
+}
+function xrOpenVerse(){
+  var r = xr.rays[xr.sel]; if (!r) return;
+  var a = xrAt(r.v & 32767);
+  closeSheet($("xrSheet"));
+  pos = {b: a.b, c: a.c, y: 0}; pendingV = a.v; savePos();
+  if (screen === "read") renderChapter("top"); else go("read");
+}
+$("xrOpen").addEventListener("click", xrOpenVerse);
+$("xrMap").addEventListener("click", function(){
+  var r = xr.rays[xr.sel]; if (!r || !xr.cur) return;
+  var a = xrAt(r.v & 32767);
+  xr.stack.push(xr.cur); xrStart(a.b, a.c, a.v);
+});
+$("xrBack").addEventListener("click", function(){ var p = xr.stack.pop(); if (p) xrStart(p.b, p.c, p.v); });
+$("xrMore").addEventListener("click", function(){
+  xr.page = (xr.page + 1) % Math.ceil(xr.all.length / XRN);
+  xrShow();
+});
+$("xrSheet").addEventListener("close", function(){ xr.tok++; xr.txTok++; });
+(function(){
+  var box = $("xrStar"), down = null;
+  function pick(e){
+    var svg = box.firstChild; if (!svg || !svg.getBoundingClientRect || !xr.rays.length) return -1;
+    var rc = svg.getBoundingClientRect(), dx = e.clientX - (rc.left + rc.width / 2), dy = e.clientY - (rc.top + rc.height / 2);
+    if (dx * dx + dy * dy < 100) return -1;
+    var a = Math.atan2(dy, dx), best = -1, bd = 9, i, d, T = Math.PI * 2;
+    for (i = 0; i < xr.rays.length; i++){
+      d = Math.abs(a - xr.rays[i].a) % T; if (d > Math.PI) d = T - d;
+      if (d < bd){ bd = d; best = i; }
+    }
+    return best;
+  }
+  box.addEventListener("pointerdown", function(e){
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    if (e.target.closest && e.target.closest("button")) return;
+    var i = pick(e);
+    xr.touched = true; $("xrHint").style.display = "none";
+    down = {x: e.clientX, y: e.clientY, moved: false, i: i};
+    try { box.setPointerCapture(e.pointerId); } catch(x){}
+    if (i >= 0) xrSelect(i);
+  });
+  box.addEventListener("pointermove", function(e){
+    if (!down) return;
+    if (Math.abs(e.clientX - down.x) + Math.abs(e.clientY - down.y) > 10) down.moved = true;
+    var i = pick(e); if (i >= 0) xrSelect(i);
+  });
+  box.addEventListener("pointerup", function(e){
+    var d = down; down = null;
+    if (!d || d.moved || d.i < 0 || !xr.rays.length) { xr.tap.i = -1; return; }
+    var now = Date.now();
+    if (xr.tap.i === d.i && now - xr.tap.t < 380){ xr.tap.i = -1; xrOpenVerse(); }
+    else xr.tap = {t: now, i: d.i};
+  });
+  box.addEventListener("pointercancel", function(){ down = null; });
+  box.addEventListener("keydown", function(e){
+    if (!xr.rays.length) return;
+    var k = e.key, n = xr.rays.length;
+    if (k === "ArrowRight" || k === "ArrowDown"){ xrSelect((xr.sel + 1) % n); e.preventDefault(); }
+    else if (k === "ArrowLeft" || k === "ArrowUp"){ xrSelect((xr.sel + n - 1) % n); e.preventDefault(); }
+    else if (k === "Enter"){ xrOpenVerse(); e.preventDefault(); }
+  });
+  var tx = $("xrCard"), tt = {t: 0};
+  tx.addEventListener("pointerup", function(e){
+    var now = Date.now();
+    if (now - tt.t < 380){ tt.t = 0; xrOpenVerse(); } else tt.t = now;
+  });
+})();
+
 /* ---------- licenses and sources ---------- */
 var LIC = {"kjv": ["1611 (1769 edition)", "Public domain."], "asv": ["1901", "Public domain."], "akjv": ["1999, the King James text with modern words", "Public domain. Released by its editor."], "web": ["2000", "Public domain. Released by its editors."], "gnv": ["1599", "Public domain."], "lsg": ["1910", "Public domain."], "rv09": ["1909", "Public domain (published before 1929). Text: Open Bibles collection, github.com/seven1m/open-bibles."], "lut": ["1912", "Public domain (published before 1929). Text: Free Bible Software Group, through the Open Bibles collection."], "riv": ["1924", "Public domain (published before 1929). Text: Free Bible Software Group, through the Open Bibles collection."], "tb": ["1917", "Public domain (published before 1929). Text: github.com/thiagobodruk/bible."], "syn": ["1876", "Public domain (published before 1929). Text: Zefania XML Bible collection, through the Open Bibles collection."], "cuv": ["1919, traditional characters", "Public domain (published before 1929). Text: Open Bibles collection."], "cuvs": ["1919, simplified characters", "Public domain (published before 1929). Text: Open Bibles collection."], "svv": ["1637", "Public domain. Text: Zefania XML Bible collection, through the Open Bibles collection."]};
 function renderLic(){
@@ -3664,6 +4134,10 @@ function renderLic(){
     it.appendChild(el("span", null, (l[0] ? l[0] + ". " : "") + l[1]));
     box.appendChild(it);
   });
+  var xl = el("div", "licrow");
+  xl.appendChild(el("b", null, "Verse map (cross references)"));
+  xl.appendChild(el("span", null, "The links between verses are the references printed in the Louis Segond 1910 Bible (the edition with parallel passages). That Bible is in the public domain. The digital text is from BibleCorps (github.com/BibleCorps/FRA-B-LSG1910-PD-UBS), marked Public Domain. Only the references were taken from it. The same links are used for the KJV, because its verse numbers match."));
+  box.appendChild(xl);
 }
 $("licBtn").addEventListener("click", function(){ renderLic(); openSheet($("licSheet")); });
 
