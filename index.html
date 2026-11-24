@@ -78,7 +78,7 @@ main{max-width:38rem;margin:0 auto;padding:30px 22px 190px}
 .toast.on{opacity:1}
 
 /* sheets */
-dialog.sheet{width:100%;max-width:34rem;max-height:88vh;margin:auto auto 0;padding:0;border:0;border-radius:20px 20px 0 0;background:var(--surface);color:var(--ink);overflow:hidden}
+dialog.sheet{width:100%;max-width:calc(34rem * var(--tz,1));max-height:88vh;margin:auto auto 0;padding:0;border:0;border-radius:20px 20px 0 0;background:var(--surface);color:var(--ink);overflow:hidden}
 dialog.sheet::backdrop{background:rgba(8,12,28,.6)}
 .sheet-in{display:flex;flex-direction:column;max-height:88vh}
 .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 12px;border-bottom:1px solid var(--line)}
@@ -446,13 +446,13 @@ dialog.sheet{border:1.500px solid transparent;border-bottom:0;background:linear-
 .thi p{margin:4px 0 0;font-size:15.500px;line-height:1.4;overflow-wrap:anywhere}
 /* tutorial */
 #tut{position:absolute;left:0;top:0;width:100%;height:0;z-index:30;pointer-events:none}
-#tutArrow{position:absolute;width:40px;height:50px;margin-left:-20px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.6));animation:tutbob 1s ease-in-out infinite}
+#tutArrow{position:absolute;width:calc(40px * var(--tz,1));height:calc(50px * var(--tz,1));margin-left:calc(-20px * var(--tz,1));filter:drop-shadow(0 3px 5px rgba(0,0,0,.6));animation:tutbob 1s ease-in-out infinite}
 #tutArrow.up svg{transform:rotate(180deg)}
 #tutArrow svg{display:block;width:100%;height:100%}
 @keyframes tutbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 #tutArrow.up{animation-name:tutbob2}
 @keyframes tutbob2{0%,100%{transform:translateY(0)}50%{transform:translateY(9px)}}
-#tutBox{position:absolute;left:50%;transform:translateX(-50%);width:min(330px,calc(100% - 44px));pointer-events:auto;border-radius:14px;padding:9px 12px 10px;color:var(--ink);font-size:14.500px;line-height:1.35;border:2px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,#8a6314 0%,#f8dd8a 18%,#c9962a 38%,#fff3c4 50%,#d4a232 64%,#8a6314 82%,#f2c14e 100%) border-box;box-shadow:0 8px 24px rgba(0,0,0,.55)}
+#tutBox{position:absolute;left:50%;transform:translateX(-50%) scale(var(--tz,1));transform-origin:50% 0;width:min(330px,calc(100% - 44px));pointer-events:auto;border-radius:14px;padding:9px 12px 10px;color:var(--ink);font-size:14.500px;line-height:1.35;border:2px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,#8a6314 0%,#f8dd8a 18%,#c9962a 38%,#fff3c4 50%,#d4a232 64%,#8a6314 82%,#f2c14e 100%) border-box;box-shadow:0 8px 24px rgba(0,0,0,.55)}
 #tutBox b{display:block;font-size:12px;color:var(--lamp-ink);font-weight:700;margin-bottom:2px}
 .tutbt{display:flex;gap:8px;margin-top:8px}
 .tutbt button{flex:1;border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:6px 8px;font:inherit;font-size:12.500px;font-weight:600}
@@ -517,7 +517,8 @@ dialog.sheet{border:1.500px solid transparent;border-bottom:0;background:linear-
 
 /* v6: interface size, photo crop, news feed reactions, reader profile */
 #vHome .wrap,#vPlans .wrap,#vHistory .wrap,#vPlans .top-in,#vHistory .top-in,dialog.sheet .sheet-head,dialog.sheet .sheet-body{zoom:var(--uiz,1)}
-#hPrev,.home .hhead{zoom:calc(1 / var(--uiz,1))}
+#hPrev{zoom:calc(1 / var(--uiz,1))}
+.home .hhead{zoom:calc(1 / var(--uis,1))}
 .fh .fmore,#tVotdRef{white-space:nowrap}
 .pfwrap{position:relative;flex:none;display:block}
 button.pface{padding:0;cursor:pointer;font:inherit}
@@ -1253,14 +1254,27 @@ function resetToday(){
   saveDays(); cloudTouch("m-" + monthOf(k));
 }
 
-function uiZ(){ return [1, 1.1, 1.2].indexOf(settings.ui) >= 0 ? settings.ui : 1; }
+function uiSet(){ return [1, 1.1, 1.2].indexOf(settings.ui) >= 0 ? settings.ui : 1; }
+/* a tablet: make everything bigger, in steps, until the page fills the screen. A phone is never changed.
+   The height used is the tallest seen for this width, so a bar that hides and shows does not make the page jump. */
+var tzW = 0, tzH = 0, tzSeen = 1;
+function tabZ(){
+  var w = window.innerWidth || 0, h = window.innerHeight || 0;
+  if (w !== tzW){ tzW = w; tzH = h; } else if (h > tzH) tzH = h;
+  if (w < 560 || tzH < 640) return 1;
+  var z = Math.min(w / 440, tzH / 800);
+  return z < 1.05 ? 1 : Math.min(2.2, Math.round(z * 20) / 20);
+}
+function syncTz(){ if (tabZ() === tzSeen) return false; applyLook(); return true; }
+function uiZ(){ return uiSet() * tabZ(); }
 /* browsers report the place of zoomed things in two different ways; this turns either into screen pixels */
 function visK(){ var g = $("hGrid"), w = g.clientWidth, bw = g.getBoundingClientRect().width; return (w && bw) ? uiZ() / (bw / w) : 1; }
 function applyLook(){
   var r = document.documentElement;
   if (settings.theme === "black") r.removeAttribute("data-theme"); else r.setAttribute("data-theme", settings.theme);
   r.style.setProperty("--fs", settings.size + "px");
-  r.style.setProperty("--uiz", uiZ());
+  tzSeen = tabZ();
+  r.style.setProperty("--uiz", uiZ()); r.style.setProperty("--uis", uiSet()); r.style.setProperty("--tz", tabZ());
   r.style.setProperty("--serif", FONTS[settings.font].stack);
   r.style.setProperty("--rw", settings.bold ? "600" : "400");
 }
@@ -1618,7 +1632,7 @@ $("aaBtn").addEventListener("click", function(){ resetArmed = false; renderSetti
 function openToday(){ renderToday(); openSheet($("tdSheet")); }
 $("hPlan").addEventListener("click", openToday);
 $("tBoard").addEventListener("click", function(){ openFeed(); });
-window.addEventListener("resize", function(){ if (screen === "home") applyLayout(); });
+window.addEventListener("resize", function(){ syncTz(); if (screen === "home") applyLayout(); });
 ["orientationchange", "pageshow", "focus"].forEach(function(ev){ window.addEventListener(ev, function(){ setTimeout(checkLayout, 60); setTimeout(checkLayout, 600); }); });
 if (window.visualViewport) window.visualViewport.addEventListener("resize", function(){ checkLayout(); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ checkLayout(); });
@@ -2115,7 +2129,7 @@ function renderTextControls(){
   seg($("hXr"), [["On", true], ["Off", false]], function(v){ return xrOn() === v; }, function(v){ settings.xr = v; saveSettings(); renderTextControls(); });
   seg($("hPress"), [["On", true], ["Off", false]], function(v){ return pressOn() === v; }, function(v){ settings.press = v; saveSettings(); renderTextControls(); });
   seg($("hSnd"), [["On", true], ["Off", false]], function(v){ return soundOn() === v; }, function(v){ settings.snd = v; saveSettings(); renderTextControls(); if (v) clickSound(true); });
-  seg($("hUi"), [["A", 1], ["A", 1.1], ["A", 1.2]], function(v){ return uiZ() === v; }, function(v){
+  seg($("hUi"), [["A", 1], ["A", 1.1], ["A", 1.2]], function(v){ return uiSet() === v; }, function(v){
     settings.ui = v; saveSettings(); applyLook(); renderTextControls(); if (screen === "home") applyLayout();
   });
   [].forEach.call($("hUi").children, function(b, i){ b.style.fontSize = [14, 17, 21][i] + "px"; b.setAttribute("aria-label", ["Normal size", "Large size", "Larger size"][i]); });
@@ -2563,14 +2577,14 @@ function measureVotd(){
 }
 function rowsFor(id, u){ return Math.max(2, Math.ceil((NEED[id] + 8) / (u + 8))); }
 function viewH(){ return Math.max(window.innerHeight || 0, document.documentElement.clientHeight || 0); }
-function fitKey(){ var r = $("hGrid").getBoundingClientRect(); return viewH() + "|" + Math.round(r.width) + "|" + Math.round(r.top + (window.scrollY || 0)); }
+function fitKey(){ var r = $("hGrid").getBoundingClientRect(); return viewH() + "|" + tabZ() + "|" + Math.round(r.width) + "|" + Math.round(r.top + (window.scrollY || 0)); }
 /* phones can report the screen height late or change it without telling the page, so check again */
-function checkLayout(){ if (screen === "home" && !$("vHome").hidden && fitKey() !== fitSeen) applyLayout(); }
+function checkLayout(){ syncTz(); if (screen === "home" && !$("vHome").hidden && fitKey() !== fitSeen) applyLayout(); }
 function fitGrid(){
   var grid = $("hGrid"), r = grid.getBoundingClientRect();
   if (!r.width) return 7;
   fitSeen = fitKey();
-  var artPx = (grid.clientWidth || r.width) / 1.833, avail = viewH() - (r.top * visK() + (window.scrollY || 0)) / uiZ() - 14;
+  var artPx = (grid.clientWidth || r.width) / 1.833, avail = viewH() / tabZ() - (r.top * visK() + (window.scrollY || 0)) / uiZ() - 14;
   measureVotd();
   var u = 23, rs, N, k, nu;
   for (k = 0; k < 5; k++){
@@ -2598,7 +2612,7 @@ function autoLayout(){
   var grid = $("hGrid"), r = grid.getBoundingClientRect();
   if (!r.width) return false;
   fitSeen = fitKey();
-  var W = grid.clientWidth || r.width, avail = viewH() - (r.top * visK() + (window.scrollY || 0)) / uiZ() - 14;
+  var W = grid.clientWidth || r.width, avail = viewH() / tabZ() - (r.top * visK() + (window.scrollY || 0)) / uiZ() - 14;
   var ideal = W / 1.833, vi = votdInfo(), vl = Math.min(vi.full, 2), GAP = 8, gap = GAP;
   var h = {top: 98, wt: 124, vb: 74, votd: Math.ceil(vi.hh + vl * vi.lh + 32)};
   var fixed = h.top + h.wt + h.vb + h.votd + 4 * GAP, art = avail - fixed;
@@ -3710,11 +3724,11 @@ function tutShow(){
   var k = visK(), r0 = $(TUT[tut.step][0]).getBoundingClientRect(), a0 = $("artWrap").parentNode.getBoundingClientRect();
   var r = {left: r0.left * k, top: r0.top * k, width: r0.width * k, height: r0.height * k, bottom: r0.bottom * k}, art = {top: a0.top * k, bottom: a0.bottom * k, width: a0.width};
   if (!r.width || !art.width){ tutHide(); return; }
-  var sx = window.scrollX || 0, sy = window.scrollY || 0, a = $("tutArrow"), tip = r.top + r.height * 0.32, up = tip - 54 < art.top;
+  var sx = window.scrollX || 0, sy = window.scrollY || 0, a = $("tutArrow"), tip = r.top + r.height * 0.32, up = tip - 54 * tabZ() < art.top;
   $("tut").hidden = false;
   a.className = up ? "up" : "";
   a.style.left = (r.left + r.width / 2 + sx) + "px";
-  a.style.top = ((up ? r.bottom - r.height * 0.32 : tip - 50) + sy) + "px";
+  a.style.top = ((up ? r.bottom - r.height * 0.32 : tip - 50 * tabZ()) + sy) + "px";
   $("tutStep").textContent = "Quick tour, step " + (tut.step + 1) + " of " + TUT.length;
   $("tutTxt").textContent = TUT[tut.step][1];
   $("tutBox").style.top = (art.bottom + 10 + sy) + "px";
