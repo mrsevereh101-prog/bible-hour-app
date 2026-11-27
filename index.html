@@ -779,6 +779,35 @@ dialog.sheet button:active,.top button:active,.endnav button:active{scale:.97}
   dialog.sheet button:active,.top button:active,.endnav button:active{scale:1}
   .toast{translate:0 0;transition:opacity .2s}
 }
+
+/* v19: edit a verse (with its history), search, a second Bible under each verse, hide a reader */
+.text .v{position:relative}
+.text .v.ed::before{content:"";position:absolute;left:-11px;top:.42em;bottom:.42em;width:2px;border-radius:2px;background:var(--lamp);opacity:.75}
+.text .v .cmp{display:block;margin-top:.22em;font-size:.84em;line-height:1.5;color:var(--muted);font-weight:400}
+.ntfor .nfb{display:flex;gap:6px;flex:none}
+.edref{font-size:13.500px;color:var(--muted);line-height:1.4;margin:0 0 8px}
+.edref b{color:var(--lamp-ink);font-size:15.500px;display:block;margin-bottom:2px}
+#edText{min-height:132px;font-family:var(--serif);font-size:17px;line-height:1.5}
+.edh{margin:16px 0 8px;font-size:15px;font-weight:600;color:var(--muted)}
+.nti .when{font-size:13px;color:var(--muted)}
+.srform{display:flex;gap:8px}
+.srform input{flex:1;min-width:0;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font:inherit;font-size:16px}
+.srform button{flex:none;border:0;border-radius:12px;padding:0 16px;font-weight:600;font-size:15px;background:var(--lamp);color:var(--lamp-on)}
+#srScope{flex-wrap:wrap;gap:6px}
+#srScope button{padding:7px 12px;font-size:13.500px}
+.sri{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;padding:11px 2px}
+.sri b{display:block;font-size:13.500px;font-weight:600;color:var(--lamp-ink);margin-bottom:2px}
+.sri span{display:block;font-family:var(--serif);font-size:16px;line-height:1.45;color:var(--read,var(--ink))}
+.sri mark{background:color-mix(in srgb,var(--lamp) 34%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.sri.goto{border:1px solid var(--lamp);border-radius:12px;padding:11px 14px;margin:10px 0 2px}
+.srmore{display:block;width:100%;margin:12px 0 0;border:1px solid var(--line);background:transparent;border-radius:12px;padding:12px;font-weight:600;font-size:15px}
+.srbtn{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 16px;border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:12px;padding:12px 14px;font-size:16px;text-align:left}
+.srbtn svg{width:18px;height:18px;flex:none}
+#verMode{margin:0 0 12px}
+.vernote{margin:0 0 10px;font-size:13.500px;color:var(--muted);line-height:1.4}
+.pvrow{display:flex;justify-content:center;margin-top:16px}
+.pvrow button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px}
+.still{background:var(--surface);color:var(--ink);border:1px solid var(--lamp);font-weight:600;font-size:14.500px;box-shadow:0 8px 26px rgba(0,0,0,.4)}
 </style>
 </head>
 <body>
@@ -911,6 +940,7 @@ dialog.sheet button:active,.top button:active,.endnav button:active{scale:.97}
       <textarea class="acin" id="pfThought" rows="2" maxlength="200" placeholder="A word of encouragement for other readers" aria-label="Your daily thought"></textarea>
       <p class="pfnote"><span id="pfCount">0</span> of 200 letters. Other signed-in readers can see your name, photo, flag, about and thought.</p>
       <button class="pbtn go" id="pfSave">Save profile</button>
+      <div id="pfHiddenBox" style="display:none"><h3>Hidden readers</h3><div class="pfboard"><span class="pfnote" id="pfHiddenTxt"></span><button class="pbtn" id="pfUnhide">Show them again</button></div></div>
       <div id="pfBoardBox" hidden><h3>Readers board</h3><div class="pfboard"><span class="pfnote" id="pfBoardTxt"></span><button class="pbtn" id="pfLeave">Leave the board</button></div></div>
     </div>
   </div>
@@ -936,6 +966,7 @@ dialog.sheet button:active,.top button:active,.endnav button:active{scale:.97}
       <b id="pvName"></b>
       <p class="pvabout" id="pvAbout"></p>
       <div id="pvThought"></div>
+      <div class="pvrow"><button id="pvHide" type="button">Hide this reader</button></div>
     </div>
   </div>
 </dialog>
@@ -1024,6 +1055,7 @@ dialog.sheet button:active,.top button:active,.endnav button:active{scale:.97}
       <button class="ver" id="bbGo"><div><b>Continue reading</b><span id="bbGoVal"></span></div></button>
       <button class="ver" id="bbVer"><div><b>Bible version</b><span id="bbVerVal"></span></div></button>
       <button class="ver" id="bbBook"><div><b>Book and chapter</b><span id="bbBookVal"></span></div></button>
+      <button class="ver" id="bbSearch"><div><b>Search the Bible</b><span>Find a word, a phrase or a verse</span></div></button>
       <button class="ver" id="bbPaper"><div><b>Paper Bible timer</b><span>Time your reading in your own Bible</span></div></button>
     </div></div>
   </div>
@@ -1076,7 +1108,7 @@ dialog.sheet button:active,.top button:active,.endnav button:active{scale:.97}
     <div class="sheet-body">
       <p class="vdtx" id="vdTxt"></p>
       <p class="vdref" id="vdRef"></p>
-      <button class="pbtn go" id="vdGo">Read this chapter</button>
+      <button class="pbtn go" id="vdGo">Read it in its chapter</button>
     </div>
   </div>
 </dialog>
@@ -1085,7 +1117,7 @@ dialog.sheet button:active,.top button:active,.endnav button:active{scale:.97}
   <div class="sheet-in">
     <div class="sheet-head"><h2 id="ntTitle">Notes and highlights</h2><button class="x" data-close>Close</button></div>
     <div class="sheet-body">
-      <div class="ntfor" id="ntFor" style="display:none"><div class="nfh"><b id="ntForRef"></b><button id="ntForX" type="button">Clear</button></div><p id="ntForQ"></p></div>
+      <div class="ntfor" id="ntFor" style="display:none"><div class="nfh"><b id="ntForRef"></b><span class="nfb"><button id="ntForEdit" type="button">Edit verse</button><button id="ntForX" type="button">Clear</button></span></div><p id="ntForQ"></p></div>
       <textarea class="ntin" id="ntText" placeholder="Write a note about what you read" aria-label="New note"></textarea>
       <div class="mkrow"><button class="go" id="ntSave">Save note</button></div>
       <p class="foot" style="margin:14px 0 0">In the Bible: touch and hold a verse to highlight it, double tap a verse to write a note, tap a verse number for related verses.</p>
@@ -1111,7 +1143,7 @@ dialog.sheet button:active,.top button:active,.endnav button:active{scale:.97}
 <dialog class="sheet" id="verSheet" aria-labelledby="verTitle">
   <div class="sheet-in">
     <div class="sheet-head"><h2 id="verTitle">Bible version</h2><button class="x" data-close>Close</button></div>
-    <div class="sheet-body"><div class="vers" id="verList"></div>
+    <div class="sheet-body"><div class="seg" id="verMode"></div><div class="vers" id="verList"></div>
       <button class="mkbtn" id="licBtn"><span>Licenses and sources</span></button>
 </div>
   </div>
@@ -1136,6 +1168,32 @@ dialog.sheet button:active,.top button:active,.endnav button:active{scale:.97}
         <button class="go" id="xrOpen">Open verse</button>
         <button id="xrMap">Map from here</button>
       </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="edSheet" aria-labelledby="edTitle">
+  <div class="sheet-in">
+    <div class="sheet-head"><h2 id="edTitle">Edit verse</h2><button class="x" data-close>Close</button></div>
+    <div class="sheet-body">
+      <p class="edref"><b id="edRef"></b><span id="edSub"></span></p>
+      <textarea class="ntin" id="edText" aria-label="Verse text" spellcheck="false"></textarea>
+      <div class="mkrow"><button class="go" id="edSave">Save verse</button><button id="edOrig">Back to the original</button></div>
+      <p class="foot" style="margin:12px 0 0">Only this verse changes, and only in your own copy. Every change is kept below, so you can always go back.</p>
+      <div id="edHelp"></div>
+      <div id="edHist"></div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="srSheet" aria-labelledby="srTitle">
+  <div class="sheet-in">
+    <div class="sheet-head"><h2 id="srTitle">Search the Bible</h2><button class="x" data-close>Close</button></div>
+    <div class="sheet-body">
+      <form class="srform" id="srForm"><input id="srQ" type="search" placeholder="A word, a phrase, or John 3:16" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search the Bible"><button type="submit" id="srGo">Search</button></form>
+      <div class="seg" id="srScope" style="margin-top:10px"></div>
+      <p class="foot" id="srInfo" style="margin:10px 0 0"></p>
+      <div id="srList"></div>
     </div>
   </div>
 </dialog>
@@ -1345,7 +1403,46 @@ function loadVersion(id){
   return p.then(function(bytes){
     var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
     return new Response(stream).text();
-  }).then(function(t){ cache[id] = JSON.parse(t); return cache[id]; });
+  }).then(function(t){ cache[id] = JSON.parse(t); applyEdits(id); return cache[id]; });
+}
+/* ---------- your own edits to verses ----------
+   key "version|book|chapter|verse" -> {o: the original text, t: the text now, at: when, h: [earlier texts, newest first]}
+   The Bible files are never changed: the edits are laid over them when a Bible is opened. */
+var edits = sget("bh:edits", {}), srIdx = {};
+function editKey(ver, b, c, v){ return ver + "|" + b + "|" + c + "|" + v; }
+function editOf(ver, b, c, v){ var e = edits[editKey(ver, b, c, v)]; return e && typeof e.t === "string" && e.t !== e.o ? e : null; }
+function liveEdits(){ return Object.keys(edits).filter(function(k){ var e = edits[k]; return e && typeof e.t === "string" && e.t !== e.o; }).sort(function(a, b){ return (edits[b].at || 0) - (edits[a].at || 0); }); }
+function applyEdits(id){
+  var d = cache[id], k, p, e, row;
+  if (!d) return;
+  for (k in edits){
+    p = k.split("|"); if (p[0] !== id) continue;
+    e = edits[k]; row = d[+p[1]] && d[+p[1]][+p[2]];
+    if (row && e && typeof e.t === "string" && e.t && row[+p[3] - 1] !== undefined) row[+p[3] - 1] = e.t;
+  }
+  delete srIdx[id];
+}
+function saveEdits(){ sset("bh:edits", edits); cloudTouch("edits"); }
+function setVerseText(ver, b, c, v, text){
+  var d = cache[ver], row = d && d[b] && d[b][c], k = editKey(ver, b, c, v), e = edits[k];
+  if (!row || row[v - 1] === undefined) return false;
+  text = String(text).replace(/\s+/g, " ").trim();
+  if (!text) return false;
+  if (!e) e = edits[k] = {o: String(row[v - 1]), t: String(row[v - 1]), at: 0, h: []};
+  if (text === e.t) return false;
+  e.h.unshift({t: e.t, at: e.at || 0}); if (e.h.length > 30) e.h.length = 30;
+  e.t = text; e.at = Date.now();
+  row[v - 1] = text; delete srIdx[ver];
+  saveEdits();
+  return true;
+}
+function mergeEdits(cd){
+  var m = cd.e || {}, k, changed = false;
+  for (k in m) if (!edits[k] || (m[k].at || 0) > (edits[k].at || 0)){ edits[k] = m[k]; changed = true; }
+  sset("bh:edits", edits);
+  if (changed) Object.keys(cache).forEach(applyEdits);
+  if (screen === "home") renderNoteTile();
+  return {e: edits};
 }
 
 /* ---------- reader ---------- */
@@ -1361,7 +1458,8 @@ function renderChapter(mode){
   box.innerHTML = "";
   box.setAttribute("lang", HTMLLANG[vlang()] || vlang());
   box.appendChild(el("p", "loading", "Opening the Bible\u2026"));
-  loadVersion(settings.ver).then(function(data){
+  Promise.all([loadVersion(settings.ver), cmpLoad()]).then(function(both){
+    var data = both[0], data2 = both[1], rows2 = data2 && data2[pos.b] && data2[pos.b][pos.c], vid = verInfo().id;
     if (tok !== openToken) return;
     var verses = data[pos.b][pos.c];
     var frag = document.createDocumentFragment();
@@ -1383,6 +1481,8 @@ function renderChapter(mode){
       }
       span.setAttribute("data-t", vtxt); span.setAttribute("data-n", String(i + 1));
       if (marks[markKey(settings.ver, pos.b, pos.c, i + 1, "V")] && !marks[markKey(settings.ver, pos.b, pos.c, i + 1, "V")].d) span.classList.add("vh");
+      if (editOf(vid, pos.b, pos.c, i + 1)) span.classList.add("ed");
+      if (rows2 && rows2[i]){ var c2 = el("span", "cmp", String(rows2[i]).replace(/'/g, "\u2019")); c2.setAttribute("lang", HTMLLANG[cmpInfo().lang] || cmpInfo().lang || "en"); span.appendChild(c2); }
       frag.appendChild(span);
     }
     box.innerHTML = "";
@@ -1665,6 +1765,7 @@ $("hContinue").addEventListener("click", function(){ go("read"); });
 $("tHist").addEventListener("click", function(){ go("history"); });
 $("tBook").addEventListener("click", function(){ pickBooks(); openSheet($("pickSheet")); go("read"); });
 $("tVer").addEventListener("click", function(){
+  verPick = "main";
   buildVersions($("verList"), function(){ closeSheet($("verSheet")); renderHome(); });
   openSheet($("verSheet"));
 });
@@ -1707,21 +1808,32 @@ $("tVotd").addEventListener("click", function(){
 });
 $("vdGo").addEventListener("click", function(){
   var v = votdToday();
-  closeSheet($("vdSheet")); pos = {b: v[0], c: v[1] - 1, y: 0}; savePos(); go("read");
+  closeSheet($("vdSheet")); pos = {b: v[0], c: v[1] - 1, y: 0}; pendingV = v[2]; savePos(); go("read");
 });
 /* ---------- notes ---------- */
 function liveNotes(){ return Object.keys(notes).filter(function(k){ return !notes[k].d; }).sort(function(a, b){ return (notes[b].t || 0) - (notes[a].t || 0); }); }
 function saveNotes(){ sset("bh:notes", notes); cloudTouch("notes"); }
-function renderNoteTile(){ var n = liveNotes().length + liveMarks().length; $("tNoteVal").textContent = n ? n + " saved" : "Add one"; }
+function renderNoteTile(){ var n = liveNotes().length + liveMarks().length + liveEdits().length; $("tNoteVal").textContent = n ? n + " saved" : "Add one"; }
 function renderNotes(){
   var box = $("ntList"), items = [];
   box.innerHTML = "";
   liveNotes().forEach(function(k){ items.push({n: k, t: notes[k].t || 0}); });
   liveMarks().forEach(function(k){ items.push({m: k, t: marks[k].t || 0}); });
+  liveEdits().forEach(function(k){ items.push({e: k, t: edits[k].at || 0}); });
   items.sort(function(a, b){ return b.t - a.t; });
   if (!items.length){ box.appendChild(el("p", "empty", "Nothing here yet. Write a note above, or touch and hold a verse in the Bible to highlight it. Only you can see them.")); return; }
   function dateOf(t){ return new Date(t).toLocaleDateString("en-US", {month: "short", day: "numeric", year: "numeric"}); }
   items.forEach(function(x){
+    if (x.e){
+      var ek = x.e, ee = edits[ek], ep = ek.split("|"), er = refOfKey(ek + "|0"), ei = el("div", "nti"), eh = el("div", "nh");
+      eh.appendChild(el("span", null, dateOf(ee.at) + " \u00b7 Edited verse"));
+      eh.appendChild(el("span", null, er.ver + " " + er.ref));
+      ei.appendChild(eh); ei.appendChild(el("p", "nx", ee.t));
+      var eb = el("button", null, "Edit or go back");
+      eb.addEventListener("click", function(){ closeSheet($("ntSheet")); openEdit(ep[0], +ep[1], +ep[2], +ep[3]); });
+      ei.appendChild(eb); box.appendChild(ei);
+      return;
+    }
     if (x.n){
       var k = x.n, n = notes[k], it = el("div", "nti"), h = el("div", "nh");
       h.appendChild(el("span", null, dateOf(n.t)));
@@ -1775,6 +1887,11 @@ function renderNotes(){
     } catch(e){ toast("Could not copy."); }
   });
   if (liveMarks().length) box.appendChild(cp);
+  if (liveEdits().length){
+    var ce = el("button", "pbtn", "Copy all my edited verses"); ce.style.marginTop = "6px";
+    ce.addEventListener("click", function(){ copyText(liveEdits().map(function(k){ var r = refOfKey(k + "|0"); return r.ver + " | " + r.ref + " | " + edits[k].t; }).join("\n")); });
+    box.appendChild(ce);
+  }
 }
 var ntTarget = null;
 function setNtFor(t){
@@ -1783,6 +1900,10 @@ function setNtFor(t){
   if (t){ $("ntForRef").textContent = "Note on " + t.r; $("ntForQ").textContent = t.q; }
 }
 $("ntForX").addEventListener("click", function(){ setNtFor(null); });
+$("ntForEdit").addEventListener("click", function(){
+  if (!ntTarget || !ntTarget.p) return;
+  var p = ntTarget.p; closeSheet($("ntSheet")); openEdit(verInfo().id, p[0], p[1], p[2]);
+});
 function noteVerse(n, vt){
   setNtFor({r: bookName(pos.b) + " " + (pos.c + 1) + ":" + n, q: vt, p: [pos.b, pos.c, n]});
   renderNotes(); openSheet($("ntSheet"));
@@ -1976,7 +2097,7 @@ function tick(){
     if (idleFor !== lastAct || since < 5000){ idleFor = lastAct; idleMs = calcIdle(); }
     if (since > idleMs + IDLE_GRACE) idle = true;
     var ask = since > idleMs && !document.hidden && !userPaused;
-    if (ask && st.hidden){ try { if (navigator.vibrate) navigator.vibrate(150); } catch(e){} }
+    if (ask && st.hidden){ try { if (navigator.vibrate) navigator.vibrate(40); } catch(e){} }
     if (ask) st.textContent = idle ? "Paused. Touch the screen to count again." : "Still reading? Touch the screen to keep counting.";
     st.hidden = !ask;
   } else if (!st.hidden) st.hidden = true;
@@ -2000,7 +2121,7 @@ window.addEventListener("pagehide", function(){ if (screen === "read"){ pos.y = 
 
 /* ---------- sheets ---------- */
 function syncLock(){ document.documentElement.classList.toggle("modal-open", !!document.querySelector("dialog[open]")); }
-function openSheet(d){ d._at = Date.now(); if (d.showModal) d.showModal(); else d.setAttribute("open", ""); syncLock(); }
+function openSheet(d){ d._at = Date.now(); if (d.id === "pfSheet") syncHidden(); if (d.showModal) d.showModal(); else d.setAttribute("open", ""); syncLock(); }
 function closeSheet(d){ if (d.close) d.close(); else d.removeAttribute("open"); syncLock(); }
 document.addEventListener("close", syncLock, true);
 document.addEventListener("touchmove", function(e){
@@ -2025,6 +2146,11 @@ function pickBooks(){
   $("pickTitle").textContent = (LT[vlang()] || LT.en).pick;
   var body = $("pickBody");
   body.innerHTML = "";
+  var sb2 = el("button", "srbtn");
+  sb2.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5L17 17"/></svg>';
+  sb2.appendChild(document.createTextNode("Search the Bible"));
+  sb2.addEventListener("click", openSearch);
+  body.appendChild(sb2);
   var oldT = (LT[vlang()] || LT.en).ot;
   var newT = (LT[vlang()] || LT.en).nt;
   [[oldT, 0, OT_COUNT], [newT, OT_COUNT, 66]].forEach(function(sec){
@@ -2072,8 +2198,19 @@ $("pickBtn").addEventListener("click", function(){ pickBooks(); openSheet($("pic
 
 function buildVersions(container, after){
   container.innerHTML = "";
-  var lastLang = "";
+  var two = verPick === "cmp", lastLang = "";
+  seg($("verMode"), [["Main Bible", "main"], ["Second Bible", "cmp"]], function(v){ return verPick === v; }, function(v){ verPick = v; buildVersions(container, after); });
+  if (two){
+    container.appendChild(el("p", "vernote", "The second Bible is shown in small letters under each verse, to compare."));
+    var nb = el("button", "ver"), nl = el("div");
+    nl.appendChild(el("b", null, "None")); nl.appendChild(el("span", null, "Show one Bible only"));
+    nb.appendChild(nl); nb.appendChild(el("i", "tick"));
+    nb.setAttribute("aria-pressed", String(!cmpId()));
+    nb.addEventListener("click", function(){ settings.cmp = ""; saveSettings(); buildVersions(container, after); if (after) after(); });
+    container.appendChild(nb);
+  }
   VERSIONS.forEach(function(v){
+    if (two && v.id === verInfo().id) return;
     if (v.lang !== lastLang){ lastLang = v.lang; container.appendChild(el("h3", "vgrp", LANGNAME[v.lang] || v.lang)); }
     var b = el("button", "ver");
     var left = el("div");
@@ -2081,9 +2218,10 @@ function buildVersions(container, after){
     left.appendChild(el("span", null, v.note));
     b.appendChild(left);
     b.appendChild(el("i", "tick"));
-    b.setAttribute("aria-pressed", String(v.id === settings.ver));
+    b.setAttribute("aria-pressed", String(v.id === (two ? cmpId() : settings.ver)));
     b.addEventListener("click", function(){
-      settings.ver = v.id; saveSettings();
+      if (two) settings.cmp = v.id; else settings.ver = v.id;
+      saveSettings();
       buildVersions(container, after);
       if (after) after();
     });
@@ -2091,6 +2229,7 @@ function buildVersions(container, after){
   });
 }
 $("verBtn").addEventListener("click", function(){
+  verPick = "main";
   buildVersions($("verList"), function(){ renderChapter("top"); closeSheet($("verSheet")); });
   openSheet($("verSheet"));
 });
@@ -2850,6 +2989,7 @@ function mergeDoc(name, cd){
   if (name === "prefs") return mergePrefs(cd);
   if (name === "marks") return mergeMarks(cd);
   if (name === "notes") return mergeNotes(cd);
+  if (name === "edits") return mergeEdits(cd);
   if (name.indexOf("pp-") === 0) return mergePP(name.slice(3), cd);
   return cd;
 }
@@ -2945,7 +3085,7 @@ function pullAll(){
     for (k in mine) months[monthOf(k)] = 1;
     for (k in resets) months[monthOf(k)] = 1;
     Object.keys(months).forEach(function(m){ dirty["m-" + m] = true; });
-    dirty.read = true; dirty.prefs = true; dirty.marks = true; dirty.notes = true;
+    dirty.read = true; dirty.prefs = true; dirty.marks = true; dirty.notes = true; dirty.edits = true;
     Object.keys(planState.prog).forEach(function(id){ dirty["pp-" + id] = true; });
     clearTimeout(flushTimer);
     flushTimer = setTimeout(flushAll, 1500);
@@ -3035,7 +3175,7 @@ function sbStart(){
     profPull().then(function(){ loadChat(); });
   });
 }
-var SB_WIPE = ["days", "mine", "others", "rs", "read", "plan", "marks", "notes", "pos", "done", "started", "layout", "prefs_t", "prof", "paper"];
+var SB_WIPE = ["days", "mine", "others", "rs", "read", "plan", "marks", "notes", "edits", "pos", "done", "started", "layout", "prefs_t", "prof", "paper"];
 function sbAuth(kind, email, pass){
   var path = kind === "up" ? "/auth/v1/signup" : "/auth/v1/token?grant_type=password";
   return sbReq("POST", path, {email: email, password: pass}).then(function(j){
@@ -3583,6 +3723,7 @@ function pvDraw(r){
   if (r.thought){ var t = el("div", "thi"), tb = el("div", "tb"), tn = el("div", "tn"); tn.appendChild(el("b", null, "Daily thought")); tn.appendChild(el("span", null, r.thought_at ? ago(Date.parse(r.thought_at)) : "")); tb.appendChild(tn); tb.appendChild(el("p", null, r.thought)); t.appendChild(tb); box.appendChild(t); }
 }
 function openPV(r){
+  pvWho = {id: r.user_id || "", name: r.name || ""}; pvHideDraw();
   openSheet($("pvSheet"));
   if (r.thought !== undefined || !supaMode || !sb){ pvDraw(r); return; }
   pvDraw({name: r.name, loading: true});
@@ -3602,7 +3743,7 @@ function renderThoughts(){
   if (thoughts.err){ if (prof.thought) box.appendChild(thoughtRow(prof.name, prof.flags, prof.face, prof.thought, prof.tat, true)); box.appendChild(el("p", "empty", thoughts.err)); return; }
   if (!thoughts.rows){ box.appendChild(el("p", "empty", "Loading\u2026")); return; }
   if (!thoughts.rows.length){ box.appendChild(el("p", "empty", "No thoughts this week yet. Be the first to encourage someone.")); return; }
-  thoughts.rows.forEach(function(r){ box.appendChild(thoughtRow(r.name, r.flags, r.face, r.thought, Date.parse(r.thought_at), r.user_id === sb.uid, r)); });
+  thoughts.rows.filter(notBlocked).forEach(function(r){ box.appendChild(thoughtRow(r.name, r.flags, r.face, r.thought, Date.parse(r.thought_at), r.user_id === sb.uid, r)); });
 }
 function loadThoughts(force){
   if (!supaMode || !sb) return Promise.resolve();
@@ -3642,8 +3783,9 @@ var FEED_DEF = [
 ];
 var feedI = 0;
 function feedItems(){
-  if (cht.mode === "chat" && cht.rows && cht.rows.length) return cht.rows.slice(-10).reverse().map(function(m){ return [m.text, (m.name || "A reader") + " " + flagsOf(m.flags).map(ccFlag).join(" ")]; });
-  if (thoughts.rows && thoughts.rows.length) return thoughts.rows.slice(0, 10).map(function(r){ return [r.thought, (r.name || "A reader") + " " + flagsOf(r.flags).map(ccFlag).join(" ")]; });
+  var cl = cht.mode === "chat" && cht.rows ? cht.rows.filter(notBlocked) : [], tl = thoughts.rows ? thoughts.rows.filter(notBlocked) : [];
+  if (cl.length) return cl.slice(-10).reverse().map(function(m){ return [m.text, (m.name || "A reader") + " " + flagsOf(m.flags).map(ccFlag).join(" ")]; });
+  if (tl.length) return tl.slice(0, 10).map(function(r){ return [r.thought, (r.name || "A reader") + " " + flagsOf(r.flags).map(ccFlag).join(" ")]; });
   var l = FEED_DEF.slice();
   if (prof.thought) l.unshift([prof.thought, (prof.name || "You") + " " + flagsOf(prof.flags).map(ccFlag).join(" ")]);
   return l;
@@ -3687,7 +3829,8 @@ function loadChat(force){
     cht.err = "Could not load the chat. Check your connection and try again.";
   }).then(function(){ feedI = 0; feedDraw(); if ($("thSheet").open) renderChat(); });
 }
-function chatMsgs(){
+function chatMsgs(){ var l = chatMsgs0(); return l ? l.filter(notBlocked) : l; }
+function chatMsgs0(){
   if (cht.mode === "chat") return cht.rows;
   if (cht.mode === "thoughts" && thoughts.rows) return thoughts.rows.slice().reverse().map(function(r){
     var st = rxFor(r);
@@ -4179,6 +4322,191 @@ $("xrSheet").addEventListener("close", function(){ xr.tok++; xr.txTok++; });
     if (now - tt.t < 380){ tt.t = 0; xrOpenVerse(); } else tt.t = now;
   });
 })();
+
+/* ---------- edit a verse ---------- */
+var edCur = null;
+function edWhen(t){ return t ? new Date(t).toLocaleString("en-US", {month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit"}) : "Original text"; }
+function edDraw(){
+  var c = edCur, e = edits[editKey(c.ver, c.b, c.c, c.v)], v = VERSIONS.filter(function(x){ return x.id === c.ver; })[0];
+  var names = BN[v ? v.lang : "en"] || EN, changed = !!(e && e.t !== e.o);
+  $("edRef").textContent = names[c.b] + " " + (c.c + 1) + ":" + c.v;
+  $("edSub").textContent = (v ? v.name : c.ver) + (changed ? " · edited by you" : " · original text");
+  $("edOrig").style.display = changed ? "" : "none";
+  var box = $("edHist"); box.innerHTML = "";
+  if (e && e.h && e.h.length){
+    box.appendChild(el("h3", "edh", "Earlier versions of this verse"));
+    e.h.forEach(function(h){
+      var it = el("div", "nti"), hd = el("div", "nh");
+      hd.appendChild(el("span", "when", edWhen(h.at)));
+      it.appendChild(hd); it.appendChild(el("p", "nx", h.t));
+      var rb = el("button", null, "Bring this one back");
+      rb.addEventListener("click", function(){ edApply(h.t, "That version is back."); });
+      it.appendChild(rb); box.appendChild(it);
+    });
+  }
+}
+function edApply(text, msg){
+  var c = edCur; if (!c) return;
+  if (!setVerseText(c.ver, c.b, c.c, c.v, text)){ toast(String(text).trim() ? "Nothing to change." : "The verse cannot be empty."); $("edText").value = cache[c.ver][c.b][c.c][c.v - 1]; return; }
+  $("edText").value = cache[c.ver][c.b][c.c][c.v - 1];
+  edDraw(); toast(msg); renderNoteTile();
+  if (screen === "read" && verInfo().id === c.ver && pos.b === c.b && pos.c === c.c){
+    var y = window.scrollY || 0; pos.y = y; renderChapter(y > 0 ? "restore" : "top"); pos.y = y;
+  }
+}
+function openEdit(ver, b, c, v){
+  loadVersion(ver).then(function(d){
+    var row = d[b] && d[b][c];
+    if (!row || row[v - 1] === undefined){ toast("This verse is not in this Bible."); return; }
+    edCur = {ver: ver, b: b, c: c, v: v};
+    $("edText").value = row[v - 1];
+    $("edHelp").innerHTML = "";
+    edDraw();
+    openSheet($("edSheet"));
+    /* a helper for translating: the same verse in the second Bible, or in the King James */
+    var ref = cmpId() || (ver !== "kjv" ? "kjv" : "");
+    if (ref && ref !== ver) loadVersion(ref).then(function(d2){
+      var t2 = d2[b] && d2[b][c] && d2[b][c][v - 1], rv = VERSIONS.filter(function(x){ return x.id === ref; })[0];
+      if (!t2 || !edCur || edCur.v !== v || edCur.c !== c || edCur.b !== b) return;
+      var it = el("div", "nti"), hd = el("div", "nh"); hd.appendChild(el("span", "when", "To compare: " + (rv ? rv.name : ref)));
+      it.appendChild(hd); it.appendChild(el("p", "nx", String(t2))); it.style.marginTop = "12px";
+      $("edHelp").innerHTML = ""; $("edHelp").appendChild(it);
+    }).catch(function(){});
+  }).catch(function(){ toast("Could not open this Bible."); });
+}
+$("edSave").addEventListener("click", function(){ edApply($("edText").value, "Verse saved. The earlier text is kept below."); });
+$("edOrig").addEventListener("click", function(){
+  var c = edCur, e = c && edits[editKey(c.ver, c.b, c.c, c.v)];
+  if (e) edApply(e.o, "The original text is back. Your version is kept below.");
+});
+
+/* ---------- a second Bible under each verse ---------- */
+var verPick = "main";
+function cmpId(){ var id = settings.cmp || ""; return id && id !== verInfo().id && VERSIONS.some(function(v){ return v.id === id; }) ? id : ""; }
+function cmpInfo(){ var id = cmpId(); return id ? VERSIONS.filter(function(v){ return v.id === id; })[0] : {}; }
+function cmpLoad(){ var id = cmpId(); return id ? loadVersion(id).catch(function(){ return null; }) : Promise.resolve(null); }
+
+/* ---------- search ---------- */
+var sr = {scope: "all", hits: [], shown: 0, q: "", tok: 0};
+function srNorm(t){ return String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[‘’']/g, "'"); }
+function srData(id, d){
+  if (srIdx[id]) return srIdx[id];
+  var out = [], b, c, v, row;
+  for (b = 0; b < d.length; b++) for (c = 0; c < d[b].length; c++){ row = d[b][c]; for (v = 0; v < row.length; v++) if (row[v]) out.push([b, c, v + 1, srNorm(row[v])]); }
+  srIdx[id] = out; return out;
+}
+/* "John 3:16", "jn 3 16", "Psalms 23" or "1 jean 4" */
+function srRef(q){
+  var m = srNorm(q).match(/^\s*((?:[1-3]\s*)?[^\d:]+?)\.?\s*(\d{1,3})(?:\s*[:.,\s]\s*(\d{1,3}))?\s*$/);
+  if (!m) return null;
+  var want = m[1].replace(/[\s.]/g, ""), lists = [BN[vlang()] || EN, EN, AB_EN], i, j, n, best = -1;
+  if (want.length < 2) return null;
+  for (j = 0; j < lists.length && best < 0; j++){
+    for (i = 0; i < 66; i++){ n = srNorm(lists[j][i]).replace(/[\s.]/g, ""); if (n === want){ best = i; break; } }
+    if (best < 0) for (i = 0; i < 66; i++){ n = srNorm(lists[j][i]).replace(/[\s.]/g, ""); if (n.indexOf(want) === 0){ best = i; break; } }
+  }
+  if (best < 0) return null;
+  var c = +m[2], v = m[3] ? +m[3] : 0;
+  if (c < 1 || c > chapterCount(best)) return null;
+  return {b: best, c: c - 1, v: v};
+}
+function srOpen(b, c, v){
+  closeSheet($("srSheet"));
+  [].forEach.call(document.querySelectorAll("dialog[open]"), function(d){ closeSheet(d); });
+  pos = {b: b, c: c, y: 0}; pendingV = v || 0; savePos();
+  if (screen === "read") renderChapter("top"); else go("read");
+}
+function srMark(box, text, words){
+  var esc = words.map(function(w){ return w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).filter(Boolean), re, last = 0, m;
+  if (!esc.length){ box.textContent = text; return; }
+  try { re = new RegExp(esc.join("|"), "gi"); } catch(e){ box.textContent = text; return; }
+  while ((m = re.exec(text))){
+    if (!m[0]){ re.lastIndex++; continue; }
+    if (m.index > last) box.appendChild(document.createTextNode(text.slice(last, m.index)));
+    box.appendChild(el("mark", null, m[0])); last = m.index + m[0].length;
+  }
+  box.appendChild(document.createTextNode(text.slice(last)));
+}
+function srMore(){
+  var list = $("srList"), d = cache[verInfo().id], end = Math.min(sr.hits.length, sr.shown + 60), i, h, b, old = list.querySelector(".srmore");
+  if (old) old.remove();
+  for (i = sr.shown; i < end; i++){
+    h = sr.hits[i]; b = el("button", "sri");
+    b.appendChild(el("b", null, bookName(h[0]) + " " + (h[1] + 1) + ":" + h[2]));
+    var sp = el("span"); srMark(sp, String(d[h[0]][h[1]][h[2] - 1]).replace(/'/g, "’"), sr.words); b.appendChild(sp);
+    (function(h){ b.addEventListener("click", function(){ srOpen(h[0], h[1], h[2]); }); })(h);
+    list.appendChild(b);
+  }
+  sr.shown = end;
+  if (sr.shown < sr.hits.length){ var mb = el("button", "srmore", "Show more (" + (sr.hits.length - sr.shown) + " left)"); mb.addEventListener("click", srMore); list.appendChild(mb); }
+}
+function srRun(){
+  var q = $("srQ").value.replace(/\s+/g, " ").trim(), list = $("srList"), info = $("srInfo"), tok = ++sr.tok;
+  list.innerHTML = ""; sr.hits = []; sr.shown = 0; sr.q = q;
+  if (q.length < 2){ info.textContent = q ? "Type at least two letters." : "Put a phrase in “quotes” to find those exact words together."; return; }
+  info.textContent = "Searching…";
+  loadVersion(verInfo().id).then(function(d){
+    if (tok !== sr.tok) return;
+    var ref = srRef(q), phrase = /^["“].*["”]$/.test(q), nq = srNorm(q.replace(/["“”]/g, "")).trim();
+    var words = phrase ? [nq] : nq.split(" ").filter(Boolean), rows = srData(verInfo().id, d), i, r, k, ok, hits = [];
+    var lo = sr.scope === "nt" ? OT_COUNT : sr.scope === "book" ? pos.b : 0, hi = sr.scope === "ot" ? OT_COUNT - 1 : sr.scope === "book" ? pos.b : 65;
+    if (words.length) for (i = 0; i < rows.length; i++){
+      r = rows[i]; if (r[0] < lo || r[0] > hi) continue;
+      ok = true; for (k = 0; k < words.length; k++) if (r[3].indexOf(words[k]) < 0){ ok = false; break; }
+      if (ok) hits.push(r);
+    }
+    sr.hits = hits; sr.words = phrase ? [q.replace(/["“”]/g, "").trim()] : q.split(" ").filter(Boolean);
+    if (ref){
+      var g = el("button", "sri goto");
+      g.appendChild(el("b", null, "Go to " + bookName(ref.b) + " " + (ref.c + 1) + (ref.v ? ":" + ref.v : "")));
+      var rt = ref.v && d[ref.b][ref.c] && d[ref.b][ref.c][ref.v - 1];
+      g.appendChild(el("span", null, rt ? String(rt).replace(/'/g, "’") : "Open this chapter"));
+      g.addEventListener("click", function(){ srOpen(ref.b, ref.c, ref.v); });
+      list.appendChild(g);
+    }
+    info.textContent = hits.length ? hits.length + (hits.length === 1 ? " verse" : " verses") + " in the " + verInfo().name + "." : (ref ? "" : "Nothing found. Check the spelling, or try fewer words.");
+    srMore();
+  }).catch(function(){ if (tok === sr.tok) info.textContent = "Could not open this Bible."; });
+}
+function srScopeDraw(){
+  seg($("srScope"), [["All", "all"], [(LT[vlang()] || LT.en).ot, "ot"], [(LT[vlang()] || LT.en).nt, "nt"], [bookName(pos.b), "book"]], function(v){ return sr.scope === v; }, function(v){ sr.scope = v; srScopeDraw(); if ($("srQ").value.trim()) srRun(); });
+}
+function openSearch(){
+  [].forEach.call(document.querySelectorAll("dialog[open]"), function(d){ closeSheet(d); });
+  srScopeDraw();
+  if (!$("srQ").value){ $("srList").innerHTML = ""; $("srInfo").textContent = "Put a phrase in “quotes” to find those exact words together."; }
+  openSheet($("srSheet"));
+  setTimeout(function(){ try { $("srQ").focus(); } catch(e){} }, 200);
+}
+$("srForm").addEventListener("submit", function(e){ e.preventDefault(); try { $("srQ").blur(); } catch(x){} srRun(); });
+$("bbSearch").addEventListener("click", openSearch);
+
+/* ---------- hide a reader (on this device) ---------- */
+var blocked = sget("bh:blocked", {}), pvWho = null;
+function isBlocked(uid){ return !!(uid && blocked[uid]); }
+function notBlocked(r){ return !isBlocked(r.user_id); }
+function hiddenRedraw(){
+  try { feedI = 0; feedDraw(); } catch(e){}
+  try { if ($("thSheet").open){ renderChat(); } } catch(e){}
+  syncHidden();
+}
+function syncHidden(){
+  var n = Object.keys(blocked).length;
+  $("pfHiddenBox").style.display = n ? "" : "none";
+  $("pfHiddenTxt").textContent = n === 1 ? "You have hidden 1 reader on this device." : "You have hidden " + n + " readers on this device.";
+}
+function pvHideDraw(){
+  var b = $("pvHide"), me = !!(sb && pvWho && pvWho.id === sb.uid);
+  b.parentNode.style.display = (pvWho && pvWho.id && !me) ? "" : "none";
+  b.textContent = pvWho && isBlocked(pvWho.id) ? "Show this reader again" : "Hide this reader";
+}
+$("pvHide").addEventListener("click", function(){
+  if (!pvWho || !pvWho.id) return;
+  if (isBlocked(pvWho.id)){ delete blocked[pvWho.id]; toast("You will see this reader again."); }
+  else { blocked[pvWho.id] = {n: pvWho.name || "", t: Date.now()}; toast("Hidden. You will not see this reader’s messages on this device."); closeSheet($("pvSheet")); }
+  sset("bh:blocked", blocked); pvHideDraw(); hiddenRedraw();
+});
+$("pfUnhide").addEventListener("click", function(){ blocked = {}; sset("bh:blocked", blocked); toast("All readers are shown again."); hiddenRedraw(); });
 
 /* ---------- licenses and sources ---------- */
 var LIC = {"kjv": ["1611 (1769 edition)", "Public domain."], "asv": ["1901", "Public domain."], "akjv": ["1999, the King James text with modern words", "Public domain. Released by its editor."], "web": ["2000", "Public domain. Released by its editors."], "gnv": ["1599", "Public domain."], "lsg": ["1910", "Public domain."], "rv09": ["1909", "Public domain (published before 1929). Text: Open Bibles collection, github.com/seven1m/open-bibles."], "lut": ["1912", "Public domain (published before 1929). Text: Free Bible Software Group, through the Open Bibles collection."], "riv": ["1924", "Public domain (published before 1929). Text: Free Bible Software Group, through the Open Bibles collection."], "tb": ["1917", "Public domain (published before 1929). Text: github.com/thiagobodruk/bible."], "syn": ["1876", "Public domain (published before 1929). Text: Zefania XML Bible collection, through the Open Bibles collection."], "cuv": ["1919, traditional characters", "Public domain (published before 1929). Text: Open Bibles collection."], "cuvs": ["1919, simplified characters", "Public domain (published before 1929). Text: Open Bibles collection."], "svv": ["1637", "Public domain. Text: Zefania XML Bible collection, through the Open Bibles collection."]};
