@@ -738,6 +738,47 @@ dialog.sheet .sheet-body,.chatl,.pflist{overscroll-behavior:contain}
 .xr-chip{transform-box:fill-box;transform-origin:center}
 .xr-chip.pop{animation:xrpop .22s ease-out}
 @keyframes xrpop{from{transform:scale(.6);opacity:.3}to{transform:scale(1);opacity:1}}
+
+/* v18 polish: motion, materials and reading typography. Nothing is moved, added or removed. */
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+button,[role=button],a{-webkit-tap-highlight-color:transparent}
+::selection{background:color-mix(in srgb,var(--lamp) 38%,transparent)}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:2px}
+
+/* reading: a softer gold for long text, bright gold stays for titles and numbers */
+:root{--read:#EAD295}
+:root[data-theme]{--read:var(--ink)}
+.text{color:var(--read,var(--ink));line-height:1.64;text-wrap:pretty;font-kerning:normal;font-optical-sizing:auto}
+.text .v{margin:0 0 .66em;transition:background-color .25s ease,box-shadow .25s ease}
+.text sup{font-variant-numeric:tabular-nums;letter-spacing:.02em;color:color-mix(in srgb,var(--lamp-ink) 78%,transparent)}
+.xr-txt{color:var(--read,var(--ink))}
+.book{letter-spacing:-.012em}
+.chap{margin:10px 0 0;font-size:12.500px;letter-spacing:.16em;text-transform:uppercase}
+.chap::after{content:"";display:block;width:36px;height:2px;border-radius:2px;margin:16px 0 26px;background:linear-gradient(90deg,var(--lamp),transparent)}
+
+/* frosted bars: the page shows softly through the top bar and the timer bar */
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .top{background:linear-gradient(to bottom,var(--bg) 30%,color-mix(in srgb,var(--bg) 76%,transparent));-webkit-backdrop-filter:saturate(160%) blur(18px);backdrop-filter:saturate(160%) blur(18px)}
+  .dock{background:linear-gradient(to bottom,color-mix(in srgb,var(--surface) 76%,transparent),var(--surface) 52%);-webkit-backdrop-filter:saturate(160%) blur(18px);backdrop-filter:saturate(160%) blur(18px)}
+  dialog.sheet::backdrop{-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+}
+
+/* motion: short and quiet (under a third of a second) */
+@keyframes sheetUp{from{transform:translateY(9%);opacity:0}to{transform:none;opacity:1}}
+@keyframes softIn{from{opacity:0}to{opacity:1}}
+dialog.sheet{box-shadow:0 -16px 48px rgba(0,0,0,.42)}
+dialog.sheet[open]{animation:sheetUp .28s cubic-bezier(.2,.85,.25,1)}
+dialog.sheet[open]::backdrop{animation:softIn .24s ease-out}
+#vHome:not([hidden]),#vRead:not([hidden]),#vHistory:not([hidden]),#vPlans:not([hidden]){animation:softIn .2s ease-out}
+dialog.sheet button,.top button,.endnav button,.clockbtn{transition:scale .12s ease-out,background-color .16s ease,border-color .16s ease,color .16s ease,opacity .16s ease}
+dialog.sheet button:active,.top button:active,.endnav button:active{scale:.97}
+.toast{translate:0 10px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:opacity .22s ease,translate .28s cubic-bezier(.2,.85,.25,1)}
+.toast.on{translate:0 0}
+@media (prefers-reduced-motion:reduce){
+  dialog.sheet[open],dialog.sheet[open]::backdrop,#vHome:not([hidden]),#vRead:not([hidden]),#vHistory:not([hidden]),#vPlans:not([hidden]){animation:none}
+  dialog.sheet button:active,.top button:active,.endnav button:active{scale:1}
+  .toast{translate:0 0;transition:opacity .2s}
+}
 </style>
 </head>
 <body>
@@ -1959,7 +2000,7 @@ window.addEventListener("pagehide", function(){ if (screen === "read"){ pos.y = 
 
 /* ---------- sheets ---------- */
 function syncLock(){ document.documentElement.classList.toggle("modal-open", !!document.querySelector("dialog[open]")); }
-function openSheet(d){ if (d.showModal) d.showModal(); else d.setAttribute("open", ""); syncLock(); }
+function openSheet(d){ d._at = Date.now(); if (d.showModal) d.showModal(); else d.setAttribute("open", ""); syncLock(); }
 function closeSheet(d){ if (d.close) d.close(); else d.removeAttribute("open"); syncLock(); }
 document.addEventListener("close", syncLock, true);
 document.addEventListener("touchmove", function(e){
@@ -1975,6 +2016,7 @@ document.addEventListener("touchmove", function(e){
 }, {passive: false});
 [].forEach.call(document.querySelectorAll("dialog.sheet"), function(d){
   d.addEventListener("click", function(e){
+    if (e.target === d && Date.now() - (d._at || 0) < 450) return;
     if (e.target === d || (e.target.hasAttribute && e.target.hasAttribute("data-close"))) closeSheet(d);
   });
 });
