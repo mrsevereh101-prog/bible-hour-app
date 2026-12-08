@@ -870,6 +870,67 @@ button.fcard.story{padding:14px 16px 13px;cursor:pointer}
 .tabmore::after{content:"";position:absolute;left:-12px;right:-12px;top:-12px;bottom:-4px}
 #moreSheet .ver span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35}
 #moreSheet .ver svg{width:18px;height:18px;flex:none;color:var(--lamp-ink)}
+
+/* v22: bigger bar with the world chat, a wall with framed pictures in the middle, a reading reminder */
+.tabbar{padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+.tab{position:relative;font-size:12.500px;gap:4px;padding:7px 2px 6px}
+.tab svg{width:29px;height:29px}
+.tab.sr{flex:1.5;font-size:14.500px;margin:7px 2px 7px 6px;padding:0 12px}
+.tab.sr svg{width:21px;height:21px}
+.tab .dot{display:none;position:absolute;top:4px;left:calc(50% + 8px);width:10px;height:10px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 2px var(--surface)}
+.tab.has .dot{display:block}
+.tabmore{width:66px;height:22px;top:-21px;border-radius:15px 15px 0 0}
+.tabmore svg{width:21px;height:21px}
+.home.h2{padding-bottom:calc(116px + env(safe-area-inset-bottom,0px))}
+#vHistory .wrap,#vPlans .wrap{padding-bottom:calc(124px + env(safe-area-inset-bottom,0px))}
+/* the middle is a wall: a soft background with a thin frame, and each picture hangs on it in its own frame */
+:root{--wall:#ebe2cf;--wall2:#e2d6bd;--wallink:#3a2c12}
+:root[data-theme="day"],:root[data-theme="bww"]{--wall:#ffffff;--wall2:#f4f1ea}
+.h2 .grid{position:relative;margin:0 -8px;padding:14px 8px 16px;border-radius:18px;border:1.500px solid transparent;
+  background:radial-gradient(120% 60% at 50% 0%,rgba(255,255,255,.5),transparent 70%) padding-box,repeating-linear-gradient(0deg,rgba(90,70,30,.035) 0 1px,transparent 1px 3px) padding-box,repeating-linear-gradient(90deg,rgba(90,70,30,.03) 0 1px,transparent 1px 3px) padding-box,linear-gradient(var(--wall),var(--wall2)) padding-box,linear-gradient(135deg,#8a6314 0%,#f8dd8a 18%,#c9962a 38%,#fff3c4 50%,#d4a232 64%,#8a6314 82%,#f2c14e 100%) border-box;
+  box-shadow:inset 0 0 26px rgba(60,40,10,.18)}
+.h2 .grid{gap:18px}
+.fcard.pic{border:0;background:transparent;border-radius:0;overflow:visible}
+.pframe{position:relative;padding:12px;border-radius:5px;box-shadow:0 12px 24px rgba(40,26,6,.42),0 2px 4px rgba(40,26,6,.35),inset 0 0 0 1px rgba(255,246,205,.6),inset 0 0 0 2.500px rgba(60,40,6,.7),inset 0 0 0 4px rgba(255,236,170,.38);
+  background:linear-gradient(145deg,#5f430d 0%,#f3d77f 16%,#a87c1c 34%,#ffeeb0 50%,#b5871f 66%,#7b5a12 82%,#e6c060 100%)}
+.pframe canvas{display:block;width:100%;aspect-ratio:1/1;background:#14100a;border-radius:1px;box-shadow:0 0 0 1.500px #2c1e06,0 0 0 3.500px #d2ae52,0 0 0 5px #2c1e06}
+.pframe.f1{background:linear-gradient(150deg,#2b1a0c 0%,#6b4423 22%,#3a2412 45%,#7a5230 60%,#2f1c0d 82%,#5a3a1e 100%);box-shadow:0 12px 24px rgba(40,26,6,.42),0 2px 4px rgba(40,26,6,.35),inset 0 0 0 1px rgba(255,220,170,.25),inset 0 0 0 2.500px rgba(20,10,2,.7)}
+.pframe.f2{background:linear-gradient(150deg,#0e0d0c 0%,#3a3733 25%,#141312 50%,#45413b 70%,#0e0d0c 100%);box-shadow:0 12px 24px rgba(40,26,6,.42),0 2px 4px rgba(40,26,6,.35),inset 0 0 0 1px rgba(255,255,255,.18),inset 0 0 0 2.500px rgba(0,0,0,.8)}
+.pframe.f3{background:linear-gradient(150deg,#f7f3ea 0%,#d9d0bd 30%,#fbf8f1 52%,#cfc5b0 76%,#efe9dc 100%);box-shadow:0 12px 24px rgba(40,26,6,.36),0 2px 4px rgba(40,26,6,.3),inset 0 0 0 1px rgba(255,255,255,.9),inset 0 0 0 2.500px rgba(120,105,80,.5)}
+.pframe.f3 canvas{box-shadow:0 0 0 1.500px #8f8468,0 0 0 3.500px #f4efe3,0 0 0 5px #8f8468}
+.pframe.f4{background:linear-gradient(150deg,#3b0f0b 0%,#8a2f22 24%,#4a1510 48%,#9a3a2a 64%,#3b0f0b 100%);box-shadow:0 12px 24px rgba(40,26,6,.42),0 2px 4px rgba(40,26,6,.35),inset 0 0 0 1px rgba(255,200,170,.28),inset 0 0 0 2.500px rgba(30,6,4,.75)}
+.fcard.pic .fbar{margin:10px 6px 0;padding:7px 8px 7px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:0 3px 10px rgba(40,26,6,.25)}
+.fnext{background:var(--surface);box-shadow:0 3px 10px rgba(40,26,6,.22)}
+.h2 .grid .fcard.story,.h2 .grid .fcard.finv{box-shadow:0 6px 16px rgba(40,26,6,.28)}
+/* world chat */
+#thSheet .sheet-body{padding-top:10px;flex:1;min-height:0}
+.wctabs{margin:0 0 8px}
+#thSheet.world .fbb{display:none}
+#thSheet.readers .chatbox{display:none}
+#thSheet.world .chatbox{flex:1;height:auto;min-height:0;margin-top:0}
+.chath{display:flex;align-items:flex-start;gap:8px;font-weight:500;font-size:12.500px;line-height:1.35;color:var(--muted);background:color-mix(in srgb,var(--lamp) 10%,transparent)}
+.chath b{color:var(--lamp-ink);font-weight:700}
+.chath .tag{flex:none;margin-top:1px;border-radius:999px;padding:1px 9px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--lamp);color:var(--lamp-on)}
+.cm.re{margin-left:44px;margin-top:-4px}
+.cm.re .pface{width:26px;height:26px}
+.cm.re .cb{max-width:82%;padding:5px 10px 5px;border-radius:14px}
+.cm.re .ct{font-size:14.500px}
+.ca{display:flex;align-items:center;gap:4px}
+.cmt{border:0;background:transparent;color:var(--lamp-ink);font:inherit;font-size:12px;font-weight:600;padding:2px 6px;border-radius:999px}
+.chatre{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 14px;border-top:1px solid var(--line);font-size:12.500px;color:var(--muted);background:color-mix(in srgb,var(--lamp) 8%,transparent)}
+.chatre span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chatre b{color:var(--lamp-ink)}
+.chatre button{flex:none;border:0;background:var(--chip);border-radius:50%;width:26px;height:26px;font-size:13px;line-height:1}
+.chatq{display:flex;gap:6px;overflow-x:auto;padding:8px 8px 0;border-top:1px solid var(--line);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chatq::-webkit-scrollbar{display:none}
+.chatq button{flex:none;border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 12px;font-weight:600;font-size:13px;white-space:nowrap}
+.chatq + .chatf{border-top:0}
+/* reading reminder on the calendar page */
+.remcard{margin-top:22px;border-radius:16px;padding:14px 16px 16px;border:1.500px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,#8a6314 0%,#f8dd8a 18%,#c9962a 38%,#fff3c4 50%,#d4a232 64%,#8a6314 82%,#f2c14e 100%) border-box}
+.remcard h3{margin:0 0 4px;font-size:17px;font-weight:600}
+.remcard p{margin:0 0 10px;font-size:13.500px;line-height:1.4;color:var(--muted)}
+.remrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 4px;font-weight:600;font-size:15px}
+.remrow input{font:inherit;font-size:17px;font-weight:600;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:120px;color-scheme:inherit}
 </style>
 </head>
 <body>
@@ -970,6 +1031,13 @@ button.fcard.story{padding:14px 16px 13px;cursor:pointer}
   <div class="wrap" style="padding-top:18px">
     <div class="tabs" id="tabs"></div>
     <div id="histBody"></div>
+    <div class="remcard" id="remCard">
+      <h3>Reading reminder</h3>
+      <p>Put a daily reminder in your phone’s calendar. It will remind you every day, even when this app is closed.</p>
+      <label class="remrow" for="remTime"><span>Every day at</span><input type="time" id="remTime" value="07:00"></label>
+      <div class="mkrow"><button class="go" id="remIcs" data-now="1">Add to my calendar</button><button id="remG" data-now="1">Google Calendar</button></div>
+      <p id="remNote" style="margin:10px 0 0"></p>
+    </div>
   </div>
 </div>
 
@@ -1042,13 +1110,16 @@ button.fcard.story{padding:14px 16px 13px;cursor:pointer}
 
 <dialog class="sheet" id="thSheet" aria-labelledby="thTitle">
   <div class="sheet-in">
-    <div class="sheet-head"><h2 id="thTitle">News feed</h2><button class="x" data-close>Close</button></div>
+    <div class="sheet-head"><h2 id="thTitle">World chat</h2><button class="x" data-close>Close</button></div>
     <div class="sheet-body">
+      <div class="seg wctabs" id="wcTabs"></div>
       <div class="fbb" id="fbBoard"></div>
       <div class="chatbox" id="chatBox">
-        <div class="chath">Chat</div>
+        <div class="chath"><span class="tag">World</span><span><b>Be kind. Keep it clean.</b> Let your words build others up (Ephesians 4:29). No links, no phone numbers.</span></div>
         <div class="chatl" id="chatList"></div>
-        <form class="chatf" id="chatForm" autocomplete="off"><input id="chatText" type="text" maxlength="200" placeholder="Write a message" aria-label="Write a message" enterkeyhint="send"><button id="chatSend" type="submit" aria-label="Send">➤</button></form>
+        <div class="chatre" id="chatRe" style="display:none"><span id="chatReTxt"></span><button type="button" id="chatReX" aria-label="Stop commenting">✕</button></div>
+        <div class="chatq" id="chatQuick"></div>
+        <form class="chatf" id="chatForm" autocomplete="off"><input id="chatText" type="text" maxlength="190" placeholder="Write to everyone" aria-label="Write a message to everyone" enterkeyhint="send"><button id="chatSend" type="submit" aria-label="Send">➤</button></form>
       </div>
     </div>
   </div>
@@ -1060,11 +1131,11 @@ button.fcard.story{padding:14px 16px 13px;cursor:pointer}
 </div>
 
 <div class="toast" id="toast" role="status"></div>
-<nav class="tabbar" id="tabbar" aria-label="Main"><button class="tabmore" id="nvMore" aria-label="More: continue reading, daily bread and the news feed"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5-5 5 5"/></svg></button><div class="tabbar-in">
+<nav class="tabbar" id="tabbar" aria-label="Main"><button class="tabmore" id="nvMore" aria-label="More: continue reading, daily bread and your notes"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5-5 5 5"/></svg></button><div class="tabbar-in">
   <button class="tab" id="nvBible"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5.4 8.2 4.8 5.5 4.8v12.6c2.7 0 4.900.6 6.500 1.800 1.600-1.200 3.800-1.800 6.500-1.800V4.8c-2.700 0-4.900.6-6.500 1.800z"/><path d="M12 6.6v12.6"/></svg><span>Bible</span></button>
   <button class="tab" id="nvCal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M8.5 3.500v4M15.500 3.500v4"/></svg><span>Calendar</span></button>
   <button class="tab" id="nvPlan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6.500h9.500M10 12h9.500M10 17.500h9.500"/><path d="M4.300 6.400l1 1 1.900-2.100M4.300 11.900l1 1 1.900-2.100M4.300 17.400l1 1 1.900-2.100"/></svg><span>Plan</span></button>
-  <button class="tab" id="nvNotes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19l1-4L16.400 4.600a1.800 1.800 0 012.600 0l.4.4a1.800 1.800 0 010 2.600L9 18l-4 1z"/><path d="M14.400 6.600l3 3"/></svg><span>Notes</span></button>
+  <button class="tab" id="nvChat" aria-label="World chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.800A2.800 2.800 0 016.800 4h6.400A2.800 2.800 0 0116 6.800v3.400A2.800 2.800 0 0113.200 13H9.500L6 16v-3.100A2.800 2.800 0 014 10.200z"/><path d="M16 8.500h1.200A2.800 2.800 0 0120 11.300v2.400a2.800 2.800 0 01-2 2.700V19l-3-2.500h-3"/></svg><span>Chat</span><i class="dot" aria-hidden="true"></i></button>
   <button class="tab sr" id="nvSearch" aria-label="Search the Bible"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6"/><path d="M15.200 15.200L20 20"/></svg><span>Search</span></button>
 </div></nav>
 <dialog class="sheet" id="moreSheet" aria-labelledby="moreTitle">
@@ -1073,7 +1144,7 @@ button.fcard.story{padding:14px 16px 13px;cursor:pointer}
     <div class="sheet-body"><div class="vers">
       <button class="ver" id="mrCont"><div><b id="mrContT">Continue reading</b><span id="mrContS"></span></div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button>
       <button class="ver" id="mrBread"><div><b>Daily bread</b><span id="mrBreadS"></span></div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button>
-      <button class="ver" id="mrFeed"><div><b>News feed</b><span id="mrFeedS"></span></div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button>
+      <button class="ver" id="mrNotes"><div><b>Notes and highlights</b><span id="mrNotesS"></span></div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button>
     </div></div>
   </div>
 </dialog>
@@ -2400,7 +2471,7 @@ function renderHome(){
   var hp = activePlan(); $("hPlanRow").textContent = hp ? (PLAN_ABBR[hp.id] || hp.name) : "Pick a plan";
   renderFace(); tutShow();
   renderBoardTile(); boardPreview(); artHint(); renderVotd(); renderNoteTile();
-  contDraw(); feedBuild();
+  contDraw(); feedBuild(); remNudge(); chatUnread();
   applyLayout();
 }
 function setText(){ saveSettings(); applyLook(); renderTextControls(); }
@@ -2623,6 +2694,7 @@ function renderYear(body){
   }
 }
 function renderHistory(){
+  remDraw();
   var tabs = $("tabs");
   tabs.innerHTML = "";
   var tabList = [["Week","week"],["Month","month"],["Year","year"]];
@@ -3867,7 +3939,7 @@ function renderFeed(){
   else bb.appendChild(el("p", "empty", "The readers board is in the public app: mrsevereh101-prog.github.io/bible-hour-app"));
   renderChat();
 }
-function openFeed(){ board.loadedFor = null; openSheet($("thSheet")); renderFeed(); loadChat(); }
+function openFeed(){ board.loadedFor = null; cht.tab = "world"; wcTabs(); chatQuickDraw(); chatReply(null); openSheet($("thSheet")); renderFeed(); chatUnread(); loadChat(); setTimeout(function(){ var l = $("chatList"); l.scrollTop = l.scrollHeight; }, 60); }
 $("tThought").addEventListener("click", openFeed);
 $("tFeed").addEventListener("click", openFeed);
 /* the home tile shows recent thoughts one at a time */
@@ -3920,7 +3992,7 @@ function loadChat(force){
   }, function(e){
     if (e && (e.status === 404 || /bh_chat/.test(e.message || ""))){ cht.mode = "thoughts"; cht.rows = null; cht.err = null; return loadThoughts(true); }
     cht.err = "Could not load the chat. Check your connection and try again.";
-  }).then(function(){ feedI = 0; feedDraw(); if ($("thSheet").open) renderChat(); });
+  }).then(function(){ feedI = 0; feedDraw(); if ($("thSheet").open) renderChat(); chatUnread(); });
 }
 function chatMsgs(){ var l = chatMsgs0(); return l ? l.filter(notBlocked) : l; }
 function chatMsgs0(){
@@ -3937,52 +4009,119 @@ function heartTap(m){
   var p = was ? likeReq("DELETE", "?msg_id=eq." + m.id + "&user_id=eq." + sb.uid) : likeReq("POST", "?on_conflict=msg_id,user_id", {msg_id: m.id, user_id: sb.uid}, {Prefer: "resolution=merge-duplicates,return=minimal"});
   p.catch(function(){ m.liked = was; m.hearts += was ? 1 : -1; renderChat(); toast("Could not save that. Please try again."); });
 }
+/* a comment is an ordinary message that starts with [re:the number of the message it answers] */
+var CHAT_RE = /^\[re:(\d+)\]\s*/;
+var CHAT_BAD = "fuck|fucker|fucking|motherfucker|shit|bullshit|bitch|asshole|dick|pussy|cunt|slut|nigger|nigga|faggot|fag|porn|sex|sexy|nude|nudes|merde|putain|pute|salope|connard|connasse|encule|nique|mierda|puta|puto|pendejo|cabron|joder|verga|langet|bouzen|zozo|masisi|koko|salop";
+var CHAT_BADRE = new RegExp("^(?:" + CHAT_BAD + ")(?:s|es|ing|ed|er|ers)?$");
+function chatNorm(w){ return String(w).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[@4]/g, "a").replace(/[1!]/g, "i").replace(/0/g, "o").replace(/[$5]/g, "s").replace(/3/g, "e").replace(/[^a-z]/g, ""); }
+function chatBadWord(text){ return String(text).split(/[\s.,;:!?()\[\]"\u201c\u201d\/\\_*-]+/).some(function(w){ return w && CHAT_BADRE.test(chatNorm(w)); }); }
+function chatMask(text){ return String(text).split(/(\s+)/).map(function(w){ return /\S/.test(w) && CHAT_BADRE.test(chatNorm(w)) ? "\u2731\u2731\u2731" : w; }).join(""); }
+/* why a message may not be sent, or "" when it is fine */
+function chatCheck(t){
+  if (/(https?:\/\/|www\.|\b[a-z0-9-]{2,}\.(com|net|org|io|co|me|tv|ly|xyz|info|biz|app|gg)\b)/i.test(t)) return "Links are not allowed in the world chat.";
+  if (/(\d[\s().-]?){8,}/.test(t)) return "For everyone\u2019s safety, do not share phone numbers here.";
+  if (/[^\s@]+@[^\s@]+\.[a-z]{2,}/i.test(t)) return "For everyone\u2019s safety, do not share email addresses here.";
+  if (chatBadWord(t)) return "Please keep the chat clean and kind.";
+  return "";
+}
+function chatParse(text){ var x = CHAT_RE.exec(text || ""); return x ? {re: +x[1], text: String(text).slice(x[0].length)} : {re: 0, text: text || ""}; }
+function chatReply(m, body){
+  cht.re = m ? {id: m.id, name: m.name || "A reader"} : null;
+  var bar = $("chatRe"); bar.style.display = m ? "" : "none";
+  if (m){ var t = $("chatReTxt"); t.textContent = ""; t.appendChild(document.createTextNode("Comment on ")); t.appendChild(el("b", null, m.name || "A reader")); t.appendChild(document.createTextNode(": " + chatMask(body))); try { $("chatText").focus(); } catch(e){} }
+}
+function chatRow(m, body, isRe){
+  var row = el("div", "cm" + (m.me ? " me" : "") + (isRe ? " re" : "")), pf = el("button", "pface sm tface"), cb = el("div", "cb");
+  faceInto(pf, m.face);
+  pf.setAttribute("aria-label", "See " + (m.name || "this reader") + "\u2019s profile");
+  pf.addEventListener("click", function(){ openPV({user_id: m.user_id, name: m.name}); });
+  cb.appendChild(el("b", "cn", (m.name || "A reader") + (m.me ? " (you)" : "") + " " + flagsOf(m.flags).map(ccFlag).join(" ")));
+  cb.appendChild(el("p", "ct", chatMask(body)));
+  var ft = el("div", "cf"), acts = el("span", "ca");
+  ft.appendChild(el("span", null, m.at ? ago(m.at) : ""));
+  if (!isRe && cht.mode === "chat" && typeof m.id === "number"){
+    var cbt = el("button", "cmt", "Comment"); cbt.setAttribute("aria-label", "Comment on this message");
+    cbt.addEventListener("click", function(){ chatReply(m, body); });
+    acts.appendChild(cbt);
+  }
+  if (m.canHeart){
+    var hb = el("button", "hrt" + (m.liked ? " on" : ""), "\u2764\ufe0f" + (m.hearts ? " " + m.hearts : ""));
+    hb.setAttribute("aria-pressed", String(!!m.liked)); hb.setAttribute("aria-label", "Like this message");
+    hb.addEventListener("click", function(){ heartTap(m); });
+    acts.appendChild(hb);
+  }
+  ft.appendChild(acts); cb.appendChild(ft); row.appendChild(pf); row.appendChild(cb);
+  return row;
+}
 function renderChat(){
   var list = $("chatList"), form = $("chatForm"), msgs = chatMsgs();
   var near = !list.firstChild || list.scrollHeight - list.scrollTop - list.clientHeight < 90;
   list.innerHTML = "";
   form.style.display = (supaMode && sb) ? "" : "none";
-  if (!supaMode){ list.appendChild(el("p", "empty", "The chat is in the public app: mrsevereh101-prog.github.io/bible-hour-app")); return; }
+  $("chatQuick").style.display = (supaMode && sb) ? "" : "none";
+  if (!supaMode){ list.appendChild(el("p", "empty", "The world chat is in the public app: mrsevereh101-prog.github.io/bible-hour-app")); return; }
   if (!sb){
-    list.appendChild(el("p", "empty", "Sign in to read the chat and to write to other readers."));
+    list.appendChild(el("p", "empty", "Sign in to read the world chat and to write to other readers."));
     var si = el("button", "pbtn go", "Sign in");
     si.addEventListener("click", function(){ closeSheet($("thSheet")); acMsg(""); openSheet($("acSheet")); });
     list.appendChild(si); return;
   }
   if (cht.err){ list.appendChild(el("p", "empty", cht.err)); return; }
-  if (!msgs){ list.appendChild(el("p", "empty", "Loading…")); return; }
+  if (!msgs){ list.appendChild(el("p", "empty", "Loading\u2026")); return; }
   if (!msgs.length){ list.appendChild(el("p", "empty", "No messages yet. Say something kind.")); return; }
+  var byId = {}, kids = {}, top = [];
+  msgs.forEach(function(m){ m._p = chatParse(m.text); byId[m.id] = m; });
   msgs.forEach(function(m){
-    var row = el("div", "cm" + (m.me ? " me" : "")), pf = el("button", "pface sm tface"), cb = el("div", "cb");
-    faceInto(pf, m.face);
-    pf.setAttribute("aria-label", "See " + (m.name || "this reader") + "’s profile");
-    pf.addEventListener("click", function(){ openPV({user_id: m.user_id, name: m.name}); });
-    cb.appendChild(el("b", "cn", (m.name || "A reader") + (m.me ? " (you)" : "") + " " + flagsOf(m.flags).map(ccFlag).join(" ")));
-    cb.appendChild(el("p", "ct", m.text));
-    var ft = el("div", "cf");
-    ft.appendChild(el("span", null, m.at ? ago(m.at) : ""));
-    if (m.canHeart){
-      var hb = el("button", "hrt" + (m.liked ? " on" : ""), "❤️" + (m.hearts ? " " + m.hearts : ""));
-      hb.setAttribute("aria-pressed", String(!!m.liked)); hb.setAttribute("aria-label", "Heart this message");
-      hb.addEventListener("click", function(){ heartTap(m); });
-      ft.appendChild(hb);
-    }
-    cb.appendChild(ft); row.appendChild(pf); row.appendChild(cb); list.appendChild(row);
+    var p = m._p, par = p.re ? byId[p.re] : null;
+    if (par && !par._p.re) (kids[par.id] = kids[par.id] || []).push(m); else top.push(m);
+  });
+  top.forEach(function(m){
+    list.appendChild(chatRow(m, m._p.text, false));
+    (kids[m.id] || []).forEach(function(k){ list.appendChild(chatRow(k, k._p.text, true)); });
   });
   if (near) list.scrollTop = list.scrollHeight;
 }
-function chatSend(){
-  var t = $("chatText").value.replace(/\s+/g, " ").trim().slice(0, 200);
-  if (!t || !sb) return;
-  $("chatSend").disabled = true;
+function chatUnread(){
+  var rows = cht.mode === "chat" && cht.rows ? cht.rows.filter(notBlocked) : [], last = rows.length ? rows[rows.length - 1] : null, open = $("thSheet").open;
+  if (open && last) sset("bh:chatseen", last.at || Date.now());
+  $("nvChat").classList.toggle("has", !!(last && !open && !last.me && (last.at || 0) > sget("bh:chatseen", 0)));
+}
+function wcTabs(){
+  var th = $("thSheet");
+  if (cht.tab !== "readers") cht.tab = "world";
+  th.classList.toggle("world", cht.tab === "world"); th.classList.toggle("readers", cht.tab === "readers");
+  seg($("wcTabs"), [["World chat", "world"], ["Readers board", "readers"]], function(v){ return cht.tab === v; }, function(v){ cht.tab = v; wcTabs(); if (v === "world"){ var l = $("chatList"); l.scrollTop = l.scrollHeight; } });
+}
+var CHAT_QUICK = ["Amen \ud83d\ude4f", "Praise God!", "Praying for you", "God bless you", "Thank you"];
+function chatQuickDraw(){
+  var box = $("chatQuick"); box.innerHTML = "";
+  var vb = el("button", null, "\ud83d\udcd6 Today\u2019s verse"); vb.type = "button";
+  vb.addEventListener("click", function(){
+    var v = votdToday(), t = votdText(v);
+    if (!t){ toast("The verse is not ready yet. Try again in a moment."); return; }
+    $("chatText").value = (votdRef(v, true) + " \u2014 " + t).slice(0, 188); try { $("chatText").focus(); } catch(e){}
+  });
+  box.appendChild(vb);
+  CHAT_QUICK.forEach(function(q){ var b = el("button", null, q); b.type = "button"; b.addEventListener("click", function(){ chatSend(q); }); box.appendChild(b); });
+}
+function chatSend(quick){
+  var isQuick = typeof quick === "string", raw = (isQuick ? quick : $("chatText").value).replace(/\s+/g, " ").trim();
+  if (!raw || !sb) return;
+  var why = chatCheck(raw);
+  if (why){ toast(why); return; }
+  if (Date.now() - (cht.sentAt || 0) < 4000){ toast("One moment. Wait a few seconds between two messages."); return; }
+  var pre = cht.re && cht.mode === "chat" ? "[re:" + cht.re.id + "] " : "", t = (pre + raw).slice(0, 200);
+  $("chatSend").disabled = true; cht.sentAt = Date.now();
   if (!cht.pushed){ cht.pushed = true; if (!prof.name && board.name){ prof.name = board.name; saveProf(); } if (prof.name) profPush(); }
   var p;
   if (cht.mode === "chat") p = chatReq("POST", "", {user_id: sb.uid, text: t}, {Prefer: "return=minimal"}).then(function(){ cht.at = 0; return loadChat(true); });
   else { prof.thought = t; prof.tat = Date.now(); saveProf(); p = profPush().then(function(res){ if (res !== "ok") throw new Error("send"); thoughts.at = 0; return loadThoughts(true); }); }
-  p.then(function(){ $("chatText").value = ""; }, function(){ toast("Could not send. Please try again."); }).then(function(){ $("chatSend").disabled = false; });
+  p.then(function(){ if (!isQuick) $("chatText").value = ""; chatReply(null); var l = $("chatList"); if (!pre) l.scrollTop = l.scrollHeight; }, function(){ cht.sentAt = 0; toast("Could not send. Please try again."); }).then(function(){ $("chatSend").disabled = false; });
 }
+$("chatReX").addEventListener("click", function(){ chatReply(null); });
 $("chatForm").addEventListener("submit", function(e){ e.preventDefault(); chatSend(); });
 setInterval(function(){ if ($("thSheet").open && !document.hidden) loadChat(true); }, 20000);
+setInterval(function(){ if (!$("thSheet").open && !document.hidden && supaMode && sb && screen !== "read") loadChat(true); }, 90000);
 
 /* ---------- quick tutorial: an arrow points at one thing at a time ---------- */
 var TUT = [
@@ -3993,7 +4132,7 @@ var TUT = [
   ["hsCup", "Touch the cup to open the news feed and the readers board."],
   ["hsCandle", "Touch the candle to set up your profile."],
   ["hsInk", "Touch the ink and feather to choose a reading plan."],
-  ["tabbar", "The bar at the bottom is always there: read, see your calendar and your plan, write notes, and search the Bible. The small arrow on it opens Continue reading, Daily bread and the News feed."]
+  ["tabbar", "The bar at the bottom is always there: read, see your calendar and your plan, write notes, and search the Bible. Chat opens the world chat. The small arrow opens Continue reading, Daily bread and your notes."]
 ];
 var tut = sget("bh:tut", null) || {on: true, step: 0};
 function saveTut(){ sset("bh:tut", tut); }
@@ -4606,7 +4745,7 @@ $("pfUnhide").addEventListener("click", function(){ blocked = {}; sset("bh:block
 $("nvBible").addEventListener("click", function(){ go("read"); });
 $("nvCal").addEventListener("click", function(){ go("history"); });
 $("nvPlan").addEventListener("click", function(){ go("plans"); });
-$("nvNotes").addEventListener("click", function(){ $("tNote").click(); });
+$("nvChat").addEventListener("click", openFeed);
 $("nvSearch").addEventListener("click", openSearch);
 /* the small arrow on the bar: what used to sit in the middle of the home */
 $("nvMore").addEventListener("click", function(){
@@ -4615,12 +4754,13 @@ $("nvMore").addEventListener("click", function(){
   $("mrContS").textContent = $("fContS").textContent;
   var vt = $("tVotdTxt").textContent, vr = $("tVotdRef").textContent, q = $("tQuote").textContent;
   $("mrBreadS").textContent = vr + (vt ? " \u2014 " + vt : "");
-  $("mrFeedS").textContent = q || "See the readers and say something kind.";
+  var nn = liveNotes().length + liveMarks().length + liveEdits().length;
+  $("mrNotesS").textContent = nn ? nn + " saved: notes, highlights and edited verses" : "Write a note about what you read";
   openSheet($("moreSheet"));
 });
 $("mrCont").addEventListener("click", function(){ closeSheet($("moreSheet")); go("read"); });
 $("mrBread").addEventListener("click", function(){ closeSheet($("moreSheet")); $("tVotd").click(); });
-$("mrFeed").addEventListener("click", function(){ closeSheet($("moreSheet")); openFeed(); });
+$("mrNotes").addEventListener("click", function(){ closeSheet($("moreSheet")); $("tNote").click(); });
 window.addEventListener("scroll", function(){ if (screen === "home") tutShow(); }, {passive: true});
 
 /* ---------- home feed: continue, verse pictures, Bible stories ---------- */
@@ -4631,7 +4771,43 @@ function contDraw(){
   $("fContS").textContent = bookName(pos.b) + " " + (pos.c + 1) + " · " + verInfo().short + (st > 1 ? " · " + st + "-day streak" : "");
 }
 /* verses for the pictures: [book, chapter, verse, scene] */
-var FEED_V = [[18,23,1,"waters"],[42,3,16,"dawn"],[18,119,105,"night"],[22,40,31,"mountain"],[49,4,13,"dawn"],[19,3,5,"field"],[44,8,28,"waters"],[39,11,28,"olive"],[5,1,9,"mountain"],[18,46,1,"mountain"],[18,27,1,"dawn"],[22,41,10,"night"],[39,6,33,"field"],[57,11,1,"night"],[18,121,1,"mountain"],[23,29,11,"dawn"],[42,14,6,"olive"],[18,34,8,"field"],[58,1,5,"olive"],[48,2,8,"dawn"],[42,8,12,"night"],[18,37,4,"waters"],[45,13,13,"field"],[65,21,4,"dawn"]];
+/* the paintings: [file, season, verses...]. A season is "" (any time), winter, spring, summer, autumn, christmas, easter or harvest.
+   A verse is [book, chapter, verse]. */
+var PICS = [
+["waters","",[18,23,1],[18,23,2]],["dawn","",[18,30,5],[18,27,1]],["night","",[18,19,1],[22,41,10]],["mountain","",[18,121,1],[18,46,1]],
+["field","summer",[39,6,33],[42,4,35]],["olive","",[18,52,8],[58,1,5]],["snow","winter",[22,1,18],[18,51,7]],
+["star","christmas",[41,2,11],[22,9,6],[39,2,10]],["shepherds","christmas",[41,2,10],[41,2,14]],["frost","winter",[24,3,23],[46,5,17]],
+["tomb","easter",[39,28,6],[42,11,25]],["crosses","easter",[44,5,8],[42,3,16],[59,2,24]],["blossom","spring",[21,2,12],[22,43,19]],
+["lilies","spring",[39,6,28],[41,12,27]],["rainbow","spring",[0,9,13]],["sea","summer",[40,4,39],[18,107,29]],["vineyard","summer",[42,15,5]],
+["brook","summer",[18,42,1]],["path","",[18,16,11],[19,3,6]],["rivertree","",[18,1,3],[23,17,7]],["autumn","autumn",[20,3,1]],
+["harvest","autumn",[47,6,9],[18,126,5]],["table","harvest",[18,107,1],[51,5,18]],["lamp","",[18,119,105],[18,119,11]],
+["rock","",[18,18,2],[18,62,6]],["eagle","",[22,40,31]],["storm","",[42,16,33],[18,46,10]],["desert","",[22,35,1],[22,43,19]],
+["city","",[39,5,14],[18,122,6]],["door","",[65,3,20],[39,7,7]]
+];
+var PIC_DARK = {night: 1, star: 1, shepherds: 1, lamp: 1, table: 1, door: 1};
+function easterOf(y){
+  var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+  return new Date(y, Math.floor((h + l - 7 * m + 114) / 31) - 1, ((h + l - 7 * m + 114) % 31) + 1);
+}
+function inSeason(tag, d){
+  var m = d.getMonth(), day = d.getDate();
+  if (tag === "winter") return m === 11 || m < 2;
+  if (tag === "spring") return m >= 2 && m <= 4;
+  if (tag === "summer") return m >= 5 && m <= 7;
+  if (tag === "autumn") return m >= 8 && m <= 10;
+  if (tag === "christmas") return m === 11 || (m === 0 && day <= 6);
+  if (tag === "harvest") return m === 9 || m === 10;
+  if (tag === "easter"){ var e = easterOf(d.getFullYear()), n = Math.round((d - e) / 86400000); return n >= -10 && n <= 14; }
+  return false;
+}
+/* today's pictures: one for the season, then two for encouragement, and so on. Pictures out of season wait for their time. */
+function picsToday(d){
+  var day = feedDay(), r = mulb(day * 7919 + 13), sea = [], any = [], out = [], i, j, t;
+  PICS.forEach(function(p, idx){ var vs = p.slice(2), v = vs[(day + idx) % vs.length], it = [v[0], v[1], v[2], p[0]]; if (!p[1]) any.push(it); else if (inSeason(p[1], d)) sea.push(it); });
+  [sea, any].forEach(function(l){ for (i = l.length - 1; i > 0; i--){ j = Math.floor(r() * (i + 1)); t = l[i]; l[i] = l[j]; l[j] = t; } });
+  while (sea.length || any.length){ if (sea.length) out.push(sea.shift()); if (any.length) out.push(any.shift()); if (any.length) out.push(any.shift()); }
+  return out;
+}
 /* Bible stories: [title, book, chapter, verse, a line about it] */
 var FEED_S = [
 ["In the beginning",0,1,1,"God speaks, and light, sky, land and life appear."],
@@ -4763,7 +4939,7 @@ function artWrap(x, text, maxW){
 }
 /* paints a scene with the verse on it. The same painting is used on the page and for the picture that is shared. */
 function drawArt(cv, scene, text, ref, forShare, seed, noImg){
-  var S = cv.width, x = cv.getContext("2d"), pa = noImg ? null : ART[scene], painted = !!(pa && pa.ok), light = painted ? scene !== "night" : (scene === "field" || scene === "olive"), fam = '"Literata", Georgia, "Times New Roman", serif';
+  var S = cv.width, x = cv.getContext("2d"), pa = noImg ? null : ART[scene], painted = !!(pa && pa.ok), light = painted ? !PIC_DARK[scene] : (scene === "field" || scene === "olive"), fam = '"Literata", Georgia, "Times New Roman", serif';
   x.save(); x.clearRect(0, 0, S, S);
   if (painted) x.drawImage(pa.img, 0, 0, S, S); else artScene(x, S, scene, seed);
   var ov = x.createRadialGradient(S / 2, S * .46, S * .1, S / 2, S * .46, S * .8);
@@ -4785,6 +4961,11 @@ function drawArt(cv, scene, text, ref, forShare, seed, noImg){
   x.fillStyle = "#ffe08a"; x.fillRect(S / 2 - S * .035, ry - S * .028, S * .07, Math.max(1.5, S * .004));
   x.font = "600 " + (S * .04).toFixed(1) + 'px "Instrument Sans", system-ui, sans-serif';
   x.fillText(ref, S / 2, ry + S * .012);
+  if (forShare){
+    x.shadowColor = "transparent"; x.shadowBlur = 0; x.strokeStyle = "#e9c668"; x.lineWidth = S * .008; x.strokeRect(S * .022, S * .022, S * .956, S * .956);
+    x.strokeStyle = "rgba(255,240,190,.55)"; x.lineWidth = S * .0025; x.strokeRect(S * .034, S * .034, S * .932, S * .932);
+    x.shadowColor = "rgba(0,0,0,.6)";
+  }
   if (forShare){ x.shadowBlur = S * .01; x.globalAlpha = .82; x.fillStyle = "#fffaf0"; x.font = "600 " + (S * .026).toFixed(1) + 'px "Instrument Sans", system-ui, sans-serif'; x.fillText("My time  ·  mrsevereh101-prog.github.io/bible-hour-app", S / 2, S * .955); }
   x.restore();
 }
@@ -4824,7 +5005,9 @@ function picCard(d, v){
   t = String(t).replace(/'/g, "’");
   var ref = bookName(v[0]) + " " + v[1] + ":" + v[2], card = el("div", "fcard pic"), cv = document.createElement("canvas"), bar = el("div", "fbar");
   cv.setAttribute("role", "img"); cv.setAttribute("aria-label", t + " " + ref);
-  card.appendChild(cv); bar.appendChild(el("b", null, ref));
+  var fr = el("div", "pframe" + (["", " f1", " f2", " f3", " f4"][PIC_FRAME[v[3]] || 0]));
+  card.setAttribute("data-scene", v[3]);
+  fr.appendChild(cv); card.appendChild(fr); bar.appendChild(el("b", null, ref));
   var rd = el("button", null, "Read"), sh = el("button", "go", "Share");
   sh.setAttribute("data-now", "1");
   rd.addEventListener("click", function(){ feedOpen(v[0], v[1], v[2]); });
@@ -4847,12 +5030,14 @@ function storyCard(st){
   b.addEventListener("click", function(){ feedOpen(st[1], st[2], st[3]); });
   return b;
 }
-var feed = {key: "", busy: false, pi: 0, si: 0, pn: 0, sn: 0};
+/* which frame each painting hangs in: 0 gold, 1 walnut, 2 black, 3 white, 4 mahogany */
+var PIC_FRAME = {waters: 0, dawn: 1, night: 0, mountain: 2, field: 1, olive: 0, snow: 3, star: 0, shepherds: 4, frost: 3, tomb: 0, crosses: 2, blossom: 3, lilies: 1, rainbow: 3, sea: 2, vineyard: 4, brook: 1, path: 0, rivertree: 1, autumn: 4, harvest: 0, table: 0, lamp: 4, rock: 2, eagle: 3, storm: 2, desert: 1, city: 0, door: 4};
+var feed = {key: "", busy: false, pi: 0, si: 0, pn: 0, sn: 0, seq: []};
 function feedDay(){ var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); }
 function feedAdd(box, d, pics, stories){
   var made = [], i, c, n = Math.max(pics, stories);
   for (i = 0; i < n; i++){
-    if (i < pics && feed.pn < FEED_V.length){ c = picCard(d, FEED_V[(feed.pi + feed.pn) % FEED_V.length]); feed.pn++; if (c){ box.appendChild(c); made.push(c); } }
+    if (i < pics && feed.pn < feed.seq.length){ c = picCard(d, feed.seq[feed.pn]); feed.pn++; if (c){ box.appendChild(c); made.push(c); } }
     if (i < stories && feed.sn < FEED_S.length){ box.appendChild(storyCard(FEED_S[(feed.si + feed.sn) % FEED_S.length])); feed.sn++; }
   }
   artFonts().then(function(){ made.forEach(function(c){ try { c._draw(); } catch(e){} }); });
@@ -4865,14 +5050,14 @@ function feedBuild(){
     feed.busy = false; feed.key = key;
     var a = $("hFeedA"), b = $("hFeedB"), day = feedDay();
     a.innerHTML = ""; b.innerHTML = "";
-    feed.pi = (day * 3) % FEED_V.length; feed.si = (day * 2) % FEED_S.length; feed.pn = 0; feed.sn = 0;
+    feed.seq = picsToday(new Date()); feed.pi = 0; feed.si = (day * 2) % FEED_S.length; feed.pn = 0; feed.sn = 0;
     feedAdd(a, d, 1, 0);
     var list = el("div"); list.style.display = "contents"; b.appendChild(list);
     feedAdd(list, d, 2, 3);
     var more = el("button", "fnext", "Show more");
     more.addEventListener("click", function(){
       feedAdd(list, d, 2, 2);
-      if (feed.pn >= FEED_V.length && feed.sn >= FEED_S.length) more.style.display = "none";
+      if (feed.pn >= feed.seq.length && feed.sn >= FEED_S.length) more.style.display = "none";
     });
     b.appendChild(more);
     var inv = el("div", "fcard finv"); inv.appendChild(el("p", null, "Reading is better together. Invite a friend to read the Bible with you."));
@@ -4883,6 +5068,47 @@ function feedBuild(){
     });
     inv.appendChild(ib); b.appendChild(inv);
   }).catch(function(){ feed.busy = false; });
+}
+
+/* ---------- reading reminder: a daily event for the phone's own calendar ---------- */
+var REM_URL = "https://mrsevereh101-prog.github.io/bible-hour-app/";
+function remTime(){ var t = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(settings.rem || ""); return t ? [+t[1], +t[2]] : [7, 0]; }
+function remStamp(d){ return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "T" + pad(d.getHours()) + pad(d.getMinutes()) + "00"; }
+function remStart(){ var t = remTime(), d = new Date(); d.setHours(t[0], t[1], 0, 0); return d; }
+function remIcs(){
+  var st = remStart(), now = new Date(), utc = now.getUTCFullYear() + pad(now.getUTCMonth() + 1) + pad(now.getUTCDate()) + "T" + pad(now.getUTCHours()) + pad(now.getUTCMinutes()) + pad(now.getUTCSeconds()) + "Z";
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//My time//Bible reading//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "BEGIN:VEVENT",
+    "UID:mytime-reading-reminder@bible-hour-app", "DTSTAMP:" + utc, "DTSTART:" + remStamp(st), "DURATION:PT" + Math.max(5, Math.min(480, settings.goal || 60)) + "M", "RRULE:FREQ=DAILY",
+    "SUMMARY:Bible reading (My time)", "DESCRIPTION:Time to read your Bible. Open the app: " + REM_URL, "URL:" + REM_URL,
+    "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Time to read your Bible", "TRIGGER:PT0M", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n") + "\r\n";
+}
+function remDraw(){
+  var t = remTime();
+  $("remTime").value = pad(t[0]) + ":" + pad(t[1]);
+  $("remNote").textContent = settings.remOn ? "Reminder set for " + new Date(2000, 0, 1, t[0], t[1]).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}) + " every day. To change or stop it, open your phone\u2019s calendar." : "";
+}
+$("remTime").addEventListener("change", function(){ if (/^\d\d:\d\d$/.test(this.value)){ settings.rem = this.value; saveSettings(); remDraw(); } });
+$("remIcs").addEventListener("click", function(){
+  settings.rem = $("remTime").value || "07:00"; settings.remOn = true; saveSettings(); remDraw();
+  try {
+    var blob = new Blob([remIcs()], {type: "text/calendar;charset=utf-8"}), u = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = u; a.download = "bible-reading.ics"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); }, 8000);
+    toast("Open the file that was saved, then choose Add to calendar.");
+  } catch(e){ toast("Could not make the calendar file. Try the Google Calendar button."); }
+});
+$("remG").addEventListener("click", function(){
+  settings.rem = $("remTime").value || "07:00"; settings.remOn = true; saveSettings(); remDraw();
+  var st = remStart(), en = new Date(st.getTime() + Math.max(5, Math.min(480, settings.goal || 60)) * 60000);
+  var u = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("Bible reading (My time)") + "&details=" + encodeURIComponent("Time to read your Bible. Open the app: " + REM_URL) + "&dates=" + remStamp(st) + "/" + remStamp(en) + "&recur=" + encodeURIComponent("RRULE:FREQ=DAILY");
+  try { window.open(u, "_blank", "noopener"); } catch(e){ location.href = u; }
+});
+/* while the app is open: one gentle note after the chosen time, if today's goal is not reached yet */
+function remNudge(){
+  if (!settings.remOn || screen !== "home" || document.querySelector("dialog[open]")) return;
+  var t = remTime(), d = new Date(), k = todayKey();
+  if (sget("bh:remday", "") === k || d.getHours() * 60 + d.getMinutes() < t[0] * 60 + t[1] || todaySec() >= goalSec()) return;
+  sset("bh:remday", k);
+  toast("Reminder: it is time for your Bible reading. " + Math.ceil((goalSec() - todaySec()) / 60) + " min to your goal today.");
 }
 
 /* ---------- licenses and sources ---------- */
