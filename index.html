@@ -862,6 +862,14 @@ button.fcard.story{padding:14px 16px 13px;cursor:pointer}
 /* Daylight: deeper gold for the titles, they were too pale on white */
 :root[data-theme="day"] [data-gold] .gw,:root[data-theme="bww"] [data-gold] .gw{filter:brightness(.66) saturate(1.7) contrast(1.25) drop-shadow(0 1px 0 rgba(255,255,255,.6))}
 #vHistory .wrap,#vPlans .wrap{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+
+/* v21: only the table stays in the middle; the rest folds away under the bar */
+.h2 .grid>.blk[data-id="cont"],.h2 .grid>.blk[data-id="votd"],.h2 .grid>.blk[data-id="top"]{display:none}
+.tabmore{position:absolute;left:50%;top:-17px;transform:translateX(-50%);width:58px;height:18px;padding:0;border:1px solid var(--line);border-bottom:0;border-radius:13px 13px 0 0;background:var(--surface);color:var(--lamp-ink);display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tabmore svg{width:18px;height:18px;display:block}
+.tabmore::after{content:"";position:absolute;left:-12px;right:-12px;top:-12px;bottom:-4px}
+#moreSheet .ver span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35}
+#moreSheet .ver svg{width:18px;height:18px;flex:none;color:var(--lamp-ink)}
 </style>
 </head>
 <body>
@@ -1052,13 +1060,23 @@ button.fcard.story{padding:14px 16px 13px;cursor:pointer}
 </div>
 
 <div class="toast" id="toast" role="status"></div>
-<nav class="tabbar" id="tabbar" aria-label="Main"><div class="tabbar-in">
+<nav class="tabbar" id="tabbar" aria-label="Main"><button class="tabmore" id="nvMore" aria-label="More: continue reading, daily bread and the news feed"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5-5 5 5"/></svg></button><div class="tabbar-in">
   <button class="tab" id="nvBible"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.4 5.4 8.2 4.8 5.5 4.8v12.6c2.7 0 4.900.6 6.500 1.800 1.600-1.200 3.800-1.800 6.500-1.800V4.8c-2.700 0-4.900.6-6.500 1.800z"/><path d="M12 6.6v12.6"/></svg><span>Bible</span></button>
   <button class="tab" id="nvCal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M8.5 3.500v4M15.500 3.500v4"/></svg><span>Calendar</span></button>
   <button class="tab" id="nvPlan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6.500h9.500M10 12h9.500M10 17.500h9.500"/><path d="M4.300 6.400l1 1 1.900-2.100M4.300 11.900l1 1 1.900-2.100M4.300 17.400l1 1 1.900-2.100"/></svg><span>Plan</span></button>
   <button class="tab" id="nvNotes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19l1-4L16.400 4.600a1.800 1.800 0 012.600 0l.4.4a1.800 1.800 0 010 2.600L9 18l-4 1z"/><path d="M14.400 6.600l3 3"/></svg><span>Notes</span></button>
   <button class="tab sr" id="nvSearch" aria-label="Search the Bible"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6"/><path d="M15.200 15.200L20 20"/></svg><span>Search</span></button>
 </div></nav>
+<dialog class="sheet" id="moreSheet" aria-labelledby="moreTitle">
+  <div class="sheet-in">
+    <div class="sheet-head"><h2 id="moreTitle">More</h2><button class="x" data-close>Close</button></div>
+    <div class="sheet-body"><div class="vers">
+      <button class="ver" id="mrCont"><div><b id="mrContT">Continue reading</b><span id="mrContS"></span></div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button>
+      <button class="ver" id="mrBread"><div><b>Daily bread</b><span id="mrBreadS"></span></div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button>
+      <button class="ver" id="mrFeed"><div><b>News feed</b><span id="mrFeedS"></span></div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button>
+    </div></div>
+  </div>
+</dialog>
 <dialog class="sheet" id="shSheet" aria-labelledby="shTitle">
   <div class="sheet-in">
     <div class="sheet-head"><h2 id="shTitle">Share this picture</h2><button class="x" data-close>Close</button></div>
@@ -3975,7 +3993,7 @@ var TUT = [
   ["hsCup", "Touch the cup to open the news feed and the readers board."],
   ["hsCandle", "Touch the candle to set up your profile."],
   ["hsInk", "Touch the ink and feather to choose a reading plan."],
-  ["tabbar", "The bar at the bottom is always there: read, see your calendar and your plan, write notes, and search the Bible."]
+  ["tabbar", "The bar at the bottom is always there: read, see your calendar and your plan, write notes, and search the Bible. The small arrow on it opens Continue reading, Daily bread and the News feed."]
 ];
 var tut = sget("bh:tut", null) || {on: true, step: 0};
 function saveTut(){ sset("bh:tut", tut); }
@@ -4590,6 +4608,19 @@ $("nvCal").addEventListener("click", function(){ go("history"); });
 $("nvPlan").addEventListener("click", function(){ go("plans"); });
 $("nvNotes").addEventListener("click", function(){ $("tNote").click(); });
 $("nvSearch").addEventListener("click", openSearch);
+/* the small arrow on the bar: what used to sit in the middle of the home */
+$("nvMore").addEventListener("click", function(){
+  contDraw();
+  $("mrContT").textContent = $("fContT").textContent;
+  $("mrContS").textContent = $("fContS").textContent;
+  var vt = $("tVotdTxt").textContent, vr = $("tVotdRef").textContent, q = $("tQuote").textContent;
+  $("mrBreadS").textContent = vr + (vt ? " \u2014 " + vt : "");
+  $("mrFeedS").textContent = q || "See the readers and say something kind.";
+  openSheet($("moreSheet"));
+});
+$("mrCont").addEventListener("click", function(){ closeSheet($("moreSheet")); go("read"); });
+$("mrBread").addEventListener("click", function(){ closeSheet($("moreSheet")); $("tVotd").click(); });
+$("mrFeed").addEventListener("click", function(){ closeSheet($("moreSheet")); openFeed(); });
 window.addEventListener("scroll", function(){ if (screen === "home") tutShow(); }, {passive: true});
 
 /* ---------- home feed: continue, verse pictures, Bible stories ---------- */
