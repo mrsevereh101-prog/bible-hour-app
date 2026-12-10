@@ -90,6 +90,9 @@ main{max-width:38rem;margin:0 auto;padding:30px 22px 190px}
 .state .dot{width:10px;height:10px;border-radius:50%;background:var(--muted);flex:none}
 .state.on{color:var(--lamp-ink)}
 .state.on .dot{background:var(--lamp);box-shadow:0 0 10px var(--lamp)}
+.dright{display:flex;align-items:center;gap:10px;flex:none}
+.dreset{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;line-height:1.1;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.dreset.arm{border-color:#C0392B;color:#C0392B}
 
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(112px + env(safe-area-inset-bottom,0px));z-index:7;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;font-size:15px;max-width:calc(100% - 36px);text-align:center;opacity:0;pointer-events:none;transition:opacity .25s}
 .toast.on{opacity:1}
@@ -1493,7 +1496,7 @@ html.kb dialog.sheet .sheet-body{padding-bottom:14px}
     <div class="wick" id="wick"></div>
     <div class="dock-in">
       <button class="clockbtn" id="clockBtn" type="button" aria-label="Pause or play the timer"><span class="crow"><span class="clock" id="clock">0:00</span><span class="pp" id="pp" aria-hidden="true"></span></span><span class="sub" id="sub"></span></button>
-      <div class="state" id="state"><i class="dot"></i><span id="stateTxt">Counting</span></div>
+      <div class="dright"><div class="state" id="state"><i class="dot"></i><span id="stateTxt">Counting</span></div><button class="dreset" id="dReset" type="button" aria-label="Reset today’s time">Reset</button></div>
     </div>
   </footer>
 </div>
@@ -1899,6 +1902,7 @@ html.kb dialog.sheet .sheet-body{padding-bottom:14px}
       <div class="srow2"><div><div class="sub-h">Bible text size</div><div class="stepper" id="hSize"></div></div><div><div class="sub-h">Interface size</div><div class="seg" id="hUi"></div></div></div>
       <div class="srow2"><div><div class="sub-h">Verse map</div><div class="seg" id="hXr"></div></div><div class="foot" style="align-self:end;margin:0">Tap a verse number to see related verses. Works in the KJV and Louis Segond for now.</div></div>
       <div class="srow2"><div><div class="sub-h">Glass press</div><div class="seg" id="hPress"></div></div><div><div class="sub-h">Click sound</div><div class="seg" id="hSnd"></div></div></div>
+      <div class="sub-h">Auto-stop</div><div class="seg" id="hIdle"></div><p class="thnote">The timer stops when the screen is not touched for this long. Touch the screen to count again.</p>
       <div class="sub-h">Font</div>
       <div class="seg" id="hFont"></div>
       <div class="srow2 sre"><div><div class="sub-h">Weight</div><div class="seg" id="hWeight"></div></div><div><button class="danger" id="hReset">Reset today’s time</button></div></div>
@@ -2007,6 +2011,8 @@ function mondayOf(d){ var x = new Date(d.getFullYear(), d.getMonth(), d.getDate(
 function parseKey(k){ var p = k.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
 function secOn(d){ return days[dayKey(d)] || 0; }
 function goalSec(){ return settings.goal * 60; }
+/* auto-stop: seconds without a touch before the timer stops (10, 15, 20 or 25) */
+function idleSec(){ return [10, 15, 20, 25].indexOf(settings.idle) >= 0 ? settings.idle : 10; }
 function todaySec(){ return days[todayKey()] || 0; }
 function fmt(sec){
   sec = Math.floor(sec);
@@ -2798,7 +2804,7 @@ function renderDock(counting){
   $("sub").textContent = userPaused ? "Touch the time to play" : t >= g ? "Daily goal reached" : Math.ceil((g - t) / 60) + " min to your daily goal";
   var st = $("state");
   st.className = "state" + (counting ? " on" : "");
-  $("stateTxt").textContent = counting ? "Counting" : (userPaused ? "Paused by you" : (idle ? "Paused, no activity" : "Paused"));
+  $("stateTxt").textContent = counting ? "Counting" : (userPaused ? "Paused by you" : (idle ? "Stopped, no touch" : "Paused"));
   $("pp").className = "pp" + (userPaused ? " paused" : "");
 }
 function tick(){
@@ -2806,11 +2812,10 @@ function tick(){
   last = now;
   var reading = screen === "read" && !paper.on, since = now - lastAct, st = $("still");
   if (reading){
-    if (idleFor !== lastAct || since < 5000){ idleFor = lastAct; idleMs = calcIdle(); }
-    if (since > idleMs + IDLE_GRACE) idle = true;
-    var ask = since > idleMs && !document.hidden && !userPaused;
+    if (since > idleSec() * 1000) idle = true;
+    var ask = idle && !document.hidden && !userPaused;
     if (ask && st.hidden){ try { if (navigator.vibrate) navigator.vibrate(40); } catch(e){} }
-    if (ask) st.textContent = idle ? "Paused. Touch the screen to count again." : "Still reading? Touch the screen to keep counting.";
+    if (ask) st.textContent = "Stopped after " + idleSec() + " seconds without a touch. Touch the screen to count again.";
     st.hidden = !ask;
   } else if (!st.hidden) st.hidden = true;
   var counting = reading && !document.hidden && !idle && !userPaused;
@@ -3023,6 +3028,7 @@ function setText(){ saveSettings(); applyLook(); renderTextControls(); }
 function renderTextControls(){
   seg($("hXr"), [["On", true], ["Off", false]], function(v){ return xrOn() === v; }, function(v){ settings.xr = v; saveSettings(); renderTextControls(); });
   seg($("hPress"), [["On", true], ["Off", false]], function(v){ return pressOn() === v; }, function(v){ settings.press = v; saveSettings(); renderTextControls(); });
+  seg($("hIdle"), [["10 s", 10], ["15 s", 15], ["20 s", 20], ["25 s", 25]], function(v){ return idleSec() === v; }, function(v){ settings.idle = v; saveSettings(); renderTextControls(); });
   seg($("hSnd"), [["On", true], ["Off", false]], function(v){ return soundOn() === v; }, function(v){ settings.snd = v; saveSettings(); renderTextControls(); if (v) clickSound(true); });
   seg($("hUi"), [["A", 1], ["A", 1.1], ["A", 1.2]], function(v){ return uiSet() === v; }, function(v){
     settings.ui = v; saveSettings(); applyLook(); renderTextControls(); if (screen === "home") applyLayout();
@@ -4807,6 +4813,21 @@ $("clockBtn").addEventListener("click", function(){
   if (!userPaused){ lastAct = Date.now(); idle = false; last = Date.now(); $("still").hidden = true; }
   renderDock(!userPaused && !idle);
   toast(userPaused ? "Timer paused. Touch the time to play." : "Timer playing.");
+  clickSound(true);
+});
+/* Reset in the dock: tap twice to set today's time back to 0:00 */
+var dResetT = null;
+$("dReset").addEventListener("click", function(){
+  var b = $("dReset");
+  if (!b.classList.contains("arm")){
+    b.classList.add("arm"); b.textContent = "Tap again";
+    clearTimeout(dResetT); dResetT = setTimeout(function(){ b.classList.remove("arm"); b.textContent = "Reset"; }, 3000);
+    return;
+  }
+  clearTimeout(dResetT); b.classList.remove("arm"); b.textContent = "Reset";
+  resetToday(); lastAct = Date.now(); idle = false; last = Date.now(); $("still").hidden = true;
+  renderDock(!userPaused);
+  toast("Today\u2019s time is back to 0:00.");
   clickSound(true);
 });
 function flyClock(){
