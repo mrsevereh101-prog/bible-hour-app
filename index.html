@@ -1401,6 +1401,15 @@ html.kb dialog.sheet .sheet-body{padding-bottom:14px}
 :root[data-deco="plday"] .fnext{box-shadow:0 3px 10px rgba(0,0,0,.15)}
 :root[data-deco="plday"] .h2 .grid .fcard.story,:root[data-deco="plday"] .h2 .grid .fcard.finv{box-shadow:0 6px 16px rgba(0,0,0,.18)}
 :root[data-deco="plday"] .pface img,:root[data-deco="plday"] #tFlags,:root[data-deco="plday"] #pvName,:root[data-deco="plday"] #pfFlags button,:root[data-deco="plday"] .pflist button,:root[data-deco="plday"] .prc,:root[data-deco="plday"] .cm,:root[data-deco="plday"] .thi,:root[data-deco="plday"] .prcats button,:root[data-deco="plday"] #prIntro .ver b,:root[data-deco="plday"] .fcard.story,:root[data-deco="plday"] .gbtn,:root[data-deco="plday"] #tutArrow svg{filter:grayscale(1)}
+
+/* v31: the verse pictures on the home screen are glass, in the look of each theme */
+.gframe{position:relative;border-radius:24px;padding:5px;border:1px solid transparent;
+  background:linear-gradient(145deg,rgba(255,255,255,.30),rgba(255,255,255,.06) 38%,rgba(255,255,255,.03) 62%,rgba(255,255,255,.20)) padding-box,var(--frame) border-box;
+  box-shadow:0 14px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.fcard.pic .gframe canvas{display:block;width:100%;aspect-ratio:1/1;border-radius:19px;background:var(--surface)}
+:root[data-theme="day"] .gframe{background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(255,255,255,.5) 40%,rgba(255,255,255,.4) 60%,rgba(255,255,255,.75)) padding-box,var(--frame) border-box;
+  box-shadow:0 10px 26px rgba(0,0,0,.14),inset 0 1px 0 #ffffff}
+.fcard.pic .fbar{-webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%)}
 </style>
 </head>
 <body>
@@ -2069,6 +2078,7 @@ function applyLook(){
   r.style.setProperty("--uiz", uiZ()); r.style.setProperty("--uis", uiSet()); r.style.setProperty("--tz", tabZ());
   r.style.setProperty("--serif", FONTS[settings.font].stack);
   r.style.setProperty("--rw", settings.bold ? "600" : "400");
+  glassRedraw();
 }
 
 /* ---------- Bible data ---------- */
@@ -5513,37 +5523,134 @@ function artWrap(x, text, maxW){
   if (cur) lines.push(cur);
   return lines;
 }
-/* paints a scene with the verse on it. The same painting is used on the page and for the picture that is shared. */
+/* the verse pictures are glass: a frosted glass pane with the verse on it, over a soft view of the theme's own table picture.
+   The same picture is used on the page and for the picture that is shared. */
+var GLASS_SPOTS = [[0, 0, 1], [.5, 0, 1], [1, 0, 1], [.12, .1, .72], [.5, .04, .66], [.92, .3, .62], [.35, .42, .56], [.72, 0, .82]];
+function themePic(){
+  var r = document.documentElement, d = r.getAttribute("data-deco"), im = d ? document.querySelector('#artWrap .artx[data-art="' + d + '"]') : null;
+  if (!im) im = document.querySelector(r.getAttribute("data-theme") === "day" ? "#artWrap .artday" : "#artWrap .artnight");
+  return im;
+}
+var GLASS_DECO = {};
+function decoPic(){
+  var d = document.documentElement.getAttribute("data-deco");
+  if (d !== "xmas" && d !== "flower") return null;
+  if (GLASS_DECO[d]) return GLASS_DECO[d];
+  var g = document.querySelector("#artWrap .deco-g"); if (!g) return null;
+  var m = /url\(["']?([^"')]+)["']?\)/.exec(getComputedStyle(g).backgroundImage || ""); if (!m) return null;
+  var im = new Image(); im.src = m[1]; GLASS_DECO[d] = im; return im;
+}
+/* soft lights (Christmas) or petals (Flowers) */
+function glassBokeh(x, S, seed, d, a){
+  var r = (Math.abs(seed || 1) * 9301 + 49297) % 233280, i, cols = d === "xmas" ? ["255,90,80", "120,220,140", "255,214,120", "255,255,255"] : ["255,150,185", "255,200,215", "255,236,170", "255,255,255"];
+  function rnd(){ r = (r * 9301 + 49297) % 233280; return r / 233280; }
+  for (i = 0; i < 16; i++){
+    var px = rnd() * S, py = rnd() * S, rad = S * (.018 + rnd() * .04), c = cols[i % cols.length], g = x.createRadialGradient(px, py, 0, px, py, rad);
+    g.addColorStop(0, "rgba(" + c + "," + (a * (.55 + rnd() * .45)).toFixed(3) + ")"); g.addColorStop(.55, "rgba(" + c + "," + (a * .25).toFixed(3) + ")"); g.addColorStop(1, "rgba(" + c + ",0)");
+    x.fillStyle = g; x.fillRect(px - rad, py - rad, rad * 2, rad * 2);
+  }
+}
+function glassVars(){
+  var cs = getComputedStyle(document.documentElement), light = document.documentElement.getAttribute("data-theme") === "day";
+  function g(n, f){ var v = cs.getPropertyValue(n).trim(); return v || f; }
+  return {light: light, ink: g("--ink", light ? "#1D2230" : "#F3F4F6"), acc: g("--lamp-ink", light ? "#8A5C06" : "#F2C14E"), bg: g("--bg", light ? "#F5F7FA" : "#000000"), sf: g("--surface", light ? "#FFFFFF" : "#0A0A0A")};
+}
+/* a soft copy of part of a picture: shrunk step by step, then grown step by step. Smooth on every phone, with no grain. */
+function glassSoft(src, sx, sy, sw, sh, S, n){
+  function cnv(w){ var c = document.createElement("canvas"); c.width = c.height = Math.max(1, Math.round(w)); var x = c.getContext("2d"); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high"; return [c, x]; }
+  var size = Math.min(512, Math.max(64, S)), cur = cnv(size);
+  cur[1].drawImage(src, sx, sy, sw, sh, 0, 0, size, size);
+  while (size / 2 >= n){ size = size / 2; var dn = cnv(size); dn[1].drawImage(cur[0], 0, 0, dn[0].width, dn[0].height); cur = dn; }
+  while (size * 2 <= S){ size = size * 2; var up = cnv(size); up[1].drawImage(cur[0], 0, 0, up[0].width, up[0].height); cur = up; }
+  return cur[0];
+}
+function glassPath(x, X, Y, W, H, R){
+  x.beginPath(); x.moveTo(X + R, Y); x.lineTo(X + W - R, Y); x.quadraticCurveTo(X + W, Y, X + W, Y + R); x.lineTo(X + W, Y + H - R); x.quadraticCurveTo(X + W, Y + H, X + W - R, Y + H);
+  x.lineTo(X + R, Y + H); x.quadraticCurveTo(X, Y + H, X, Y + H - R); x.lineTo(X, Y + R); x.quadraticCurveTo(X, Y, X + R, Y); x.closePath();
+}
 function drawArt(cv, scene, text, ref, forShare, seed, noImg){
-  var S = cv.width, x = cv.getContext("2d"), pa = noImg ? null : ART[scene], painted = !!(pa && pa.ok), light = painted ? !PIC_DARK[scene] : (scene === "field" || scene === "olive"), fam = '"Literata", Georgia, "Times New Roman", serif';
+  var S = cv.width, x = cv.getContext("2d"), V = glassVars(), im = noImg ? null : themePic(), ok = !!(im && im.complete && im.naturalWidth > 0), fam = '"Literata", Georgia, "Times New Roman", serif', L = V.light, i;
   x.save(); x.clearRect(0, 0, S, S);
-  if (painted) x.drawImage(pa.img, 0, 0, S, S); else artScene(x, S, scene, seed);
-  var ov = x.createRadialGradient(S / 2, S * .46, S * .1, S / 2, S * .46, S * .8);
-  ov.addColorStop(0, light ? "rgba(20,12,4,.46)" : "rgba(6,5,12,.36)"); ov.addColorStop(1, light ? "rgba(20,12,4,.2)" : "rgba(6,5,12,.12)");
-  if (painted && light){ ov = x.createRadialGradient(S / 2, S * .45, S * .08, S / 2, S * .45, S * .78); ov.addColorStop(0, "rgba(18,10,2,.5)"); ov.addColorStop(1, "rgba(18,10,2,.14)"); }
-  x.fillStyle = ov; x.fillRect(0, 0, S, S);
-  var maxW = S * .8, maxH = S * .58, fs, lines, lh, i;
-  for (fs = S * .082; fs >= S * .036; fs -= S * .003){
+  /* the theme's own table, soft, behind the glass */
+  var back = null, frost = null;
+  if (ok){
+    var W = im.naturalWidth, H = im.naturalHeight, sp = GLASS_SPOTS[Math.abs(seed || 0) % GLASS_SPOTS.length], side = Math.min(W, H) * sp[2], sx = sp[0] * (W - side), sy = sp[1] * (H - side);
+    try { back = glassSoft(im, sx, sy, side, side, S, Math.max(24, S / 9)); frost = glassSoft(im, sx, sy, side, side, S, Math.max(6, S / 70)); } catch(e){ back = frost = null; }
+  }
+  if (back) x.drawImage(back, 0, 0, S, S);
+  else { var bg = x.createLinearGradient(0, 0, S, S); bg.addColorStop(0, V.sf); bg.addColorStop(1, V.bg); x.fillStyle = bg; x.fillRect(0, 0, S, S); }
+  x.fillStyle = L ? "rgba(255,255,255,.16)" : "rgba(0,0,0,.30)"; x.fillRect(0, 0, S, S);
+  var dk = document.documentElement.getAttribute("data-deco"), dp = noImg ? null : decoPic(), festive = dk === "xmas" || dk === "flower";
+  if (festive) glassBokeh(x, S, seed, dk, 1);
+  var vg = x.createRadialGradient(S / 2, S / 2, S * .3, S / 2, S / 2, S * .76);
+  vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, L ? "rgba(0,0,0,.10)" : "rgba(0,0,0,.40)"); x.fillStyle = vg; x.fillRect(0, 0, S, S);
+  /* the glass pane: a soft shadow under it, frosted inside, a sheen and a light streak on it, and a bright edge */
+  var m = S * .075, pw = S - 2 * m, R = S * .06;
+  x.save(); x.shadowColor = L ? "rgba(0,0,0,.20)" : "rgba(0,0,0,.55)"; x.shadowBlur = S * .06; x.shadowOffsetY = S * .018;
+  glassPath(x, m, m, pw, pw, R); x.fillStyle = L ? "#ffffff" : "#000000"; x.fill(); x.restore();
+  x.save(); glassPath(x, m, m, pw, pw, R); x.clip();
+  if (frost) x.drawImage(frost, 0, 0, S, S); else { x.fillStyle = V.sf; x.fillRect(0, 0, S, S); }
+  x.fillStyle = L ? "rgba(255,255,255,.52)" : "rgba(10,10,12,.40)"; x.fillRect(m, m, pw, pw);
+  var sh = x.createLinearGradient(m, m, m + pw, m + pw);
+  sh.addColorStop(0, L ? "rgba(255,255,255,.55)" : "rgba(255,255,255,.17)"); sh.addColorStop(.36, "rgba(255,255,255,0)"); sh.addColorStop(.66, "rgba(255,255,255,0)"); sh.addColorStop(1, L ? "rgba(255,255,255,.26)" : "rgba(255,255,255,.07)");
+  x.fillStyle = sh; x.fillRect(m, m, pw, pw);
+  if (festive) glassBokeh(x, S, (seed || 0) + 7, dk, .32);
+  x.translate(S / 2, S / 2); x.rotate(-Math.PI / 4);
+  var st = x.createLinearGradient(0, -S * .62, 0, -S * .44);
+  st.addColorStop(0, "rgba(255,255,255,0)"); st.addColorStop(.5, L ? "rgba(255,255,255,.30)" : "rgba(255,255,255,.08)"); st.addColorStop(1, "rgba(255,255,255,0)");
+  x.fillStyle = st; x.fillRect(-S, -S * .62, S * 2, S * .18);
+  x.restore();
+  var lw = Math.max(1, S * .0035), eg = x.createLinearGradient(m, m, m + pw, m + pw);
+  eg.addColorStop(0, "rgba(255,255,255,.95)"); eg.addColorStop(.45, L ? "rgba(255,255,255,.55)" : "rgba(255,255,255,.22)"); eg.addColorStop(1, L ? "rgba(255,255,255,.85)" : "rgba(255,255,255,.45)");
+  x.lineWidth = lw; x.strokeStyle = eg; glassPath(x, m + lw / 2, m + lw / 2, pw - lw, pw - lw, R - lw / 2); x.stroke();
+  x.lineWidth = Math.max(1, S * .0018); x.strokeStyle = L ? "rgba(0,0,0,.10)" : "rgba(0,0,0,.35)"; glassPath(x, m - lw * .6, m - lw * .6, pw + lw * 1.2, pw + lw * 1.2, R + lw * .6); x.stroke();
+  /* Christmas and Flowers: the theme's garland hangs over the top of the glass */
+  if (dp && dp.complete && dp.naturalWidth){
+    var gw = S * 1.02, gh = gw * dp.naturalHeight / dp.naturalWidth;
+    x.save(); x.shadowColor = "rgba(0,0,0,.35)"; x.shadowBlur = S * .012; x.shadowOffsetY = S * .006;
+    try { x.drawImage(dp, (S - gw) / 2, -gh * .18, gw, gh); } catch(e){}
+    x.restore();
+  }
+  /* the verse, in the theme's own ink */
+  var maxW = pw * .84, maxH = pw * .64, fs, lines, lh;
+  for (fs = S * .078; fs >= S * .034; fs -= S * .003){
     x.font = "600 " + fs.toFixed(1) + "px " + fam; lines = artWrap(x, text, maxW); lh = fs * 1.3;
     if (lines.length * lh <= maxH) break;
   }
   if (lines.length * lh > maxH){ lines = lines.slice(0, Math.floor(maxH / lh)); lines[lines.length - 1] = lines[lines.length - 1].replace(/[\s,;:.]*$/, "") + "…"; }
-  var top = S * .45 - (lines.length * lh) / 2;
-  x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#fffaf0";
-  x.shadowColor = "rgba(0,0,0,.6)"; x.shadowBlur = S * .022; x.shadowOffsetY = S * .004;
+  var top = S * .46 - (lines.length * lh) / 2;
+  x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = V.ink;
+  x.shadowColor = L ? "rgba(255,255,255,.75)" : "rgba(0,0,0,.6)"; x.shadowBlur = S * (L ? .012 : .02); x.shadowOffsetY = L ? 0 : S * .003;
   for (i = 0; i < lines.length; i++) x.fillText(lines[i], S / 2, top + lh * (i + .5));
   var ry = top + lines.length * lh + S * .05;
-  x.shadowBlur = S * .012;
-  x.fillStyle = "#ffe08a"; x.fillRect(S / 2 - S * .035, ry - S * .028, S * .07, Math.max(1.5, S * .004));
+  x.shadowBlur = S * .008; x.fillStyle = V.acc;
+  x.fillRect(S / 2 - S * .04, ry - S * .03, S * .08, Math.max(1.5, S * .0045));
   x.font = "600 " + (S * .04).toFixed(1) + 'px "Instrument Sans", system-ui, sans-serif';
   x.fillText(ref, S / 2, ry + S * .012);
   if (forShare){
-    x.shadowColor = "transparent"; x.shadowBlur = 0; x.strokeStyle = "#e9c668"; x.lineWidth = S * .008; x.strokeRect(S * .022, S * .022, S * .956, S * .956);
-    x.strokeStyle = "rgba(255,240,190,.55)"; x.lineWidth = S * .0025; x.strokeRect(S * .034, S * .034, S * .932, S * .932);
-    x.shadowColor = "rgba(0,0,0,.6)";
+    x.shadowColor = "transparent"; x.shadowBlur = 0; x.globalAlpha = .9; x.fillStyle = L ? V.ink : "#ffffff";
+    x.font = "600 " + (S * .024).toFixed(1) + 'px "Instrument Sans", system-ui, sans-serif';
+    var ft = "My Bible, My Time  ·  mrsevereh101-prog.github.io/bible-hour-app", fw = x.measureText(ft).width;
+    if (fw > S * .8){ x.font = "600 " + (S * .024 * S * .8 / fw).toFixed(1) + 'px "Instrument Sans", system-ui, sans-serif'; fw = S * .8; }
+    x.globalAlpha = 1; x.fillStyle = L ? "rgba(255,255,255,.72)" : "rgba(0,0,0,.5)";
+    glassPath(x, S / 2 - fw / 2 - S * .022, S - m / 2 - S * .021, fw + S * .044, S * .042, S * .021); x.fill();
+    x.fillStyle = L ? V.ink : "#ffffff"; x.fillText(ft, S / 2, S - m / 2);
   }
-  if (forShare){ x.shadowBlur = S * .01; x.globalAlpha = .82; x.fillStyle = "#fffaf0"; x.font = "600 " + (S * .026).toFixed(1) + 'px "Instrument Sans", system-ui, sans-serif'; var ft = "My Bible, My Time  ·  mrsevereh101-prog.github.io/bible-hour-app", fw = x.measureText(ft).width; if (fw > S * .84) x.font = "600 " + (S * .026 * S * .84 / fw).toFixed(1) + 'px "Instrument Sans", system-ui, sans-serif'; x.fillText(ft, S / 2, S * .955); }
   x.restore();
+}
+/* when the theme changes, the verse pictures are painted again in the new look */
+var GLASS_KEY = "";
+function glassRedraw(){
+  var root = document.documentElement, key = (root.getAttribute("data-theme") || "") + "|" + (root.getAttribute("data-deco") || "");
+  if (key === GLASS_KEY) return;
+  GLASS_KEY = key;
+  var cards = document.querySelectorAll(".fcard.pic");
+  if (!cards.length) return;
+  function go(){ for (var i = 0; i < cards.length; i++){ try { if (cards[i]._draw) cards[i]._draw(); } catch(e){} } }
+  var tp = themePic(), dp = decoPic();
+  if (tp && !(tp.complete && tp.naturalWidth)) tp.addEventListener("load", go, {once: true});
+  if (dp && !(dp.complete && dp.naturalWidth)) dp.addEventListener("load", go, {once: true});
+  go();
 }
 function artFonts(){
   try { if (document.fonts && document.fonts.load) return Promise.race([Promise.all([document.fonts.load('600 30px "Literata"'), document.fonts.load('600 16px "Instrument Sans"')]), new Promise(function(ok){ setTimeout(ok, 2500); })]).catch(function(){}); } catch(e){}
@@ -5602,7 +5709,7 @@ function picCard(d, v){
   t = String(t).replace(/'/g, "’");
   var ref = bookName(v[0]) + " " + v[1] + ":" + v[2], card = el("div", "fcard pic"), cv = document.createElement("canvas"), bar = el("div", "fbar");
   cv.setAttribute("role", "img"); cv.setAttribute("aria-label", t + " " + ref);
-  var fr = el("div", "pframe" + (["", " f1", " f2", " f3", " f4"][PIC_FRAME[v[3]] || 0]));
+  var fr = el("div", "gframe");
   card.setAttribute("data-scene", v[3]);
   fr.appendChild(cv); card.appendChild(fr); bar.appendChild(el("b", null, ref));
   var rd = el("button", null, "Read"), sh = el("button", "go", "Share");
@@ -5611,11 +5718,12 @@ function picCard(d, v){
   sh.addEventListener("click", function(){ sharePic(v, t, ref); });
   bar.appendChild(rd); bar.appendChild(sh); card.appendChild(bar);
   card._draw = function(){
-    var w = Math.round(cv.clientWidth || 340), k = Math.min(2, window.devicePixelRatio || 1);
+    var w = Math.round(cv.clientWidth || 340), k = Math.min(3, window.devicePixelRatio || 1);
     cv.width = cv.height = Math.max(300, Math.round(w * k));
     drawArt(cv, v[3], t, ref, false, v[0] * 1000 + v[1] * 10 + v[2]);
   };
-  var pa = artImg(v[3]); if (!pa.ok && !pa.bad) pa.cbs.push(function(){ if (cv.width > 1) card._draw(); });
+  var tp = themePic(), dpi = decoPic(); if (tp && !(tp.complete && tp.naturalWidth)) tp.addEventListener("load", function(){ if (cv.width > 1) card._draw(); }, {once: true});
+  if (dpi && !(dpi.complete && dpi.naturalWidth)) dpi.addEventListener("load", function(){ if (cv.width > 1) card._draw(); }, {once: true});
   return card;
 }
 function storyCard(st){
