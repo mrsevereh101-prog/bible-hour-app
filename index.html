@@ -5585,25 +5585,25 @@ function drawArt(cv, scene, text, ref, forShare, seed, noImg){
   var vg = x.createRadialGradient(S / 2, S / 2, S * .3, S / 2, S / 2, S * .76);
   vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, L ? "rgba(0,0,0,.10)" : "rgba(0,0,0,.40)"); x.fillStyle = vg; x.fillRect(0, 0, S, S);
   /* the glass pane: a soft shadow under it, frosted inside, a sheen and a light streak on it, and a bright edge */
-  var m = S * .075, pw = S - 2 * m, R = S * .06;
+  var m = S * .04, mb = forShare ? S * .085 : m, pw = S - 2 * m, ph = S - m - mb, R = S * .055;
   x.save(); x.shadowColor = L ? "rgba(0,0,0,.20)" : "rgba(0,0,0,.55)"; x.shadowBlur = S * .06; x.shadowOffsetY = S * .018;
-  glassPath(x, m, m, pw, pw, R); x.fillStyle = L ? "#ffffff" : "#000000"; x.fill(); x.restore();
-  x.save(); glassPath(x, m, m, pw, pw, R); x.clip();
+  glassPath(x, m, m, pw, ph, R); x.fillStyle = L ? "#ffffff" : "#000000"; x.fill(); x.restore();
+  x.save(); glassPath(x, m, m, pw, ph, R); x.clip();
   if (frost) x.drawImage(frost, 0, 0, S, S); else { x.fillStyle = V.sf; x.fillRect(0, 0, S, S); }
-  x.fillStyle = L ? "rgba(255,255,255,.52)" : "rgba(10,10,12,.40)"; x.fillRect(m, m, pw, pw);
-  var sh = x.createLinearGradient(m, m, m + pw, m + pw);
+  x.fillStyle = L ? "rgba(255,255,255,.52)" : "rgba(10,10,12,.40)"; x.fillRect(m, m, pw, ph);
+  var sh = x.createLinearGradient(m, m, m + pw, m + ph);
   sh.addColorStop(0, L ? "rgba(255,255,255,.55)" : "rgba(255,255,255,.17)"); sh.addColorStop(.36, "rgba(255,255,255,0)"); sh.addColorStop(.66, "rgba(255,255,255,0)"); sh.addColorStop(1, L ? "rgba(255,255,255,.26)" : "rgba(255,255,255,.07)");
-  x.fillStyle = sh; x.fillRect(m, m, pw, pw);
+  x.fillStyle = sh; x.fillRect(m, m, pw, ph);
   if (festive) glassBokeh(x, S, (seed || 0) + 7, dk, .32);
   x.translate(S / 2, S / 2); x.rotate(-Math.PI / 4);
   var st = x.createLinearGradient(0, -S * .62, 0, -S * .44);
   st.addColorStop(0, "rgba(255,255,255,0)"); st.addColorStop(.5, L ? "rgba(255,255,255,.30)" : "rgba(255,255,255,.08)"); st.addColorStop(1, "rgba(255,255,255,0)");
   x.fillStyle = st; x.fillRect(-S, -S * .62, S * 2, S * .18);
   x.restore();
-  var lw = Math.max(1, S * .0035), eg = x.createLinearGradient(m, m, m + pw, m + pw);
+  var lw = Math.max(1, S * .0035), eg = x.createLinearGradient(m, m, m + pw, m + ph);
   eg.addColorStop(0, "rgba(255,255,255,.95)"); eg.addColorStop(.45, L ? "rgba(255,255,255,.55)" : "rgba(255,255,255,.22)"); eg.addColorStop(1, L ? "rgba(255,255,255,.85)" : "rgba(255,255,255,.45)");
-  x.lineWidth = lw; x.strokeStyle = eg; glassPath(x, m + lw / 2, m + lw / 2, pw - lw, pw - lw, R - lw / 2); x.stroke();
-  x.lineWidth = Math.max(1, S * .0018); x.strokeStyle = L ? "rgba(0,0,0,.10)" : "rgba(0,0,0,.35)"; glassPath(x, m - lw * .6, m - lw * .6, pw + lw * 1.2, pw + lw * 1.2, R + lw * .6); x.stroke();
+  x.lineWidth = lw; x.strokeStyle = eg; glassPath(x, m + lw / 2, m + lw / 2, pw - lw, ph - lw, R - lw / 2); x.stroke();
+  x.lineWidth = Math.max(1, S * .0018); x.strokeStyle = L ? "rgba(0,0,0,.10)" : "rgba(0,0,0,.35)"; glassPath(x, m - lw * .6, m - lw * .6, pw + lw * 1.2, ph + lw * 1.2, R + lw * .6); x.stroke();
   /* Christmas and Flowers: the theme's garland hangs over the top of the glass */
   if (dp && dp.complete && dp.naturalWidth){
     var gw = S * 1.02, gh = gw * dp.naturalHeight / dp.naturalWidth;
@@ -5612,31 +5612,33 @@ function drawArt(cv, scene, text, ref, forShare, seed, noImg){
     x.restore();
   }
   /* the verse, in the theme's own ink */
-  var maxW = pw * .84, maxH = pw * .64, fs, lines, lh;
-  for (fs = S * .078; fs >= S * .034; fs -= S * .003){
+  var maxW = pw * .88, maxH = ph * .86 - S * .1, fs, lines, lh;
+  for (fs = S * .11; fs >= S * .04; fs -= S * .003){
     x.font = "600 " + fs.toFixed(1) + "px " + fam; lines = artWrap(x, text, maxW); lh = fs * 1.3;
     if (lines.length * lh <= maxH) break;
   }
   if (lines.length * lh > maxH){ lines = lines.slice(0, Math.floor(maxH / lh)); lines[lines.length - 1] = lines[lines.length - 1].replace(/[\s,;:.]*$/, "") + "…"; }
-  var top = S * .46 - (lines.length * lh) / 2;
+  var top = m + (ph - (lines.length * lh + S * .1)) / 2;
   x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = V.ink;
   x.shadowColor = L ? "rgba(255,255,255,.75)" : "rgba(0,0,0,.6)"; x.shadowBlur = S * (L ? .012 : .02); x.shadowOffsetY = L ? 0 : S * .003;
   for (i = 0; i < lines.length; i++) x.fillText(lines[i], S / 2, top + lh * (i + .5));
-  var ry = top + lines.length * lh + S * .05;
+  var ry = top + lines.length * lh + S * .055;
   x.shadowBlur = S * .008; x.fillStyle = V.acc;
-  x.fillRect(S / 2 - S * .04, ry - S * .03, S * .08, Math.max(1.5, S * .0045));
-  x.font = "600 " + (S * .04).toFixed(1) + 'px "Instrument Sans", system-ui, sans-serif';
-  x.fillText(ref, S / 2, ry + S * .012);
+  x.fillRect(S / 2 - S * .045, ry - S * .032, S * .09, Math.max(2, S * .005));
+  x.font = "600 " + (S * .05).toFixed(1) + 'px "Instrument Sans", system-ui, sans-serif';
+  x.fillText(ref, S / 2, ry + S * .018);
   if (forShare){
     x.shadowColor = "transparent"; x.shadowBlur = 0; x.globalAlpha = .9; x.fillStyle = L ? V.ink : "#ffffff";
-    x.font = "600 " + (S * .024).toFixed(1) + 'px "Instrument Sans", system-ui, sans-serif';
+    var fz = S * .031, fy = S - mb / 2;
+    x.font = "600 " + fz.toFixed(1) + 'px "Instrument Sans", system-ui, sans-serif';
     var ft = "My Bible, My Time  ·  mrsevereh101-prog.github.io/bible-hour-app", fw = x.measureText(ft).width;
-    if (fw > S * .8){ x.font = "600 " + (S * .024 * S * .8 / fw).toFixed(1) + 'px "Instrument Sans", system-ui, sans-serif'; fw = S * .8; }
+    if (fw > S * .88){ fz = fz * S * .88 / fw; x.font = "600 " + fz.toFixed(1) + 'px "Instrument Sans", system-ui, sans-serif'; fw = S * .88; }
     x.globalAlpha = 1; x.fillStyle = L ? "rgba(255,255,255,.72)" : "rgba(0,0,0,.5)";
-    glassPath(x, S / 2 - fw / 2 - S * .022, S - m / 2 - S * .021, fw + S * .044, S * .042, S * .021); x.fill();
-    x.fillStyle = L ? V.ink : "#ffffff"; x.fillText(ft, S / 2, S - m / 2);
+    glassPath(x, S / 2 - fw / 2 - fz * .9, fy - fz * .95, fw + fz * 1.8, fz * 1.9, fz * .95); x.fill();
+    x.fillStyle = L ? V.ink : "#ffffff"; x.fillText(ft, S / 2, fy);
   }
   x.restore();
+  if (!forShare && (settings.theme === "plat" || settings.theme === "plday")) greyCanvas(cv);
 }
 /* when the theme changes, the verse pictures are painted again in the new look */
 var GLASS_KEY = "";
