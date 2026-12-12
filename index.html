@@ -1410,6 +1410,15 @@ html.kb dialog.sheet .sheet-body{padding-bottom:14px}
 :root[data-theme="day"] .gframe{background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(255,255,255,.5) 40%,rgba(255,255,255,.4) 60%,rgba(255,255,255,.75)) padding-box,var(--frame) border-box;
   box-shadow:0 10px 26px rgba(0,0,0,.14),inset 0 1px 0 #ffffff}
 .fcard.pic .fbar{-webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%)}
+
+/* v33: bigger words in "Choose a book": two columns of book names, bigger chapter numbers */
+#pickBody h3{font-size:18px;margin:20px 0 10px}
+#pickBody .chips{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#pickBody .chip{font-size:20px;font-weight:600;line-height:1.2;padding:14px;min-height:58px;word-break:keep-all}
+#pickBody .back{font-size:18px;margin-bottom:14px}
+#pickBody .nums{grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:10px}
+#pickBody .num{font-size:21px;padding:16px 0}
+@media (min-width:640px){#pickBody .chips{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
 </style>
 </head>
 <body>
@@ -2871,7 +2880,7 @@ function pickBooks(){
     var grid = el("div", "chips");
     for (var i = sec[1]; i < sec[2]; i++){
       (function(i){
-        var b = el("button", "chip", bookName(i));
+        var b = el("button", "chip", bookName(i).replace(/^(\d+\.?)\s+/, "$1\u00a0"));
         if (i === pos.b) b.setAttribute("aria-current", "true");
         b.addEventListener("click", function(){ pickChapters(i); });
         grid.appendChild(b);
@@ -2880,7 +2889,23 @@ function pickBooks(){
     body.appendChild(grid);
   });
   body.scrollTop = 0;
+  fitPickChips(0);
 }
+function fitPickChips(tries){
+  var cs = $("pickBody").querySelectorAll(".chips .chip"), i, c, f;
+  if (!cs.length) return;
+  if (!cs[0].clientWidth){ if (tries < 25) setTimeout(function(){ fitPickChips(tries + 1); }, 60); return; }
+  var rg = document.createRange(), cs0, k, room;
+  for (i = 0; i < cs.length; i++){
+    c = cs[i]; c.style.fontSize = ""; cs0 = getComputedStyle(c); f = parseFloat(cs0.fontSize) || 20;
+    k = c.offsetWidth ? c.getBoundingClientRect().width / c.offsetWidth : 1;
+    room = (c.clientWidth - parseFloat(cs0.paddingLeft) - parseFloat(cs0.paddingRight)) * k;
+    rg.selectNodeContents(c);
+    while ((rg.getBoundingClientRect().width > room + .5 || c.scrollWidth > c.clientWidth + 1) && f > 12){ f -= 1; c.style.fontSize = f + "px"; }
+    if (rg.getBoundingClientRect().width > room + .5){ c.textContent = c.textContent.replace(/\u00a0/g, " "); c.style.overflowWrap = "anywhere"; }
+  }
+}
+window.addEventListener("resize", function(){ if ($("pickSheet").open) fitPickChips(0); });
 function pickChapters(bi){
   $("pickTitle").textContent = bookName(bi);
   var body = $("pickBody");
