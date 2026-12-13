@@ -1450,6 +1450,12 @@ html.kb dialog.sheet .sheet-body{padding-bottom:14px}
 .hlbar .sw{flex:0 1 36px;width:36px;height:36px}
 .hlbar .sw[data-h="c"][aria-pressed="true"]::after{border-color:#1a1a1a}
 .hlbar .hlx{padding:8px 11px;font-size:14.5px}
+
+/* v36: Cream on dark pages: cream highlight with dark words, like a highlighter on paper */
+:root:not([data-theme="day"]){--hfc:rgba(247,236,207,.95)}
+:root:not([data-theme="day"]) .text .v.vh[data-h="c"],:root:not([data-theme="day"]) .nti.hli[data-h="c"] .vsw{color:#2A2214}
+:root:not([data-theme="day"]) .text .v.vh[data-h="c"] sup,:root:not([data-theme="day"]) .text .v.vh[data-h="c"].hn sup::after{color:#7A5A12}
+:root:not([data-theme="day"]) .text .v.vh[data-h="c"] .cmp{color:#55482F}
 </style>
 </head>
 <body>
