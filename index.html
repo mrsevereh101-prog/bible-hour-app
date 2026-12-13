@@ -2060,7 +2060,7 @@ function chapWords(verses){
 }
 function chapEstSec(){ return chapT.w ? Math.round(chapT.w / READ_WPM * 60) : 0; }
 function minReadSec(){ var e = chapEstSec(); return e ? Math.max(READ_MIN_FLOOR, Math.round(e * readShare())) : 60; }
-function timeWords(sec){ sec = Math.max(1, Math.round(sec)); if (sec < 60) return sec + " seconds"; var m = Math.round(sec / 60); return m + (m === 1 ? " minute" : " minutes"); }
+function timeWords(sec){ sec = Math.max(1, Math.round(sec)); if (sec < 120) return (sec < 30 ? sec : Math.round(sec / 5) * 5) + " seconds"; var m = Math.round(sec / 60); return m + " minutes"; }
 var chapT = sget("bh:chapt", {k: "", s: 0});
 if (!chapT || typeof chapT.k !== "string") chapT = {k: "", s: 0};
 function saveChapT(){ sset("bh:chapt", chapT); }
