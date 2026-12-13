@@ -533,7 +533,7 @@ dialog.sheet{border:1.500px solid transparent;border-bottom:0;background:linear-
 .pfboard{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 
 /* v6: interface size, photo crop, news feed reactions, reader profile */
-#vHome .wrap,#vPlans .wrap,#vHistory .wrap,#vPlans .top-in,#vHistory .top-in,dialog.sheet .sheet-head,dialog.sheet .sheet-body{zoom:var(--uiz,1)}
+#vHome .wrap,#vPlans .wrap,#vHistory .wrap,#vLog .wrap,#vPlans .top-in,#vHistory .top-in,#vLog .top-in,dialog.sheet .sheet-head,dialog.sheet .sheet-body{zoom:var(--uiz,1)}
 #hPrev{zoom:calc(1 / var(--uiz,1))}
 .home .hhead{zoom:calc(1 / var(--uis,1))}
 .fh .fmore,#tVotdRef{white-space:nowrap}
@@ -786,13 +786,13 @@ button,[role=button],a{-webkit-tap-highlight-color:transparent}
 dialog.sheet{box-shadow:0 -16px 48px rgba(0,0,0,.42)}
 dialog.sheet[open]{animation:sheetUp .28s cubic-bezier(.2,.85,.25,1)}
 dialog.sheet[open]::backdrop{animation:softIn .24s ease-out}
-#vHome:not([hidden]),#vRead:not([hidden]),#vHistory:not([hidden]),#vPlans:not([hidden]){animation:softIn .2s ease-out}
+#vHome:not([hidden]),#vRead:not([hidden]),#vHistory:not([hidden]),#vPlans:not([hidden]),#vLog:not([hidden]){animation:softIn .2s ease-out}
 dialog.sheet button,.top button,.endnav button,.clockbtn{transition:scale .12s ease-out,background-color .16s ease,border-color .16s ease,color .16s ease,opacity .16s ease}
 dialog.sheet button:active,.top button:active,.endnav button:active{scale:.97}
 .toast{translate:0 10px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:opacity .22s ease,translate .28s cubic-bezier(.2,.85,.25,1)}
 .toast.on{translate:0 0}
 @media (prefers-reduced-motion:reduce){
-  dialog.sheet[open],dialog.sheet[open]::backdrop,#vHome:not([hidden]),#vRead:not([hidden]),#vHistory:not([hidden]),#vPlans:not([hidden]){animation:none}
+  dialog.sheet[open],dialog.sheet[open]::backdrop,#vHome:not([hidden]),#vRead:not([hidden]),#vHistory:not([hidden]),#vPlans:not([hidden]),#vLog:not([hidden]){animation:none}
   dialog.sheet button:active,.top button:active,.endnav button:active{scale:1}
   .toast{translate:0 0;transition:opacity .2s}
 }
@@ -878,7 +878,7 @@ button.fcard.story{padding:14px 16px 13px;cursor:pointer}
 }
 /* Daylight: deeper gold for the titles, they were too pale on white */
 :root[data-theme="day"] [data-gold] .gw,:root[data-theme="bww"] [data-gold] .gw{filter:brightness(.66) saturate(1.7) contrast(1.25) drop-shadow(0 1px 0 rgba(255,255,255,.6))}
-#vHistory .wrap,#vPlans .wrap{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+#vHistory .wrap,#vPlans .wrap,#vLog .wrap{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 
 /* v21: only the table stays in the middle; the rest folds away under the bar */
 .h2 .grid>.blk[data-id="cont"],.h2 .grid>.blk[data-id="votd"],.h2 .grid>.blk[data-id="top"]{display:none}
@@ -899,7 +899,7 @@ button.fcard.story{padding:14px 16px 13px;cursor:pointer}
 .tabmore{width:66px;height:22px;top:-21px;border-radius:15px 15px 0 0}
 .tabmore svg{width:21px;height:21px}
 .home.h2{padding-bottom:calc(116px + env(safe-area-inset-bottom,0px))}
-#vHistory .wrap,#vPlans .wrap{padding-bottom:calc(124px + env(safe-area-inset-bottom,0px))}
+#vHistory .wrap,#vPlans .wrap,#vLog .wrap{padding-bottom:calc(124px + env(safe-area-inset-bottom,0px))}
 /* the middle is a wall: a soft background with a thin frame, and each picture hangs on it in its own frame */
 :root{--wall:#ebe2cf;--wall2:#e2d6bd;--wallink:#3a2c12}
 :root[data-theme="day"],:root[data-theme="bww"]{--wall:#ffffff;--wall2:#f4f1ea}
@@ -943,6 +943,29 @@ button.fcard.story{padding:14px 16px 13px;cursor:pointer}
 .chatq button{flex:none;border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 12px;font-weight:600;font-size:13px;white-space:nowrap}
 .chatq + .chatf{border-top:0}
 /* reading reminder on the calendar page */
+.lgsum{margin-top:4px;border-radius:18px;padding:16px 18px 18px;border:1.5px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--frame) border-box}
+.lgsum .lgbig{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.lgsum .lgbig b{font-size:40px;font-weight:700;line-height:1.05;color:var(--lamp);font-variant-numeric:tabular-nums}
+.lgsum .lgbig span{color:var(--muted);font-size:14px;text-align:right}
+.lgsum .track{margin-top:12px;height:8px}
+.lgsum .lgtwo{display:flex;gap:12px;margin-top:12px;font-size:13.5px;color:var(--muted)}
+.lgsum .lgtwo span{flex:1}
+.lgsum .lgtwo b{color:var(--text,inherit);font-weight:600}
+.lgrule{margin:14px 0 0;font-size:13.5px;color:var(--muted);line-height:1.4}
+.lgseg{margin-top:8px}
+.lghd{display:flex;justify-content:space-between;align-items:baseline;margin:24px 0 8px}
+.lghd h3{margin:0;font-size:17px;font-weight:600}
+.lghd span{font-size:13.5px;color:var(--muted)}
+.lglist{display:flex;flex-direction:column;gap:6px}
+.lgrow{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:11px 14px 12px}
+.lgrow .lgt{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.lgrow .lgt b{font-size:16px;font-weight:600}
+.lgrow .lgt i{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums;color:var(--muted)}
+.lgrow.some .lgt i{color:var(--lamp)}
+.lgrow.full{border-color:var(--lamp)}
+.lgrow.full .lgt i{color:var(--lamp)}
+.lgrow .track{margin-top:8px}
+.lgrow small{display:block;margin-top:6px;font-size:12.5px;color:var(--muted)}
 .remcard{margin-top:22px;border-radius:16px;padding:14px 16px 16px;border:1.500px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--frame) border-box}
 .remcard h3{margin:0 0 4px;font-size:17px;font-weight:600}
 .remcard p{margin:0 0 10px;font-size:13.500px;line-height:1.4;color:var(--muted)}
@@ -1573,6 +1596,22 @@ html.kb dialog.sheet .sheet-body{padding-bottom:14px}
 </div>
 
 
+<!-- READING LOG -->
+<div id="vLog" hidden>
+  <header class="top">
+    <div class="top-in">
+      <button class="homebtn" id="lHome" aria-label="Back to home">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg>Home
+      </button>
+      <div class="hist-title">Reading log</div>
+    </div>
+  </header>
+  <div class="wrap" style="padding-top:18px">
+    <div class="seg pcseg" id="pcSegL"></div>
+    <div id="logBody"></div>
+  </div>
+</div>
+
 <dialog class="sheet" id="pfSheet" aria-labelledby="pfTitle">
   <div class="sheet-in">
     <div class="sheet-head"><h2 id="pfTitle">Your profile</h2><button class="x" data-close>Close</button></div>
@@ -1691,6 +1730,7 @@ html.kb dialog.sheet .sheet-body{padding-bottom:14px}
     <div class="sheet-body"><div class="vers">
       <button class="ver" id="mrCont"><div><b id="mrContT">Continue reading</b><span id="mrContS"></span></div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button>
       <button class="ver" id="mrBread"><div><b>Daily bread</b><span id="mrBreadS"></span></div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button>
+      <button class="ver" id="mrLog"><div><b>Reading log</b><span id="mrLogS"></span></div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button>
       <button class="ver" id="mrNotes"><div><b>Notes and highlights</b><span id="mrNotesS"></span></div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button>
     </div></div>
   </div>
@@ -2004,6 +2044,26 @@ function normText(){
   if (!(settings.size >= 14 && settings.size <= 40)) settings.size = 20;
 }
 var settings = Object.assign({goal:60, size:20, theme:"black", ver:"kjv"}, sget("bh:settings", {}));
+/* Reading log: a chapter counts as read only after part of its estimated reading time.
+   Reading time is estimated from the chapter's length at READ_WPM words a minute.
+   READ_SHARE_DEFAULT is the part needed (0.5 = half). Readers can also pick a quarter, half or all of it on the Reading log page. */
+var READ_WPM = 200, READ_SHARE_DEFAULT = 0.5, READ_SHARE_CHOICES = [[0.25, "A quarter"], [0.5, "Half"], [1, "All of it"]], READ_MIN_FLOOR = 15;
+function readShare(){ var m = +settings.readShare; for (var i = 0; i < READ_SHARE_CHOICES.length; i++) if (READ_SHARE_CHOICES[i][0] === m) return m; return READ_SHARE_DEFAULT; }
+function chapWords(verses){
+  var n = 0, i, t, w;
+  for (i = 0; i < verses.length; i++){
+    t = verses[i] ? String(verses[i]) : ""; if (!t) continue;
+    w = t.split(/\s+/).filter(Boolean).length;
+    n += Math.max(w, Math.round(t.length / 6));
+  }
+  return n;
+}
+function chapEstSec(){ return chapT.w ? Math.round(chapT.w / READ_WPM * 60) : 0; }
+function minReadSec(){ var e = chapEstSec(); return e ? Math.max(READ_MIN_FLOOR, Math.round(e * readShare())) : 60; }
+function timeWords(sec){ sec = Math.max(1, Math.round(sec)); if (sec < 60) return sec + " seconds"; var m = Math.round(sec / 60); return m + (m === 1 ? " minute" : " minutes"); }
+var chapT = sget("bh:chapt", {k: "", s: 0});
+if (!chapT || typeof chapT.k !== "string") chapT = {k: "", s: 0};
+function saveChapT(){ sset("bh:chapt", chapT); }
 if (settings.theme === "bww") settings.theme = "day"; if (THEME_IDS.indexOf(settings.theme) < 0) settings.theme = "black";
 if (!(settings.goal >= 5 && settings.goal <= 480)) settings.goal = 60;
 normText();
@@ -2184,6 +2244,7 @@ var openToken = 0, pendingV = 0;
 function renderChapter(mode){
   var tok = ++openToken;
   hlClose();
+  if (chapT.k !== pos.b + ":" + pos.c){ chapT = {k: pos.b + ":" + pos.c, s: 0}; saveChapT(); }
   $("bookName").textContent = bookName(pos.b);
   $("chapName").textContent = chapLabel(pos.c);
   $("pickLabel").textContent = bookName(pos.b) + " " + (pos.c + 1);
@@ -2197,6 +2258,7 @@ function renderChapter(mode){
     var data = both[0], data2 = both[1], rows2 = data2 && data2[pos.b] && data2[pos.b][pos.c], vid = verInfo().id;
     if (tok !== openToken) return;
     var verses = data[pos.b][pos.c];
+    if (chapT.k === pos.b + ":" + pos.c){ chapT.w = chapWords(verses); saveChapT(); }
     var frag = document.createDocumentFragment();
     for (var i = 0; i < verses.length; i++){
       if (!verses[i]) continue;
@@ -2273,7 +2335,12 @@ function step(dir){
   renderChapter("top");
 }
 function markRead(){
-  var g = giOf(pos.b, pos.c);
+  var g = giOf(pos.b, pos.c), key = pos.b + ":" + pos.c;
+  if (!readMap[key] && (chapT.k !== key || chapT.s < minReadSec())){
+    var need = minReadSec(), est = chapEstSec(), had = chapT.k === key ? chapT.s : 0;
+    toast("Not marked as read yet. " + bookName(pos.b) + " " + (pos.c + 1) + (est ? " takes about " + timeWords(est) + " to read, so it" : "") + " counts after " + timeWords(need) + " of reading" + (had >= 5 ? ". You read it for " + timeWords(had) + "." : "."));
+    return false;
+  }
   readMap[pos.b + ":" + pos.c] = todayKey(); sset("bh:read", readMap); cloudTouch("read");
   var p = activePlan();
   if (p){
@@ -2285,6 +2352,7 @@ function markRead(){
       savePlan();
     }
   }
+  return true;
 }
 $("nextBtn").addEventListener("click", function(){ markRead(); step(1); });
 $("prevBtn").addEventListener("click", function(){ step(-1); });
@@ -2392,6 +2460,27 @@ function toggleMark(t){
     if (last.v === s.v && now - last.t < 380){ last.t = 0; clearSel(); noteVerse(n, s.v.getAttribute("data-t") || ""); }
     else last = {t: now, v: s.v};
   });
+})();
+/* swipe: left for the next chapter, right for the one before. Only "Mark read" counts a chapter as read. */
+(function(){
+  var box = $("text"), sw = null;
+  box.addEventListener("touchstart", function(e){
+    if (!e.touches || e.touches.length !== 1 || document.querySelector("dialog[open]")){ sw = null; return; }
+    sw = {x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now()};
+  }, {passive: true});
+  box.addEventListener("touchmove", function(e){ if (sw && e.touches && e.touches.length > 1) sw = null; }, {passive: true});
+  box.addEventListener("touchend", function(e){
+    var s = sw; sw = null;
+    if (!s || screen !== "read" || !e.changedTouches || !e.changedTouches.length) return;
+    if (window.visualViewport && window.visualViewport.scale > 1.01) return;
+    try { var sel = window.getSelection && window.getSelection(); if (sel && String(sel).length) return; } catch(x){}
+    var dx = e.changedTouches[0].clientX - s.x, dy = e.changedTouches[0].clientY - s.y;
+    if (Date.now() - s.t > 800 || Math.abs(dx) < 70 || Math.abs(dy) > Math.abs(dx) * 0.5) return;
+    if (dx > 0 && pos.b === 0 && pos.c === 0) return;
+    hlClose();
+    step(dx < 0 ? 1 : -1);
+    if (!sget("bh:swhint", false)){ sset("bh:swhint", true); toast("Swipe to change chapter. To count a chapter as read, tap “Mark read” at the bottom."); }
+  }, {passive: true});
 })();
 function toggleVerseMark(vEl){
   var n = +vEl.getAttribute("data-n"), k = markKey(settings.ver, pos.b, pos.c, n, "V"), m = marks[k], vt = vEl.getAttribute("data-t") || "";
@@ -2533,7 +2622,7 @@ function route(){
   hlClose();
   if (Date.now() - navAt > 700) closeAllSheets();
   var h = (location.hash || "").replace("#", "");
-  var next = (h === "read" || h === "history" || h === "plans") ? h : "home";
+  var next = (h === "read" || h === "history" || h === "plans" || h === "log") ? h : "home";
   if (screen === "read" && next !== "read"){ pos.y = window.scrollY || 0; savePos(); saveDays(); cloudFlushNow(); userPaused = false; flyKey = ""; }
   var changed = next !== screen;
   screen = next;
@@ -2541,12 +2630,14 @@ function route(){
   $("vRead").hidden = next !== "read";
   $("vHistory").hidden = next !== "history";
   $("vPlans").hidden = next !== "plans";
+  $("vLog").hidden = next !== "log";
   $("tabbar").style.display = next === "read" ? "none" : "";
   $("nvPlan").removeAttribute("aria-current");
-  if (next === "history" || next === "plans"){ $("nvPlan").setAttribute("aria-current", "page"); sset("bh:pc", next); pcSeg(next); }
+  if (next === "history" || next === "plans" || next === "log"){ $("nvPlan").setAttribute("aria-current", "page"); sset("bh:pc", next); pcSeg(next); }
   if (next === "home"){ renderHome(); if (changed) window.scrollTo(0, 0); }
   if (next === "history"){ renderHistory(); if (changed) window.scrollTo(0, 0); }
   if (next === "plans"){ renderPlans(); if (changed) window.scrollTo(0, 0); }
+  if (next === "log"){ renderLog(); if (changed) window.scrollTo(0, 0); }
   if (next === "read"){
     sset("bh:started", true);
     lastAct = Date.now(); idle = false; last = Date.now(); idleMs = IDLE_MIN; idleFor = 0;
@@ -2559,6 +2650,7 @@ function route(){
 window.addEventListener("hashchange", route);
 $("rHome").addEventListener("click", function(){ go("home"); });
 $("hHome").addEventListener("click", function(){ go("home"); });
+$("lHome").addEventListener("click", function(){ go("home"); });
 $("hContinue").addEventListener("click", function(){ go("read"); });
 $("tHist").addEventListener("click", function(){ go("history"); });
 $("tBook").addEventListener("click", function(){ pickBooks(); openSheet($("pickSheet")); go("read"); });
@@ -2907,11 +2999,14 @@ function tick(){
     st.hidden = !ask;
   } else if (!st.hidden) st.hidden = true;
   var counting = reading && !document.hidden && !idle && !userPaused;
-  if (counting) addTime(dt / 1000);
+  if (counting){
+    addTime(dt / 1000);
+    if (chapT.k === pos.b + ":" + pos.c) chapT.s += dt / 1000;
+  }
   paperTick(now);
   if (counting || (paper.on && paper.run)){
     tickN++;
-    if (tickN % 5 === 0){ saveDays(); if (paper.on) savePaper(); }
+    if (tickN % 5 === 0){ saveDays(); saveChapT(); if (paper.on) savePaper(); }
   }
   if (screen === "read") renderDock(counting);
   checkLayout();
@@ -3922,6 +4017,7 @@ function rerender(){
   if (screen === "home") renderHome();
   else if (screen === "history") renderHistory();
   else if (screen === "plans") renderPlans();
+  else if (screen === "log") renderLog();
   else if (screen === "read") renderDock(!idle && !document.hidden);
 }
 /* ---------- the account (Supabase), used when the app runs outside Claude ---------- */
@@ -5438,7 +5534,7 @@ $("pfUnhide").addEventListener("click", function(){ blocked = {}; sset("bh:block
 
 /* ---------- the bar at the bottom ---------- */
 $("nvBible").addEventListener("click", openBible);
-$("nvPlan").addEventListener("click", function(){ go(screen === "plans" || screen === "history" ? screen : (sget("bh:pc", "plans") === "history" ? "history" : "plans")); });
+$("nvPlan").addEventListener("click", function(){ var lastPc = sget("bh:pc", "plans"); go(screen === "plans" || screen === "history" || screen === "log" ? screen : (lastPc === "history" || lastPc === "log" ? lastPc : "plans")); });
 $("nvPray").addEventListener("click", openPrayer);
 $("nvChat").addEventListener("click", openFeed);
 $("nvSearch").addEventListener("click", openSearch);
@@ -5450,12 +5546,14 @@ $("nvMore").addEventListener("click", function(){
   var vt = $("tVotdTxt").textContent, vr = $("tVotdRef").textContent, q = $("tQuote").textContent;
   $("mrBreadS").textContent = vr + (vt ? " \u2014 " + vt : "");
   var nn = liveNotes().length + liveMarks().length + liveEdits().length;
+  $("mrLogS").textContent = logPct(logCount(0, 65), TOTAL_CH) + "% of the Bible read, book by book";
   $("mrNotesS").textContent = nn ? nn + " saved: notes, highlights and edited verses" : "Write a note about what you read";
   openSheet($("moreSheet"));
 });
 $("mrCont").addEventListener("click", function(){ closeSheet($("moreSheet")); go("read"); });
 $("mrBread").addEventListener("click", function(){ closeSheet($("moreSheet")); $("tVotd").click(); });
 $("mrNotes").addEventListener("click", function(){ closeSheet($("moreSheet")); $("tNote").click(); });
+$("mrLog").addEventListener("click", function(){ closeSheet($("moreSheet")); go("log"); });
 window.addEventListener("scroll", function(){ if (screen === "home") tutShow(); }, {passive: true});
 
 /* ---------- home feed: continue, verse pictures, Bible stories ---------- */
@@ -5928,10 +6026,63 @@ function remNudge(){
 }
 
 
+/* ---------- Reading log: how far each book of the Bible has been read ---------- */
+function logCount(b0, b1){
+  var n = 0, b, c;
+  for (b = b0; b <= b1; b++) for (c = 0; c < chapterCount(b); c++) if (readMap[b + ":" + c]) n++;
+  return n;
+}
+function logChaps(b0, b1){ var n = 0; for (var b = b0; b <= b1; b++) n += chapterCount(b); return n; }
+function logPct(n, of){ if (!n) return 0; var p = Math.floor(n / of * 100); return n < of && p >= 100 ? 99 : Math.max(1, p); }
+function renderLog(){
+  var body = $("logBody");
+  body.innerHTML = "";
+  var all = logCount(0, 65), ot = logCount(0, OT_COUNT - 1), nt = logCount(OT_COUNT, 65);
+  var otN = logChaps(0, OT_COUNT - 1), ntN = logChaps(OT_COUNT, 65);
+  var sum = el("div", "lgsum"), big = el("div", "lgbig");
+  big.appendChild(el("b", null, logPct(all, TOTAL_CH) + "%"));
+  big.appendChild(el("span", null, all + " of " + TOTAL_CH + " chapters read in the whole Bible"));
+  sum.appendChild(big);
+  var tr = el("div", "track"), fl = el("div", "fill"); fl.style.width = (all / TOTAL_CH * 100) + "%"; tr.appendChild(fl); sum.appendChild(tr);
+  var two = el("div", "lgtwo"), s1 = el("span"), s2 = el("span");
+  s1.appendChild(el("b", null, "Old Testament ")); s1.appendChild(document.createTextNode(logPct(ot, otN) + "%"));
+  s2.appendChild(el("b", null, "New Testament ")); s2.appendChild(document.createTextNode(logPct(nt, ntN) + "%"));
+  two.appendChild(s1); two.appendChild(s2); sum.appendChild(two);
+  var shareTxt = readShare() === 1 ? "all" : readShare() === 0.25 ? "a quarter" : "half";
+  sum.appendChild(el("p", "lgrule", "A chapter counts as read when you tap “Mark read, next chapter” at the bottom, after reading it for " + shareTxt + " of its usual reading time. Longer chapters need more time. Swiping to another chapter does not mark it read. How much of the reading time is needed:"));
+  var sg = el("div", "seg lgseg");
+  seg(sg, READ_SHARE_CHOICES.map(function(v){ return [v[1], v[0]]; }), function(v){ return readShare() === v; }, function(v){ settings.readShare = v; saveSettings(); renderLog(); });
+  sum.appendChild(sg);
+  body.appendChild(sum);
+  [["Old Testament", 0, OT_COUNT - 1, ot, otN], ["New Testament", OT_COUNT, 65, nt, ntN]].forEach(function(t){
+    var hd = el("div", "lghd");
+    hd.appendChild(el("h3", null, t[0]));
+    hd.appendChild(el("span", null, logPct(t[3], t[4]) + "% read"));
+    body.appendChild(hd);
+    var list = el("div", "lglist");
+    for (var b = t[1]; b <= t[2]; b++){
+      (function(b){
+        var n = logCount(b, b), of = chapterCount(b), pc = logPct(n, of);
+        var row = el("button", "lgrow" + (n >= of ? " full" : n ? " some" : ""));
+        var top = el("span", "lgt");
+        top.appendChild(el("b", null, bookName(b)));
+        top.appendChild(el("i", null, pc + "% read"));
+        row.appendChild(top);
+        var t2 = el("span", "track"), f2 = el("span", "fill"); t2.style.display = "block"; f2.style.width = (n / of * 100) + "%"; t2.appendChild(f2); row.appendChild(t2);
+        row.appendChild(el("small", null, n >= of ? "All " + of + " chapters read" : n + " of " + of + (of === 1 ? " chapter" : " chapters") + " read"));
+        row.setAttribute("aria-label", bookName(b) + ", " + pc + " percent read, " + n + " of " + of + " chapters. Open its chapters");
+        row.addEventListener("click", function(){ pickChapters(b); openSheet($("pickSheet")); go("read"); });
+        list.appendChild(row);
+      })(b);
+    }
+    body.appendChild(list);
+  });
+}
+
 /* ---------- Plan and Calendar: one tab, a switch at the top of both pages ---------- */
 function pcSeg(cur){
-  ["pcSegH", "pcSegP"].forEach(function(id){
-    seg($(id), [["Plan", "plans"], ["Calendar", "history"]], function(v){ return cur === v; }, function(v){ if (screen !== v) go(v); });
+  ["pcSegH", "pcSegP", "pcSegL"].forEach(function(id){
+    seg($(id), [["Plan", "plans"], ["Calendar", "history"], ["Log", "log"]], function(v){ return cur === v; }, function(v){ if (screen !== v) go(v); });
   });
 }
 
