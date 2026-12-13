@@ -1441,6 +1441,15 @@ html.kb dialog.sheet .sheet-body{padding-bottom:14px}
 .hlbar .sw[aria-pressed="true"]::after{content:"";position:absolute;left:50%;top:45%;width:8px;height:15px;border:solid #fff;border-width:0 3px 3px 0;transform:translate(-50%,-50%) rotate(45deg)}
 .hlbar .sw[data-h="y"][aria-pressed="true"]::after{border-color:#1a1a1a}
 .hlbar .hlx{flex:none;margin-left:2px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:9px 14px;font:inherit;font-weight:600;font-size:15px;cursor:pointer}
+
+/* v35: Cream highlight, and room for 6 colours in the bar */
+:root{--hc:#FFF1D0;--hfc:rgba(255,241,208,.26)}
+:root[data-theme="day"]{--hc:#E6CC98;--hfc:rgba(222,190,130,.42)}
+.text .v.vh[data-h="c"],.w.mk[data-h="c"],.nti.hli[data-h="c"]{--hf:var(--hfc);--hs:var(--hc)}
+.hlbar{gap:7px;max-width:calc(100% - 16px);padding:7px 7px 7px 10px}
+.hlbar .sw{flex:0 1 36px;width:36px;height:36px}
+.hlbar .sw[data-h="c"][aria-pressed="true"]::after{border-color:#1a1a1a}
+.hlbar .hlx{padding:8px 11px;font-size:14.5px}
 </style>
 </head>
 <body>
@@ -2405,8 +2414,8 @@ function toggleVerseMark(vEl){
   try { if (navigator.vibrate) navigator.vibrate(14); } catch(e){}
 }
 /* v34: highlight colours */
-var HL = [["y", "Yellow"], ["g", "Green"], ["b", "Blue"], ["r", "Red"], ["p", "Purple"]], hlBar = null, hlAt = null;
-function hlOk(h){ return /^[ygbrp]$/.test(h || "") ? h : "y"; }
+var HL = [["y", "Yellow"], ["g", "Green"], ["b", "Blue"], ["r", "Red"], ["p", "Purple"], ["c", "Cream"]], hlBar = null, hlAt = null;
+function hlOk(h){ return /^[ygbrpc]$/.test(h || "") ? h : "y"; }
 function hlBarMake(){
   if (hlBar) return hlBar;
   hlBar = el("div", "hlbar"); hlBar.id = "hlBar"; hlBar.hidden = true;
