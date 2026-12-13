@@ -987,7 +987,7 @@ button.fcard.story{padding:14px 16px 13px;cursor:pointer}
 .tab.sr .ti{width:27px;height:27px}
 .tab .dot{top:3px;left:calc(50% + 11px)}
 /* Plan and Calendar share one tab: a switch at the top of both pages */
-.pcseg{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0 0 18px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.pcseg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;margin:0 0 18px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
 .pcseg button{border:0;border-radius:999px;padding:10px 8px;font-weight:600;font-size:15px;background:transparent}
 .pcseg button[aria-pressed="true"]{background:var(--lamp);color:var(--lamp-on)}
 /* the Bible menu: Continue reading stands out */
@@ -6041,7 +6041,7 @@ function renderLog(){
   var otN = logChaps(0, OT_COUNT - 1), ntN = logChaps(OT_COUNT, 65);
   var sum = el("div", "lgsum"), big = el("div", "lgbig");
   big.appendChild(el("b", null, logPct(all, TOTAL_CH) + "%"));
-  big.appendChild(el("span", null, all + " of " + TOTAL_CH + " chapters read in the whole Bible"));
+  big.appendChild(el("span", null, all + " of " + TOTAL_CH.toLocaleString("en-US") + " chapters read in the whole Bible"));
   sum.appendChild(big);
   var tr = el("div", "track"), fl = el("div", "fill"); fl.style.width = (all / TOTAL_CH * 100) + "%"; tr.appendChild(fl); sum.appendChild(tr);
   var two = el("div", "lgtwo"), s1 = el("span"), s2 = el("span");
@@ -6070,7 +6070,7 @@ function renderLog(){
         row.appendChild(top);
         var t2 = el("span", "track"), f2 = el("span", "fill"); t2.style.display = "block"; f2.style.width = (n / of * 100) + "%"; t2.appendChild(f2); row.appendChild(t2);
         row.appendChild(el("small", null, n >= of ? "All " + of + " chapters read" : n + " of " + of + (of === 1 ? " chapter" : " chapters") + " read"));
-        row.setAttribute("aria-label", bookName(b) + ", " + pc + " percent read, " + n + " of " + of + " chapters. Open its chapters");
+        row.setAttribute("aria-label", bookName(b) + ", " + pc + " percent read, " + n + " of " + of + (of === 1 ? " chapter" : " chapters") + ". Open its chapters");
         row.addEventListener("click", function(){ pickChapters(b); openSheet($("pickSheet")); go("read"); });
         list.appendChild(row);
       })(b);
