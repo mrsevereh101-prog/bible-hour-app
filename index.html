@@ -1419,6 +1419,28 @@ html.kb dialog.sheet .sheet-body{padding-bottom:14px}
 #pickBody .nums{grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:10px}
 #pickBody .num{font-size:21px;padding:16px 0}
 @media (min-width:640px){#pickBody .chips{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+
+/* v34: colour highlights (5 colours), in colour in every theme, also Platinum */
+:root{--hy:#FFD60A;--hg:#30D158;--hb:#0A84FF;--hr:#FF453A;--hp:#BF5AF2;
+  --hfy:rgba(255,214,10,.34);--hfg:rgba(48,209,88,.32);--hfb:rgba(10,132,255,.42);--hfr:rgba(255,69,58,.38);--hfp:rgba(191,90,242,.42)}
+:root[data-theme="day"]{--hy:#F7C600;--hg:#2DB84F;--hb:#1E7BFF;--hr:#F0443A;--hp:#A855F7;
+  --hfy:rgba(255,221,0,.52);--hfg:rgba(52,199,89,.32);--hfb:rgba(0,122,255,.24);--hfr:rgba(255,59,48,.26);--hfp:rgba(175,82,222,.26)}
+.text .v.vh,.w.mk,.nti.hli{--hf:var(--hfy);--hs:var(--hy)}
+.text .v.vh[data-h="g"],.w.mk[data-h="g"],.nti.hli[data-h="g"]{--hf:var(--hfg);--hs:var(--hg)}
+.text .v.vh[data-h="b"],.w.mk[data-h="b"],.nti.hli[data-h="b"]{--hf:var(--hfb);--hs:var(--hb)}
+.text .v.vh[data-h="r"],.w.mk[data-h="r"],.nti.hli[data-h="r"]{--hf:var(--hfr);--hs:var(--hr)}
+.text .v.vh[data-h="p"],.w.mk[data-h="p"],.nti.hli[data-h="p"]{--hf:var(--hfp);--hs:var(--hp)}
+.text .v.vh{background:var(--hf);border-radius:8px;box-shadow:-7px 0 0 var(--hf),7px 0 0 var(--hf)}
+.w.mk{background:var(--hf);box-shadow:0 1px 0 var(--hs)}
+.nti.hli{border-left:6px solid var(--hs)}
+.nti.hli .vsw{background:var(--hf);border-radius:8px;padding:4px 8px;margin-left:-2px}
+.hlbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(112px + env(safe-area-inset-bottom,0px));z-index:8;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100% - 24px);padding:8px 8px 8px 12px;border-radius:999px;border:1.5px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--frame) border-box;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.hlbar[hidden]{display:none}
+.hlbar .sw{position:relative;flex:0 1 38px;width:38px;height:38px;min-width:26px;padding:0;border-radius:50%;border:2px solid color-mix(in srgb,var(--ink) 22%,transparent);background:var(--c);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hlbar .sw[aria-pressed="true"]{box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--ink)}
+.hlbar .sw[aria-pressed="true"]::after{content:"";position:absolute;left:50%;top:45%;width:8px;height:15px;border:solid #fff;border-width:0 3px 3px 0;transform:translate(-50%,-50%) rotate(45deg)}
+.hlbar .sw[data-h="y"][aria-pressed="true"]::after{border-color:#1a1a1a}
+.hlbar .hlx{flex:none;margin-left:2px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:9px 14px;font:inherit;font-weight:600;font-size:15px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -2161,6 +2183,7 @@ function mergeEdits(cd){
 var openToken = 0, pendingV = 0;
 function renderChapter(mode){
   var tok = ++openToken;
+  hlClose();
   $("bookName").textContent = bookName(pos.b);
   $("chapName").textContent = chapLabel(pos.c);
   $("pickLabel").textContent = bookName(pos.b) + " " + (pos.c + 1);
@@ -2188,11 +2211,12 @@ function renderChapter(mode){
         var ws = el("span", "w", shown);
         if (shown !== parts[pi3]) ws.setAttribute("data-b", parts[pi3]);
         ws.setAttribute("data-k", markKey(settings.ver, pos.b, pos.c, i + 1, wi));
-        if (marks[ws.getAttribute("data-k")] && !marks[ws.getAttribute("data-k")].d) ws.className = "w mk";
+        if (marks[ws.getAttribute("data-k")] && !marks[ws.getAttribute("data-k")].d){ ws.className = "w mk"; ws.setAttribute("data-h", hlOk(marks[ws.getAttribute("data-k")].h)); }
         span.appendChild(ws); wi++;
       }
       span.setAttribute("data-t", vtxt); span.setAttribute("data-n", String(i + 1));
-      if (marks[markKey(settings.ver, pos.b, pos.c, i + 1, "V")] && !marks[markKey(settings.ver, pos.b, pos.c, i + 1, "V")].d) span.classList.add("vh");
+      var vm0 = marks[markKey(settings.ver, pos.b, pos.c, i + 1, "V")];
+      if (vm0 && !vm0.d){ span.classList.add("vh"); span.setAttribute("data-h", hlOk(vm0.h)); }
       if (editOf(vid, pos.b, pos.c, i + 1)) span.classList.add("ed");
       if (rows2 && rows2[i]){ var c2 = el("span", "cmp", String(rows2[i]).replace(/'/g, "\u2019")); c2.setAttribute("lang", HTMLLANG[cmpInfo().lang] || cmpInfo().lang || "en"); span.appendChild(c2); }
       frag.appendChild(span);
@@ -2208,7 +2232,7 @@ function renderChapter(mode){
         pvEl.classList.add("vflash"); setTimeout(function(){ pvEl.classList.remove("vflash"); }, 3000);
       }
     }
-    if (!sget("bh:vhint", false)){ sset("bh:vhint", true); setTimeout(function(){ if (screen === "read") toast("Touch and hold a verse to highlight it. Double tap it to write a note. Tap its number for related verses."); }, 2500); }
+    if (!sget("bh:vhint", false)){ sset("bh:vhint", true); setTimeout(function(){ if (screen === "read") toast("Touch and hold a verse to highlight it and pick a color. Double tap it to write a note. Tap its number for related verses."); }, 2500); }
     flyClock();
     if (settings.ver === "gnvm") setTimeout(gnvCodes, 400);
   }).catch(function(e){
@@ -2371,10 +2395,68 @@ function toggleMark(t){
 })();
 function toggleVerseMark(vEl){
   var n = +vEl.getAttribute("data-n"), k = markKey(settings.ver, pos.b, pos.c, n, "V"), m = marks[k], vt = vEl.getAttribute("data-t") || "";
-  if (m && !m.d){ marks[k] = {w: m.w, x: "", t: Date.now(), d: 1, vs: 1}; vEl.classList.remove("vh"); toast("Highlight removed from verse " + n + "."); }
-  else { marks[k] = {w: vt.slice(0, 700), x: "", t: Date.now(), vs: 1}; vEl.classList.add("vh"); toast("Verse " + n + " highlighted. Double tap a verse to write a note."); }
-  saveMarks(); renderMarksCount();
+  if (!(m && !m.d)){
+    var h = hlOk(sget("bh:hlc", "y"));
+    marks[k] = {w: vt.slice(0, 700), x: "", t: Date.now(), vs: 1, h: h};
+    vEl.classList.add("vh"); vEl.setAttribute("data-h", h);
+    saveMarks(); renderMarksCount();
+  }
+  hlOpen(vEl);
   try { if (navigator.vibrate) navigator.vibrate(14); } catch(e){}
+}
+/* v34: highlight colours */
+var HL = [["y", "Yellow"], ["g", "Green"], ["b", "Blue"], ["r", "Red"], ["p", "Purple"]], hlBar = null, hlAt = null;
+function hlOk(h){ return /^[ygbrp]$/.test(h || "") ? h : "y"; }
+function hlBarMake(){
+  if (hlBar) return hlBar;
+  hlBar = el("div", "hlbar"); hlBar.id = "hlBar"; hlBar.hidden = true;
+  hlBar.setAttribute("role", "toolbar"); hlBar.setAttribute("aria-label", "Highlight color");
+  HL.forEach(function(c){
+    var b = el("button", "sw"); b.type = "button";
+    b.setAttribute("data-h", c[0]); b.setAttribute("aria-label", c[1]); b.title = c[1];
+    b.style.setProperty("--c", "var(--h" + c[0] + ")");
+    b.addEventListener("click", function(){ hlSet(c[0]); });
+    hlBar.appendChild(b);
+  });
+  var x = el("button", "hlx", "Remove"); x.type = "button";
+  x.addEventListener("click", hlRemove);
+  hlBar.appendChild(x);
+  document.body.appendChild(hlBar);
+  document.addEventListener("pointerdown", function(e){ if (!hlBar.hidden && !hlBar.contains(e.target)) hlClose(); }, true);
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") hlClose(); });
+  return hlBar;
+}
+function hlOpen(vEl){
+  hlBarMake(); hlAt = vEl;
+  var h = hlOk(vEl.getAttribute("data-h"));
+  [].forEach.call(hlBar.querySelectorAll(".sw"), function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-h") === h ? "true" : "false"); });
+  hlBar.style.top = ""; hlBar.style.bottom = "";
+  hlBar.hidden = false;
+  /* if the bar would cover the verse, put it at the top of the screen instead */
+  try {
+    var br = hlBar.getBoundingClientRect(), vr = vEl.getBoundingClientRect(), hd = document.querySelector("#vRead .top"), upTop = (hd ? hd.getBoundingClientRect().bottom : 0) + 10;
+    var ov = function(a, b){ return Math.max(0, Math.min(b, vr.bottom) - Math.max(a, vr.top)); }, low = ov(br.top, br.bottom);
+    if (low > 0 && ov(upTop, upTop + br.height) < low){ hlBar.style.top = Math.round(upTop) + "px"; hlBar.style.bottom = "auto"; }
+  } catch(e){}
+}
+function hlClose(){ if (hlBar) hlBar.hidden = true; hlAt = null; }
+function hlKey(vEl){ return markKey(settings.ver, pos.b, pos.c, +vEl.getAttribute("data-n"), "V"); }
+function hlSet(h){
+  var vEl = hlAt; if (!vEl || !vEl.isConnected){ hlClose(); return; }
+  var k = hlKey(vEl), m = marks[k];
+  h = hlOk(h); sset("bh:hlc", h);
+  if (m && !m.d) marks[k] = Object.assign({}, m, {h: h, t: Date.now()});
+  else marks[k] = {w: (vEl.getAttribute("data-t") || "").slice(0, 700), x: "", t: Date.now(), vs: 1, h: h};
+  vEl.classList.add("vh"); vEl.setAttribute("data-h", h);
+  saveMarks(); renderMarksCount(); hlClose();
+}
+function hlRemove(){
+  var vEl = hlAt; if (!vEl || !vEl.isConnected){ hlClose(); return; }
+  var n = +vEl.getAttribute("data-n"), k = hlKey(vEl), m = marks[k];
+  if (m && !m.d) marks[k] = {w: m.w, x: "", t: Date.now(), d: 1, vs: 1};
+  vEl.classList.remove("vh"); vEl.removeAttribute("data-h");
+  saveMarks(); renderMarksCount(); hlClose();
+  toast("Highlight removed from verse " + n + ".");
 }
 function markNotedVerses(){
   var at = {}, vs = $("text").querySelectorAll(".v"), i;
@@ -2448,6 +2530,7 @@ var navAt = 0;
 function go(name){ navAt = Date.now(); location.hash = name; }
 function closeAllSheets(){ [].forEach.call(document.querySelectorAll("dialog[open]"), function(d){ closeSheet(d); }); }
 function route(){
+  hlClose();
   if (Date.now() - navAt > 700) closeAllSheets();
   var h = (location.hash || "").replace("#", "");
   var next = (h === "read" || h === "history" || h === "plans") ? h : "home";
@@ -2565,6 +2648,7 @@ function renderNotes(){
       return;
     }
     var mk = x.m, m = marks[mk], r = refOfKey(mk), hi = el("div", "nti hli"), hh = el("div", "nh");
+    hi.setAttribute("data-h", hlOk(m.h));
     hh.appendChild(el("span", null, dateOf(m.t) + (m.vs ? " \u00b7 Verse highlight" : " \u00b7 Highlight")));
     hh.appendChild(el("span", null, r.ver + " " + r.ref));
     hi.appendChild(hh);
